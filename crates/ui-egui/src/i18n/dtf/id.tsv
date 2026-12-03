@@ -603,3 +603,57 @@
 	White #FFFFFF	Putih #FFFFFF
 	Black #000000	Hitam #000000
 	The whole visual (Ctrl 0)	Seluruh desain (Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	Diagnosis
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Memeriksa file yang terbuka untuk cetak DTF: jenis, resolusi, warna, profil, dan ukuran yang dimungkinkan pikselnya pada 300 ppi. Tidak ada yang diubah.
+	File Information	Informasi file
+	Type	Jenis
+	Size	Ukuran
+	Resolution	Resolusi
+	Colors	Warna
+	ICC Profile	Profil ICC
+	JPEG Quality	Kualitas JPEG
+	Color Noise	Derau warna
+	Vector ({format}), rasterized on opening	Vektor ({format}), dirasterisasi saat dibuka
+	Bitmap ({format})	Bitmap ({format})
+	Bitmap (new document)	Bitmap (dokumen baru)
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (kurang)
+	{dpi} ppi — not compliant	{dpi} ppi — tidak sesuai
+	RGB	RGB
+	Indexed (RGB)	Terindeks (RGB)
+	CMYK	CMYK
+	Grayscale	Skala abu-abu
+	Lab	Lab
+	Multichannel	Multisaluran
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — perlu profil FOGRA39 atau ISOcoated v2
+	{mode}, with transparency	{mode}, dengan transparansi
+	{mode}, without transparency	{mode}, tanpa transparansi
+	Not embedded	Tidak disematkan
+	≈ {quality} % (below 75 %)	≈ {quality} % (di bawah 75 %)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} bita/px (kompresi tinggi)
+	{bpp} bytes/px	{bpp} bita/px
+	{noise} (above 80)	{noise} (di atas 80)
+	Equivalence at 300 ppi	Kesetaraan pada 300 ppi
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	Pada 300 ppi: {width} × {height} mm — sisi terpanjang {size} mm
+	Format	Format
+	Status	Status
+	Placement	Penempatan
+	Fits ✓	Cocok ✓
+	Fits ✓ (rotated)	Cocok ✓ (diputar)
+	Covers ✓	Mencakup ✓
+	Close — {w}×{h} / {fw}×{fh}	Mendekati — {w}×{h} / {fw}×{fh}
+	Insufficient	Kurang
+	Close — {size} / {min} mm	Mendekati — {size} / {min} mm
+	Insufficient — {size} / {min} mm	Kurang — {size} / {min} mm
+	Neck	Tengkuk
+	Heart (child)	Dada kiri anak
+	Heart (adult)	Dada kiri dewasa
+	Back (child)	Punggung anak
+	Back (adult)	Punggung dewasa
+	Read from the active document; read again after each change.	Dibaca dari dokumen aktif; dibaca ulang setelah setiap perubahan.
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

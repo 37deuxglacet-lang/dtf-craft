@@ -604,3 +604,57 @@
 	White #FFFFFF	Weiß #FFFFFF
 	Black #000000	Schwarz #000000
 	The whole visual (Ctrl 0)	Das ganze Motiv (Strg 0)
+# DTF Craft (41)
+	Diagnostic	Diagnose
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Prüft die geöffnete Datei für den DTF-Druck: Typ, Auflösung, Farben, Profil und die Größen, die ihre Pixel bei 300 ppi erlauben. Es wird nichts verändert.
+	File Information	Dateiinformationen
+	Type	Typ
+	Size	Größe
+	Resolution	Auflösung
+	Colors	Farben
+	ICC Profile	ICC-Profil
+	JPEG Quality	JPEG-Qualität
+	Color Noise	Farbrauschen
+	Vector ({format}), rasterized on opening	Vektor ({format}), beim Öffnen gerastert
+	Bitmap ({format})	Bitmap ({format})
+	Bitmap (new document)	Bitmap (neues Dokument)
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (unzureichend)
+	{dpi} ppi — not compliant	{dpi} ppi — nicht konform
+	RGB	RGB
+	Indexed (RGB)	Indiziert (RGB)
+	CMYK	CMYK
+	Grayscale	Graustufen
+	Lab	Lab
+	Multichannel	Mehrkanal
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — Profil FOGRA39 oder ISOcoated v2 erforderlich
+	{mode}, with transparency	{mode}, mit Transparenz
+	{mode}, without transparency	{mode}, ohne Transparenz
+	Not embedded	Nicht eingebettet
+	≈ {quality} % (below 75 %)	≈ {quality} % (unter 75 %)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} Byte/px (starke Kompression)
+	{bpp} bytes/px	{bpp} Byte/px
+	{noise} (above 80)	{noise} (über 80)
+	Equivalence at 300 ppi	Entsprechung bei 300 ppi
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	Bei 300 ppi: {width} × {height} mm — längste Seite {size} mm
+	Format	Format
+	Status	Status
+	Placement	Platzierung
+	Fits ✓	Passt ✓
+	Fits ✓ (rotated)	Passt ✓ (gedreht)
+	Covers ✓	Deckt ab ✓
+	Close — {w}×{h} / {fw}×{fh}	Knapp — {w}×{h} / {fw}×{fh}
+	Insufficient	Unzureichend
+	Close — {size} / {min} mm	Knapp — {size} / {min} mm
+	Insufficient — {size} / {min} mm	Unzureichend — {size} / {min} mm
+	Neck	Nacken
+	Heart (child)	Herz Kind
+	Heart (adult)	Herz Erwachsene
+	Back (child)	Rücken Kind
+	Back (adult)	Rücken Erwachsene
+	Read from the active document; read again after each change.	Aus dem aktiven Dokument gelesen; nach jeder Änderung neu gelesen.
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

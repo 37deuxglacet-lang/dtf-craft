@@ -593,3 +593,57 @@
 	White #FFFFFF	白 #FFFFFF
 	Black #000000	黒 #000000
 	The whole visual (Ctrl 0)	デザイン全体（Ctrl 0）
+# DTF Craft (41)
+	Diagnostic	診断
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	開いているファイルを DTF 印刷向けに確認します：種類、解像度、カラー、プロファイル、300 ppi でピクセルが許すサイズ。何も変更しません。
+	File Information	ファイル情報
+	Type	種類
+	Size	サイズ
+	Resolution	解像度
+	Colors	カラー
+	ICC Profile	ICC プロファイル
+	JPEG Quality	JPEG 品質
+	Color Noise	カラーノイズ
+	Vector ({format}), rasterized on opening	ベクター（{format}）、開く際にラスタライズ
+	Bitmap ({format})	ビットマップ（{format}）
+	Bitmap (new document)	ビットマップ（新規ドキュメント）
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi（不足）
+	{dpi} ppi — not compliant	{dpi} ppi — 不適合
+	RGB	RGB
+	Indexed (RGB)	インデックス（RGB）
+	CMYK	CMYK
+	Grayscale	グレースケール
+	Lab	Lab
+	Multichannel	マルチチャンネル
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — FOGRA39 または ISOcoated v2 プロファイルが必要
+	{mode}, with transparency	{mode}、透明あり
+	{mode}, without transparency	{mode}、透明なし
+	Not embedded	埋め込みなし
+	≈ {quality} % (below 75 %)	≈ {quality} %（75 % 未満）
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} バイト/px（高圧縮）
+	{bpp} bytes/px	{bpp} バイト/px
+	{noise} (above 80)	{noise}（80 超）
+	Equivalence at 300 ppi	300 ppi での換算
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	300 ppi で：{width} × {height} mm — 長辺 {size} mm
+	Format	用紙
+	Status	状態
+	Placement	配置
+	Fits ✓	適合 ✓
+	Fits ✓ (rotated)	適合 ✓（回転）
+	Covers ✓	カバー ✓
+	Close — {w}×{h} / {fw}×{fh}	惜しい — {w}×{h} / {fw}×{fh}
+	Insufficient	不足
+	Close — {size} / {min} mm	惜しい — {size} / {min} mm
+	Insufficient — {size} / {min} mm	不足 — {size} / {min} mm
+	Neck	襟裏
+	Heart (child)	胸ロゴ（子供）
+	Heart (adult)	胸ロゴ（大人）
+	Back (child)	背中（子供）
+	Back (adult)	背中（大人）
+	Read from the active document; read again after each change.	アクティブなドキュメントから読み取り、変更のたびに再読み込みします。
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

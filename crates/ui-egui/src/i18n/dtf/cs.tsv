@@ -585,3 +585,57 @@
 	White #FFFFFF	Bílá #FFFFFF
 	Black #000000	Černá #000000
 	The whole visual (Ctrl 0)	Celý motiv (Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	Diagnostika
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Zkontroluje otevřený soubor pro tisk DTF: typ, rozlišení, barvy, profil a velikosti, které jeho pixely umožňují při 300 ppi. Nic se nemění.
+	File Information	Informace o souboru
+	Type	Typ
+	Size	Velikost
+	Resolution	Rozlišení
+	Colors	Barvy
+	ICC Profile	Profil ICC
+	JPEG Quality	Kvalita JPEG
+	Color Noise	Barevný šum
+	Vector ({format}), rasterized on opening	Vektor ({format}), rastrováno při otevření
+	Bitmap ({format})	Bitmapa ({format})
+	Bitmap (new document)	Bitmapa (nový dokument)
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (nedostatečné)
+	{dpi} ppi — not compliant	{dpi} ppi — nevyhovuje
+	RGB	RGB
+	Indexed (RGB)	Indexované (RGB)
+	CMYK	CMYK
+	Grayscale	Stupně šedi
+	Lab	Lab
+	Multichannel	Vícekanálový
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — vyžadován profil FOGRA39 nebo ISOcoated v2
+	{mode}, with transparency	{mode}, s průhledností
+	{mode}, without transparency	{mode}, bez průhlednosti
+	Not embedded	Nevložen
+	≈ {quality} % (below 75 %)	≈ {quality} % (pod 75 %)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} B/px (silná komprese)
+	{bpp} bytes/px	{bpp} B/px
+	{noise} (above 80)	{noise} (nad 80)
+	Equivalence at 300 ppi	Ekvivalent při 300 ppi
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	Při 300 ppi: {width} × {height} mm — delší strana {size} mm
+	Format	Formát
+	Status	Stav
+	Placement	Umístění
+	Fits ✓	Vyhovuje ✓
+	Fits ✓ (rotated)	Vyhovuje ✓ (otočeno)
+	Covers ✓	Pokrývá ✓
+	Close — {w}×{h} / {fw}×{fh}	Těsně — {w}×{h} / {fw}×{fh}
+	Insufficient	Nedostatečné
+	Close — {size} / {min} mm	Těsně — {size} / {min} mm
+	Insufficient — {size} / {min} mm	Nedostatečné — {size} / {min} mm
+	Neck	Šíje
+	Heart (child)	Srdce dětské
+	Heart (adult)	Srdce dospělé
+	Back (child)	Záda dětská
+	Back (adult)	Záda dospělá
+	Read from the active document; read again after each change.	Načteno z aktivního dokumentu; znovu načteno po každé změně.
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

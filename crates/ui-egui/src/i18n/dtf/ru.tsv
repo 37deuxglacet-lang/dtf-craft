@@ -602,3 +602,57 @@
 	White #FFFFFF	Белый #FFFFFF
 	Black #000000	Чёрный #000000
 	The whole visual (Ctrl 0)	Весь макет (Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	Диагностика
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Проверяет открытый файл для печати DTF: тип, разрешение, цвета, профиль и размеры, которые его пиксели дают при 300 ppi. Ничего не изменяется.
+	File Information	Сведения о файле
+	Type	Тип
+	Size	Размер
+	Resolution	Разрешение
+	Colors	Цвета
+	ICC Profile	Профиль ICC
+	JPEG Quality	Качество JPEG
+	Color Noise	Цветовой шум
+	Vector ({format}), rasterized on opening	Вектор ({format}), растрирован при открытии
+	Bitmap ({format})	Растр ({format})
+	Bitmap (new document)	Растр (новый документ)
+	{width} × {height} px	{width} × {height} пикс.
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (недостаточно)
+	{dpi} ppi — not compliant	{dpi} ppi — не соответствует
+	RGB	RGB
+	Indexed (RGB)	Индексированный (RGB)
+	CMYK	CMYK
+	Grayscale	Градации серого
+	Lab	Lab
+	Multichannel	Многоканальный
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — нужен профиль FOGRA39 или ISOcoated v2
+	{mode}, with transparency	{mode}, с прозрачностью
+	{mode}, without transparency	{mode}, без прозрачности
+	Not embedded	Не встроен
+	≈ {quality} % (below 75 %)	≈ {quality} % (ниже 75 %)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} байт/пикс. (сильное сжатие)
+	{bpp} bytes/px	{bpp} байт/пикс.
+	{noise} (above 80)	{noise} (выше 80)
+	Equivalence at 300 ppi	Соответствие при 300 ppi
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	При 300 ppi: {width} × {height} мм — большая сторона {size} мм
+	Format	Формат
+	Status	Статус
+	Placement	Место
+	Fits ✓	Подходит ✓
+	Fits ✓ (rotated)	Подходит ✓ (с поворотом)
+	Covers ✓	Покрывает ✓
+	Close — {w}×{h} / {fw}×{fh}	Близко — {w}×{h} / {fw}×{fh}
+	Insufficient	Недостаточно
+	Close — {size} / {min} mm	Близко — {size} / {min} мм
+	Insufficient — {size} / {min} mm	Недостаточно — {size} / {min} мм
+	Neck	Затылок
+	Heart (child)	Сердце детское
+	Heart (adult)	Сердце взрослое
+	Back (child)	Спина детская
+	Back (adult)	Спина взрослая
+	Read from the active document; read again after each change.	Прочитано из активного документа; перечитывается после каждого изменения.
+	{size} MB	{size} МБ
+	{size} KB	{size} КБ
+	{size} B	{size} Б

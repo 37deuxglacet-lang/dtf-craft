@@ -597,3 +597,57 @@
 	White #FFFFFF	흰색 #FFFFFF
 	Black #000000	검정 #000000
 	The whole visual (Ctrl 0)	디자인 전체(Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	진단
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	열린 파일을 DTF 인쇄용으로 확인합니다: 유형, 해상도, 색상, 프로필, 300 ppi에서 픽셀이 허용하는 크기. 아무것도 변경하지 않습니다.
+	File Information	파일 정보
+	Type	유형
+	Size	크기
+	Resolution	해상도
+	Colors	색상
+	ICC Profile	ICC 프로필
+	JPEG Quality	JPEG 품질
+	Color Noise	색상 노이즈
+	Vector ({format}), rasterized on opening	벡터({format}), 열 때 래스터화됨
+	Bitmap ({format})	비트맵({format})
+	Bitmap (new document)	비트맵(새 문서)
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi(부족)
+	{dpi} ppi — not compliant	{dpi} ppi — 부적합
+	RGB	RGB
+	Indexed (RGB)	인덱스(RGB)
+	CMYK	CMYK
+	Grayscale	회색조
+	Lab	Lab
+	Multichannel	다중 채널
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — FOGRA39 또는 ISOcoated v2 프로필 필요
+	{mode}, with transparency	{mode}, 투명도 있음
+	{mode}, without transparency	{mode}, 투명도 없음
+	Not embedded	포함 안 됨
+	≈ {quality} % (below 75 %)	≈ {quality} %(75 % 미만)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} 바이트/px(높은 압축)
+	{bpp} bytes/px	{bpp} 바이트/px
+	{noise} (above 80)	{noise}(80 초과)
+	Equivalence at 300 ppi	300 ppi 환산
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	300 ppi에서: {width} × {height} mm — 긴 변 {size} mm
+	Format	규격
+	Status	상태
+	Placement	위치
+	Fits ✓	적합 ✓
+	Fits ✓ (rotated)	적합 ✓(회전)
+	Covers ✓	충족 ✓
+	Close — {w}×{h} / {fw}×{fh}	근접 — {w}×{h} / {fw}×{fh}
+	Insufficient	부족
+	Close — {size} / {min} mm	근접 — {size} / {min} mm
+	Insufficient — {size} / {min} mm	부족 — {size} / {min} mm
+	Neck	뒷목
+	Heart (child)	가슴 아동
+	Heart (adult)	가슴 성인
+	Back (child)	등 아동
+	Back (adult)	등 성인
+	Read from the active document; read again after each change.	활성 문서에서 읽음, 변경할 때마다 다시 읽음.
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

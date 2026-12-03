@@ -612,3 +612,57 @@
 	White #FFFFFF	白色 #FFFFFF
 	Black #000000	黑色 #000000
 	The whole visual (Ctrl 0)	整个图案（Ctrl 0）
+# DTF Craft (41)
+	Diagnostic	诊断
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	检查打开的文件是否适合 DTF 打印：类型、分辨率、颜色、配置文件，以及其像素在 300 ppi 下可达到的尺寸。不做任何更改。
+	File Information	文件信息
+	Type	类型
+	Size	尺寸
+	Resolution	分辨率
+	Colors	颜色
+	ICC Profile	ICC 配置文件
+	JPEG Quality	JPEG 质量
+	Color Noise	颜色噪点
+	Vector ({format}), rasterized on opening	矢量（{format}），打开时已栅格化
+	Bitmap ({format})	位图（{format}）
+	Bitmap (new document)	位图（新文档）
+	{width} × {height} px	{width} × {height} 像素
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi（不足）
+	{dpi} ppi — not compliant	{dpi} ppi — 不合格
+	RGB	RGB
+	Indexed (RGB)	索引（RGB）
+	CMYK	CMYK
+	Grayscale	灰度
+	Lab	Lab
+	Multichannel	多通道
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — 需要 FOGRA39 或 ISOcoated v2 配置文件
+	{mode}, with transparency	{mode}，有透明
+	{mode}, without transparency	{mode}，无透明
+	Not embedded	未嵌入
+	≈ {quality} % (below 75 %)	≈ {quality} %（低于 75 %）
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} 字节/像素（高压缩）
+	{bpp} bytes/px	{bpp} 字节/像素
+	{noise} (above 80)	{noise}（高于 80）
+	Equivalence at 300 ppi	300 ppi 下的等效尺寸
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	300 ppi 下：{width} × {height} mm — 最长边 {size} mm
+	Format	规格
+	Status	状态
+	Placement	位置
+	Fits ✓	合适 ✓
+	Fits ✓ (rotated)	合适 ✓（旋转）
+	Covers ✓	覆盖 ✓
+	Close — {w}×{h} / {fw}×{fh}	接近 — {w}×{h} / {fw}×{fh}
+	Insufficient	不足
+	Close — {size} / {min} mm	接近 — {size} / {min} mm
+	Insufficient — {size} / {min} mm	不足 — {size} / {min} mm
+	Neck	后领
+	Heart (child)	胸标 儿童
+	Heart (adult)	胸标 成人
+	Back (child)	背部 儿童
+	Back (adult)	背部 成人
+	Read from the active document; read again after each change.	读取自当前文档；每次更改后重新读取。
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

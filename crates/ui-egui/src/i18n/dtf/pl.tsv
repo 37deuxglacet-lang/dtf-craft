@@ -596,3 +596,57 @@
 	White #FFFFFF	Biały #FFFFFF
 	Black #000000	Czarny #000000
 	The whole visual (Ctrl 0)	Cały wzór (Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	Diagnostyka
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Sprawdza otwarty plik pod kątem druku DTF: typ, rozdzielczość, kolory, profil i rozmiary, na które pozwalają jego piksele przy 300 ppi. Nic nie jest zmieniane.
+	File Information	Informacje o pliku
+	Type	Typ
+	Size	Rozmiar
+	Resolution	Rozdzielczość
+	Colors	Kolory
+	ICC Profile	Profil ICC
+	JPEG Quality	Jakość JPEG
+	Color Noise	Szum kolorów
+	Vector ({format}), rasterized on opening	Wektor ({format}), zrasteryzowany przy otwarciu
+	Bitmap ({format})	Bitmapa ({format})
+	Bitmap (new document)	Bitmapa (nowy dokument)
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (za mało)
+	{dpi} ppi — not compliant	{dpi} ppi — niezgodne
+	RGB	RGB
+	Indexed (RGB)	Indeksowany (RGB)
+	CMYK	CMYK
+	Grayscale	Skala szarości
+	Lab	Lab
+	Multichannel	Wielokanałowy
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — wymagany profil FOGRA39 lub ISOcoated v2
+	{mode}, with transparency	{mode}, z przezroczystością
+	{mode}, without transparency	{mode}, bez przezroczystości
+	Not embedded	Nieosadzony
+	≈ {quality} % (below 75 %)	≈ {quality} % (poniżej 75 %)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} B/px (silna kompresja)
+	{bpp} bytes/px	{bpp} B/px
+	{noise} (above 80)	{noise} (powyżej 80)
+	Equivalence at 300 ppi	Odpowiednik przy 300 ppi
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	Przy 300 ppi: {width} × {height} mm — dłuższy bok {size} mm
+	Format	Format
+	Status	Stan
+	Placement	Umiejscowienie
+	Fits ✓	Pasuje ✓
+	Fits ✓ (rotated)	Pasuje ✓ (obrót)
+	Covers ✓	Pokrywa ✓
+	Close — {w}×{h} / {fw}×{fh}	Blisko — {w}×{h} / {fw}×{fh}
+	Insufficient	Za mało
+	Close — {size} / {min} mm	Blisko — {size} / {min} mm
+	Insufficient — {size} / {min} mm	Za mało — {size} / {min} mm
+	Neck	Kark
+	Heart (child)	Serce dziecko
+	Heart (adult)	Serce dorosły
+	Back (child)	Plecy dziecko
+	Back (adult)	Plecy dorosły
+	Read from the active document; read again after each change.	Odczytano z aktywnego dokumentu; odczytywane ponownie po każdej zmianie.
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

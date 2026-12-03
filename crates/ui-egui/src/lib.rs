@@ -61,6 +61,7 @@ pub mod texel_guard;
 pub mod theme;
 // ---- DTF Craft ----
 pub mod color_analyzer_ui;
+pub mod conformity_diag;
 pub mod color_sheet;
 /// DTF Craft: the beta modules' window and the bug report.
 pub mod beta;

@@ -584,3 +584,57 @@
 	White #FFFFFF	Wit #FFFFFF
 	Black #000000	Zwart #000000
 	The whole visual (Ctrl 0)	Het hele ontwerp (Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	Diagnose
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Controleert het geopende bestand voor DTF-druk: type, resolutie, kleuren, profiel en de formaten die de pixels bij 300 ppi toelaten. Er wordt niets gewijzigd.
+	File Information	Bestandsinformatie
+	Type	Type
+	Size	Grootte
+	Resolution	Resolutie
+	Colors	Kleuren
+	ICC Profile	ICC-profiel
+	JPEG Quality	JPEG-kwaliteit
+	Color Noise	Kleurruis
+	Vector ({format}), rasterized on opening	Vector ({format}), bij openen gerasterd
+	Bitmap ({format})	Bitmap ({format})
+	Bitmap (new document)	Bitmap (nieuw document)
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (onvoldoende)
+	{dpi} ppi — not compliant	{dpi} ppi — niet conform
+	RGB	RGB
+	Indexed (RGB)	Geïndexeerd (RGB)
+	CMYK	CMYK
+	Grayscale	Grijswaarden
+	Lab	Lab
+	Multichannel	Meerkanaals
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — profiel FOGRA39 of ISOcoated v2 vereist
+	{mode}, with transparency	{mode}, met transparantie
+	{mode}, without transparency	{mode}, zonder transparantie
+	Not embedded	Niet ingesloten
+	≈ {quality} % (below 75 %)	≈ {quality} % (onder 75 %)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} bytes/px (sterke compressie)
+	{bpp} bytes/px	{bpp} bytes/px
+	{noise} (above 80)	{noise} (boven 80)
+	Equivalence at 300 ppi	Equivalent bij 300 ppi
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	Bij 300 ppi: {width} × {height} mm — langste zijde {size} mm
+	Format	Formaat
+	Status	Status
+	Placement	Plaatsing
+	Fits ✓	Past ✓
+	Fits ✓ (rotated)	Past ✓ (gedraaid)
+	Covers ✓	Dekt ✓
+	Close — {w}×{h} / {fw}×{fh}	Bijna — {w}×{h} / {fw}×{fh}
+	Insufficient	Onvoldoende
+	Close — {size} / {min} mm	Bijna — {size} / {min} mm
+	Insufficient — {size} / {min} mm	Onvoldoende — {size} / {min} mm
+	Neck	Nek
+	Heart (child)	Hart kind
+	Heart (adult)	Hart volwassene
+	Back (child)	Rug kind
+	Back (adult)	Rug volwassene
+	Read from the active document; read again after each change.	Gelezen uit het actieve document; opnieuw gelezen na elke wijziging.
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

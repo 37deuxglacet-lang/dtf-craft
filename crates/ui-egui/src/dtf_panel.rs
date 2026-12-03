@@ -114,6 +114,9 @@ pub struct DtfPanelUi {
     /// The open window's settings are unlocked (its lock clicked): each window opens locked.
     #[serde(skip)]
     pub unlocked: bool,
+    /// Print Conformity's Diagnostic, read for (document, revision).
+    #[serde(skip)]
+    pub(crate) diagnostic: Option<((photocraft_doc::DocId, u64), crate::conformity_diag::Diagnostic)>,
 }
 
 /// The layout version DTF Craft last set up (remembered with the preferences): raising it
@@ -742,9 +745,10 @@ pub fn window(app: &mut PhotocraftApp, ctx: &egui::Context) {
         .collapsible(false)
         .resizable(false)
         .default_width(340.0)
-        .default_pos(ctx.content_rect().right_top() + egui::vec2(-380.0, 60.0))
+        .default_pos(ctx.content_rect().right_top() + egui::vec2(if cmd == "dtf.conformity" { -450.0 } else { -380.0 }, 60.0))
         .show(ctx, |ui| {
-            ui.set_width(330.0);
+            // Print Conformity's Diagnostic tables need a wider window.
+            ui.set_width(if cmd == "dtf.conformity" { 400.0 } else { 330.0 });
             // As tall as its settings, scrolled only past the screen's height.
             egui::ScrollArea::vertical().max_height(max_h).min_scrolled_height(max_h).auto_shrink([false, true]).show(ui, |ui| {
                 done = tool_body(app, ui, tab);
@@ -983,6 +987,14 @@ pub(crate) fn tool_body(app: &mut PhotocraftApp, ui: &mut egui::Ui, tab: usize) 
             set_last_color(app, &hex);
         }
         crate::dtf_help::tip_over(ui, cmd, "color", top);
+    } else if cmd == "dtf.conformity" {
+        // The "?" and its sheet, then the Diagnostic, above the size settings.
+        f.insert(crate::dtf_help::BAR.into(), json!(true));
+        let mut open = f.get("__help").and_then(Value::as_bool).unwrap_or(false);
+        crate::dtf_help::sheet_toggle(ui, &mut open, cmd);
+        f.insert("__help".into(), json!(open));
+        crate::conformity_diag::block(app, ui);
+        crate::filter_dialog::body(ui, &mut f);
     } else {
         ui.add_enabled_ui(!locked, |ui| crate::filter_dialog::body(ui, &mut f));
     }

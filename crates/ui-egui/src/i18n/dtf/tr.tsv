@@ -584,3 +584,57 @@
 	White #FFFFFF	Beyaz #FFFFFF
 	Black #000000	Siyah #000000
 	The whole visual (Ctrl 0)	Tasarımın tamamı (Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	Tanılama
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Açık dosyayı DTF baskı için denetler: tür, çözünürlük, renkler, profil ve piksellerinin 300 ppi'de izin verdiği boyutlar. Hiçbir şey değiştirilmez.
+	File Information	Dosya bilgileri
+	Type	Tür
+	Size	Boyut
+	Resolution	Çözünürlük
+	Colors	Renkler
+	ICC Profile	ICC profili
+	JPEG Quality	JPEG kalitesi
+	Color Noise	Renk gürültüsü
+	Vector ({format}), rasterized on opening	Vektör ({format}), açılırken rasterleştirildi
+	Bitmap ({format})	Bitmap ({format})
+	Bitmap (new document)	Bitmap (yeni belge)
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (yetersiz)
+	{dpi} ppi — not compliant	{dpi} ppi — uygun değil
+	RGB	RGB
+	Indexed (RGB)	Dizinli (RGB)
+	CMYK	CMYK
+	Grayscale	Gri tonlama
+	Lab	Lab
+	Multichannel	Çok kanallı
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — FOGRA39 veya ISOcoated v2 profili gerekli
+	{mode}, with transparency	{mode}, saydamlıklı
+	{mode}, without transparency	{mode}, saydamlıksız
+	Not embedded	Gömülü değil
+	≈ {quality} % (below 75 %)	≈ %{quality} (%75'in altında)
+	≈ {quality} %	≈ %{quality}
+	{bpp} bytes/px (high compression)	{bpp} bayt/px (yüksek sıkıştırma)
+	{bpp} bytes/px	{bpp} bayt/px
+	{noise} (above 80)	{noise} (80'in üzerinde)
+	Equivalence at 300 ppi	300 ppi'de karşılık
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	300 ppi'de: {width} × {height} mm — en uzun kenar {size} mm
+	Format	Biçim
+	Status	Durum
+	Placement	Konum
+	Fits ✓	Uygun ✓
+	Fits ✓ (rotated)	Uygun ✓ (döndürülmüş)
+	Covers ✓	Kapsar ✓
+	Close — {w}×{h} / {fw}×{fh}	Yakın — {w}×{h} / {fw}×{fh}
+	Insufficient	Yetersiz
+	Close — {size} / {min} mm	Yakın — {size} / {min} mm
+	Insufficient — {size} / {min} mm	Yetersiz — {size} / {min} mm
+	Neck	Ense
+	Heart (child)	Kalp çocuk
+	Heart (adult)	Kalp yetişkin
+	Back (child)	Sırt çocuk
+	Back (adult)	Sırt yetişkin
+	Read from the active document; read again after each change.	Etkin belgeden okundu; her değişiklikten sonra yeniden okunur.
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

@@ -584,3 +584,57 @@
 	White #FFFFFF	Fehér #FFFFFF
 	Black #000000	Fekete #000000
 	The whole visual (Ctrl 0)	A teljes minta (Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	Diagnosztika
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Ellenőrzi a megnyitott fájlt DTF-nyomtatáshoz: típus, felbontás, színek, profil, és a méretek, amelyeket a képpontjai 300 ppi-n lehetővé tesznek. Semmi sem változik.
+	File Information	Fájlinformációk
+	Type	Típus
+	Size	Méret
+	Resolution	Felbontás
+	Colors	Színek
+	ICC Profile	ICC-profil
+	JPEG Quality	JPEG-minőség
+	Color Noise	Színzaj
+	Vector ({format}), rasterized on opening	Vektoros ({format}), megnyitáskor raszterizálva
+	Bitmap ({format})	Bitkép ({format})
+	Bitmap (new document)	Bitkép (új dokumentum)
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (kevés)
+	{dpi} ppi — not compliant	{dpi} ppi — nem megfelelő
+	RGB	RGB
+	Indexed (RGB)	Indexelt (RGB)
+	CMYK	CMYK
+	Grayscale	Szürkeárnyalatos
+	Lab	Lab
+	Multichannel	Többcsatornás
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — FOGRA39 vagy ISOcoated v2 profil szükséges
+	{mode}, with transparency	{mode}, átlátszósággal
+	{mode}, without transparency	{mode}, átlátszóság nélkül
+	Not embedded	Nincs beágyazva
+	≈ {quality} % (below 75 %)	≈ {quality} % (75 % alatt)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} bájt/px (erős tömörítés)
+	{bpp} bytes/px	{bpp} bájt/px
+	{noise} (above 80)	{noise} (80 felett)
+	Equivalence at 300 ppi	Megfelelés 300 ppi-n
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	300 ppi-n: {width} × {height} mm — leghosszabb oldal {size} mm
+	Format	Formátum
+	Status	Állapot
+	Placement	Elhelyezés
+	Fits ✓	Megfelel ✓
+	Fits ✓ (rotated)	Megfelel ✓ (elforgatva)
+	Covers ✓	Lefedi ✓
+	Close — {w}×{h} / {fw}×{fh}	Közel — {w}×{h} / {fw}×{fh}
+	Insufficient	Kevés
+	Close — {size} / {min} mm	Közel — {size} / {min} mm
+	Insufficient — {size} / {min} mm	Kevés — {size} / {min} mm
+	Neck	Tarkó
+	Heart (child)	Szív gyerek
+	Heart (adult)	Szív felnőtt
+	Back (child)	Hát gyerek
+	Back (adult)	Hát felnőtt
+	Read from the active document; read again after each change.	Az aktív dokumentumból olvasva; minden változás után újraolvasva.
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

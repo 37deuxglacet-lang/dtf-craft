@@ -612,3 +612,57 @@
 	White #FFFFFF	白色 #FFFFFF
 	Black #000000	黑色 #000000
 	The whole visual (Ctrl 0)	整個圖案（Ctrl 0）
+# DTF Craft (41)
+	Diagnostic	診斷
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	檢查開啟的檔案是否適合 DTF 列印：類型、解析度、色彩、描述檔，以及其像素在 300 ppi 下可達到的尺寸。不做任何變更。
+	File Information	檔案資訊
+	Type	類型
+	Size	尺寸
+	Resolution	解析度
+	Colors	色彩
+	ICC Profile	ICC 描述檔
+	JPEG Quality	JPEG 品質
+	Color Noise	色彩雜訊
+	Vector ({format}), rasterized on opening	向量（{format}），開啟時已點陣化
+	Bitmap ({format})	點陣圖（{format}）
+	Bitmap (new document)	點陣圖（新文件）
+	{width} × {height} px	{width} × {height} 像素
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi（不足）
+	{dpi} ppi — not compliant	{dpi} ppi — 不合格
+	RGB	RGB
+	Indexed (RGB)	索引（RGB）
+	CMYK	CMYK
+	Grayscale	灰階
+	Lab	Lab
+	Multichannel	多重色版
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — 需要 FOGRA39 或 ISOcoated v2 描述檔
+	{mode}, with transparency	{mode}，有透明
+	{mode}, without transparency	{mode}，無透明
+	Not embedded	未內嵌
+	≈ {quality} % (below 75 %)	≈ {quality} %（低於 75 %）
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} 位元組/像素（高壓縮）
+	{bpp} bytes/px	{bpp} 位元組/像素
+	{noise} (above 80)	{noise}（高於 80）
+	Equivalence at 300 ppi	300 ppi 下的等效尺寸
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	300 ppi 下：{width} × {height} mm — 最長邊 {size} mm
+	Format	規格
+	Status	狀態
+	Placement	位置
+	Fits ✓	合適 ✓
+	Fits ✓ (rotated)	合適 ✓（旋轉）
+	Covers ✓	涵蓋 ✓
+	Close — {w}×{h} / {fw}×{fh}	接近 — {w}×{h} / {fw}×{fh}
+	Insufficient	不足
+	Close — {size} / {min} mm	接近 — {size} / {min} mm
+	Insufficient — {size} / {min} mm	不足 — {size} / {min} mm
+	Neck	後領
+	Heart (child)	胸標 兒童
+	Heart (adult)	胸標 成人
+	Back (child)	背部 兒童
+	Back (adult)	背部 成人
+	Read from the active document; read again after each change.	讀取自目前文件；每次變更後重新讀取。
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

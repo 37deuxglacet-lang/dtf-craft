@@ -593,3 +593,57 @@
 	White #FFFFFF	Trắng #FFFFFF
 	Black #000000	Đen #000000
 	The whole visual (Ctrl 0)	Toàn bộ thiết kế (Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	Chẩn đoán
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Kiểm tra tệp đang mở cho in DTF: loại, độ phân giải, màu, cấu hình và các kích thước mà điểm ảnh cho phép ở 300 ppi. Không thay đổi gì.
+	File Information	Thông tin tệp
+	Type	Loại
+	Size	Kích thước
+	Resolution	Độ phân giải
+	Colors	Màu
+	ICC Profile	Cấu hình ICC
+	JPEG Quality	Chất lượng JPEG
+	Color Noise	Nhiễu màu
+	Vector ({format}), rasterized on opening	Vector ({format}), raster hóa khi mở
+	Bitmap ({format})	Bitmap ({format})
+	Bitmap (new document)	Bitmap (tài liệu mới)
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (chưa đủ)
+	{dpi} ppi — not compliant	{dpi} ppi — không đạt
+	RGB	RGB
+	Indexed (RGB)	Chỉ mục (RGB)
+	CMYK	CMYK
+	Grayscale	Thang xám
+	Lab	Lab
+	Multichannel	Đa kênh
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — cần cấu hình FOGRA39 hoặc ISOcoated v2
+	{mode}, with transparency	{mode}, có trong suốt
+	{mode}, without transparency	{mode}, không trong suốt
+	Not embedded	Không nhúng
+	≈ {quality} % (below 75 %)	≈ {quality} % (dưới 75 %)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} byte/px (nén mạnh)
+	{bpp} bytes/px	{bpp} byte/px
+	{noise} (above 80)	{noise} (trên 80)
+	Equivalence at 300 ppi	Tương đương ở 300 ppi
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	Ở 300 ppi: {width} × {height} mm — cạnh dài nhất {size} mm
+	Format	Khổ
+	Status	Trạng thái
+	Placement	Vị trí
+	Fits ✓	Phù hợp ✓
+	Fits ✓ (rotated)	Phù hợp ✓ (xoay)
+	Covers ✓	Đủ ✓
+	Close — {w}×{h} / {fw}×{fh}	Gần đạt — {w}×{h} / {fw}×{fh}
+	Insufficient	Chưa đủ
+	Close — {size} / {min} mm	Gần đạt — {size} / {min} mm
+	Insufficient — {size} / {min} mm	Chưa đủ — {size} / {min} mm
+	Neck	Gáy
+	Heart (child)	Ngực trẻ em
+	Heart (adult)	Ngực người lớn
+	Back (child)	Lưng trẻ em
+	Back (adult)	Lưng người lớn
+	Read from the active document; read again after each change.	Đọc từ tài liệu đang mở; đọc lại sau mỗi thay đổi.
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

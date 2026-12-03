@@ -587,3 +587,57 @@
 	White #FFFFFF	Λευκό #FFFFFF
 	Black #000000	Μαύρο #000000
 	The whole visual (Ctrl 0)	Ολόκληρο το σχέδιο (Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	Διάγνωση
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Ελέγχει το ανοιχτό αρχείο για εκτύπωση DTF: τύπο, ανάλυση, χρώματα, προφίλ και τα μεγέθη που επιτρέπουν τα pixel του στα 300 ppi. Τίποτα δεν αλλάζει.
+	File Information	Πληροφορίες αρχείου
+	Type	Τύπος
+	Size	Μέγεθος
+	Resolution	Ανάλυση
+	Colors	Χρώματα
+	ICC Profile	Προφίλ ICC
+	JPEG Quality	Ποιότητα JPEG
+	Color Noise	Χρωματικός θόρυβος
+	Vector ({format}), rasterized on opening	Διανυσματικό ({format}), ραστεροποιημένο στο άνοιγμα
+	Bitmap ({format})	Bitmap ({format})
+	Bitmap (new document)	Bitmap (νέο έγγραφο)
+	{width} × {height} px	{width} × {height} px
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (ανεπαρκές)
+	{dpi} ppi — not compliant	{dpi} ppi — μη συμβατό
+	RGB	RGB
+	Indexed (RGB)	Ευρετηριασμένο (RGB)
+	CMYK	CMYK
+	Grayscale	Κλίμακα του γκρι
+	Lab	Lab
+	Multichannel	Πολυκάναλο
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — απαιτείται προφίλ FOGRA39 ή ISOcoated v2
+	{mode}, with transparency	{mode}, με διαφάνεια
+	{mode}, without transparency	{mode}, χωρίς διαφάνεια
+	Not embedded	Δεν είναι ενσωματωμένο
+	≈ {quality} % (below 75 %)	≈ {quality} % (κάτω από 75 %)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} byte/px (υψηλή συμπίεση)
+	{bpp} bytes/px	{bpp} byte/px
+	{noise} (above 80)	{noise} (πάνω από 80)
+	Equivalence at 300 ppi	Αντιστοιχία στα 300 ppi
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	Στα 300 ppi: {width} × {height} mm — μεγαλύτερη πλευρά {size} mm
+	Format	Μορφή
+	Status	Κατάσταση
+	Placement	Θέση
+	Fits ✓	Κατάλληλο ✓
+	Fits ✓ (rotated)	Κατάλληλο ✓ (περιστροφή)
+	Covers ✓	Καλύπτει ✓
+	Close — {w}×{h} / {fw}×{fh}	Κοντά — {w}×{h} / {fw}×{fh}
+	Insufficient	Ανεπαρκές
+	Close — {size} / {min} mm	Κοντά — {size} / {min} mm
+	Insufficient — {size} / {min} mm	Ανεπαρκές — {size} / {min} mm
+	Neck	Αυχένας
+	Heart (child)	Καρδιά παιδικό
+	Heart (adult)	Καρδιά ενηλίκων
+	Back (child)	Πλάτη παιδικό
+	Back (adult)	Πλάτη ενηλίκων
+	Read from the active document; read again after each change.	Διαβάστηκε από το ενεργό έγγραφο· ξαναδιαβάζεται μετά από κάθε αλλαγή.
+	{size} MB	{size} MB
+	{size} KB	{size} KB
+	{size} B	{size} B

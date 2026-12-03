@@ -11,7 +11,7 @@ produit officiel du projet PhotoCraft.
 
 | Commande | Rôle |
 |---|---|
-| Conformité… | Calque « origin », hauteur d'impression (cm) à la résolution voulue, 8/16 bits, rognage de la transparence |
+| Conformité… | Diagnostic du fichier (résolution, couleurs, profil, JPEG, équivalence à 300 ppp), calque « origin », hauteur d'impression (cm) à la résolution voulue, 8/16 bits, rognage de la transparence |
 | Détourage… | Copie du calque « Sans fond » au-dessus de la source (masquée, intacte) ; le fond uni (couleur lue sur les bords, ou choisie) est supprimé depuis les bords, le blanc intérieur au visuel reste. Tolérance (bruit JPEG), contour décontaminé (pas de liseré clair), trous intérieurs en option (désactivés par défaut, taille minimale en px). Aperçu sur fond #231c1c |
 | Fond de contrôle… | Calque de remplissage « backfill » sous l'image, couleur du textile, avec aperçu ; remplace un fond de contrôle déjà présent |
 | Suppression fond de contrôle | Supprime les calques « backfill » |
@@ -59,6 +59,15 @@ hauteur, et inversement ; changer la résolution recalcule la taille en cm sans 
 pixels. Les boutons ×2, ×3, ×4 lancent l'Agrandissement IA à la résolution de la fenêtre et
 indiquent la taille obtenue (cm et px). La transparence est rognée avant le redimensionnement, en laissant
 2 px transparents autour du visuel. Le calque est renommé « origin » (champ Nom du calque).
+
+Diagnostic (en haut de la fenêtre Conformité, repliable, état mémorisé) : vérifie le fichier ouvert
+pour le DTF, sans rien modifier. Informations fichier : type (bitmap ou vectoriel pixellisé),
+taille en px, résolution (300 ppp et plus ✓, 150 à 299 △, moins de 150 ✕), couleurs (RVB ✓ ;
+CMJN ✓ avec FOGRA39 ou ISOcoated v2, △ sinon) avec ou sans transparence, profil ICC ; pour un JPEG,
+qualité (sous 75 % △) et bruit coloré (au-delà de 80 △). Équivalence à 300 ppp : formats A8 à A4
+(Adapté, Proche à 90 %, Insuffisant) et emplacements nuque, cœur enfant/adulte, dos enfant/adulte
+(Adapté, Couvre, Proche, Insuffisant). Seuils repris de l'outil de contrôle Decoux Pro v4. Lu sur
+le document actif et son fichier ; relu après chaque modification.
 
 « Optimiser pour la vectorisation » (sous les boutons ×2, ×3, ×4) prépare le visuel et ouvre
 directement le module Vectorisation, sans copie et sans modifier le document : pixels visibles

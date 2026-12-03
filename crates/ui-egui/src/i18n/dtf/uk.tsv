@@ -595,3 +595,57 @@
 	White #FFFFFF	Білий #FFFFFF
 	Black #000000	Чорний #000000
 	The whole visual (Ctrl 0)	Увесь макет (Ctrl 0)
+# DTF Craft (41)
+	Diagnostic	Діагностика
+	Checks the open file for DTF printing: type, resolution, colours, profile, and the sizes its pixels allow at 300 ppi. Nothing is changed.	Перевіряє відкритий файл для друку DTF: тип, роздільність, кольори, профіль і розміри, які його пікселі дають при 300 ppi. Нічого не змінюється.
+	File Information	Відомості про файл
+	Type	Тип
+	Size	Розмір
+	Resolution	Роздільність
+	Colors	Кольори
+	ICC Profile	Профіль ICC
+	JPEG Quality	Якість JPEG
+	Color Noise	Колірний шум
+	Vector ({format}), rasterized on opening	Вектор ({format}), растровано під час відкриття
+	Bitmap ({format})	Растр ({format})
+	Bitmap (new document)	Растр (новий документ)
+	{width} × {height} px	{width} × {height} пікс.
+	{dpi} ppi	{dpi} ppi
+	{dpi} ppi (insufficient)	{dpi} ppi (недостатньо)
+	{dpi} ppi — not compliant	{dpi} ppi — не відповідає
+	RGB	RGB
+	Indexed (RGB)	Індексований (RGB)
+	CMYK	CMYK
+	Grayscale	Відтінки сірого
+	Lab	Lab
+	Multichannel	Багатоканальний
+	CMYK — FOGRA39 or ISOcoated v2 profile required	CMYK — потрібен профіль FOGRA39 або ISOcoated v2
+	{mode}, with transparency	{mode}, із прозорістю
+	{mode}, without transparency	{mode}, без прозорості
+	Not embedded	Не вбудовано
+	≈ {quality} % (below 75 %)	≈ {quality} % (нижче 75 %)
+	≈ {quality} %	≈ {quality} %
+	{bpp} bytes/px (high compression)	{bpp} байт/пікс. (сильне стиснення)
+	{bpp} bytes/px	{bpp} байт/пікс.
+	{noise} (above 80)	{noise} (понад 80)
+	Equivalence at 300 ppi	Відповідність при 300 ppi
+	At 300 ppi: {width} × {height} mm — largest side {size} mm	При 300 ppi: {width} × {height} мм — більша сторона {size} мм
+	Format	Формат
+	Status	Стан
+	Placement	Місце
+	Fits ✓	Підходить ✓
+	Fits ✓ (rotated)	Підходить ✓ (з поворотом)
+	Covers ✓	Покриває ✓
+	Close — {w}×{h} / {fw}×{fh}	Близько — {w}×{h} / {fw}×{fh}
+	Insufficient	Недостатньо
+	Close — {size} / {min} mm	Близько — {size} / {min} мм
+	Insufficient — {size} / {min} mm	Недостатньо — {size} / {min} мм
+	Neck	Потилиця
+	Heart (child)	Серце дитяче
+	Heart (adult)	Серце доросле
+	Back (child)	Спина дитяча
+	Back (adult)	Спина доросла
+	Read from the active document; read again after each change.	Прочитано з активного документа; перечитується після кожної зміни.
+	{size} MB	{size} МБ
+	{size} KB	{size} КБ
+	{size} B	{size} Б
