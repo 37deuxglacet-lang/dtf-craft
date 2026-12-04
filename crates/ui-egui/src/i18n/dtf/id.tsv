@@ -657,3 +657,54 @@
 	{size} MB	{size} MB
 	{size} KB	{size} KB
 	{size} B	{size} B
+# DTF Craft (42)
+	{name}: {n} pages, page 1 added: choose the page under Selected Visual	{name}: {n} halaman, halaman 1 ditambahkan: pilih halaman di Desain terpilih
+	Only a PDF or Illustrator file has pages	Hanya file PDF atau Illustrator yang memiliki halaman
+	Mockup opened as a new document. DTF › Mockup… brings its window back as you left it.	Mockup dibuka sebagai dokumen baru. DTF › Mockup… mengembalikan jendelanya seperti saat Anda tinggalkan.
+	Open in DTF Craft	Buka di DTF Craft
+	The mockup as a new document, without saving a file	Mockup sebagai dokumen baru, tanpa menyimpan file
+	Import Images (PNG, SVG, PDF, AI)	Impor gambar (PNG, SVG, PDF, AI)
+	At the photo's resolution, then opened as a new document. The PDF keeps the photo's real size.	Dalam resolusi foto, lalu dibuka sebagai dokumen baru. PDF mempertahankan ukuran asli foto.
+	Open: the mockup becomes a new document, no file saved. DTF › Mockup… brings this window back as it is.	Buka: mockup menjadi dokumen baru, tidak ada file yang disimpan. DTF › Mockup… mengembalikan jendela ini apa adanya.
+	Page:	Halaman:
+	p.	hlm.
+	{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)	{name}: file EPS tidak dapat dibaca: simpan sebagai PDF dari Illustrator (File › Save As › Adobe PDF)
+	{name}: this Illustrator file has no PDF content: save it again with “Create PDF Compatible File” checked, or as a PDF	{name}: file Illustrator ini tidak memiliki konten PDF: simpan lagi dengan “Create PDF Compatible File” dicentang, atau sebagai PDF
+	Manage Resources…	Kelola sumber…
+	External Resources	Sumber eksternal
+	Control Target Generator	Pembuat bagan kontrol
+	Color Scheme Designer	Color Scheme Designer
+	Give the resource a name	Beri nama sumber ini
+	Give a web address, or a file or folder on this computer	Masukkan alamat web, atau file atau folder di komputer ini
+	The name or the address is too long	Nama atau alamat terlalu panjang
+	Only web links (https://…) and files or folders on this computer	Hanya tautan web (https://…) dan file atau folder di komputer ini
+	The name or the address has a line break	Nama atau alamat berisi pemisah baris
+	{name} can't be opened: {error}	{name} tidak dapat dibuka: {error}
+	Opened: {name}	Dibuka: {name}
+	At most {n} resources	Paling banyak {n} sumber
+	This file isn't a DTF Craft resource list	File ini bukan daftar sumber DTF Craft
+	{n} resources added	{n} sumber ditambahkan
+	Web pages, files or folders opened from the bottom of the DTF menu.	Halaman web, file, atau folder yang dibuka dari bagian bawah menu DTF.
+	Name	Nama
+	Address	Alamat
+	provided	bawaan
+	Show in the Menu	Tampilkan di menu
+	Hide from the Menu	Sembunyikan dari menu
+	Move Up	Naik
+	Move Down	Turun
+	Edit	Edit
+	No resources of your own yet: add one below.	Belum ada sumber milik Anda: tambahkan di bawah.
+	Edit the Resource	Edit sumber
+	Add a Resource	Tambah sumber
+	Supplier's ink sheet	Lembar data pemasok tinta
+	File…	File…
+	Folder…	Folder…
+	https://… or a file or folder	https://… atau file atau folder
+	A file on this computer	File di komputer ini
+	A folder on this computer	Folder di komputer ini
+	Import a List…	Impor daftar…
+	Adds the resources of a list exported from DTF Craft	Menambahkan sumber dari daftar yang diekspor dari DTF Craft
+	Export the List…	Ekspor daftar…
+	Your resources in a .json file, for another computer	Sumber Anda dalam file .json, untuk komputer lain
+	List exported: {path}	Daftar diekspor: {path}
+	Save	Simpan

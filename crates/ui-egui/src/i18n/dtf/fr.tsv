@@ -682,3 +682,54 @@
 	{size} MB	{size} Mo
 	{size} KB	{size} Ko
 	{size} B	{size} o
+# DTF Craft (42)
+	{name}: {n} pages, page 1 added: choose the page under Selected Visual	{name} : {n} pages, page 1 ajoutée : choisissez la page dans Visuel sélectionné
+	Only a PDF or Illustrator file has pages	Seul un fichier PDF ou Illustrator a des pages
+	Mockup opened as a new document. DTF › Mockup… brings its window back as you left it.	Mockup ouvert dans un nouveau document. DTF › Mockup… rouvre sa fenêtre telle que vous l'avez laissée.
+	Open in DTF Craft	Ouvrir dans DTF Craft
+	The mockup as a new document, without saving a file	Le mockup dans un nouveau document, sans enregistrer de fichier
+	Import Images (PNG, SVG, PDF, AI)	Importer des images (PNG, SVG, PDF, AI)
+	At the photo's resolution, then opened as a new document. The PDF keeps the photo's real size.	À la résolution de la photo, puis ouvert dans un nouveau document. Le PDF garde la taille réelle de la photo.
+	Open: the mockup becomes a new document, no file saved. DTF › Mockup… brings this window back as it is.	Ouvrir : le mockup devient un nouveau document, sans fichier enregistré. DTF › Mockup… rouvre cette fenêtre telle quelle.
+	Page:	Page :
+	p.	p.
+	{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)	{name} : les fichiers EPS ne peuvent pas être lus : enregistrez-le en PDF depuis Illustrator (Fichier › Enregistrer sous › Adobe PDF)
+	{name}: this Illustrator file has no PDF content: save it again with “Create PDF Compatible File” checked, or as a PDF	{name} : ce fichier Illustrator n'a pas de contenu PDF : enregistrez-le de nouveau avec « Créer un fichier compatible PDF » coché, ou en PDF
+	Manage Resources…	Gérer les ressources…
+	External Resources	Ressources externes
+	Control Target Generator	Générateur de mire de contrôle
+	Color Scheme Designer	Color Scheme Designer
+	Give the resource a name	Donnez un nom à la ressource
+	Give a web address, or a file or folder on this computer	Indiquez une adresse web, ou un fichier ou dossier de cet ordinateur
+	The name or the address is too long	Le nom ou l'adresse est trop long
+	Only web links (https://…) and files or folders on this computer	Uniquement des liens web (https://…) et des fichiers ou dossiers de cet ordinateur
+	The name or the address has a line break	Le nom ou l'adresse contient un retour à la ligne
+	{name} can't be opened: {error}	Impossible d'ouvrir {name} : {error}
+	Opened: {name}	Ouvert : {name}
+	At most {n} resources	{n} ressources au maximum
+	This file isn't a DTF Craft resource list	Ce fichier n'est pas une liste de ressources DTF Craft
+	{n} resources added	{n} ressource(s) ajoutée(s)
+	Web pages, files or folders opened from the bottom of the DTF menu.	Pages web, fichiers ou dossiers ouverts depuis le bas du menu DTF.
+	Name	Nom
+	Address	Adresse
+	provided	fournie
+	Show in the Menu	Afficher dans le menu
+	Hide from the Menu	Masquer du menu
+	Move Up	Monter
+	Move Down	Descendre
+	Edit	Modifier
+	No resources of your own yet: add one below.	Pas encore de ressource à vous : ajoutez-en une ci-dessous.
+	Edit the Resource	Modifier la ressource
+	Add a Resource	Ajouter une ressource
+	Supplier's ink sheet	Fiche fournisseur encres
+	File…	Fichier…
+	Folder…	Dossier…
+	https://… or a file or folder	https://… ou un fichier ou dossier
+	A file on this computer	Un fichier de cet ordinateur
+	A folder on this computer	Un dossier de cet ordinateur
+	Import a List…	Importer une liste…
+	Adds the resources of a list exported from DTF Craft	Ajoute les ressources d'une liste exportée depuis DTF Craft
+	Export the List…	Exporter la liste…
+	Your resources in a .json file, for another computer	Vos ressources dans un fichier .json, pour un autre ordinateur
+	List exported: {path}	Liste exportée : {path}
+	Save	Enregistrer

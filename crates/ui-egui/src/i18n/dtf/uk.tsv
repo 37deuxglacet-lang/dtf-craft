@@ -649,3 +649,54 @@
 	{size} MB	{size} МБ
 	{size} KB	{size} КБ
 	{size} B	{size} Б
+# DTF Craft (42)
+	{name}: {n} pages, page 1 added: choose the page under Selected Visual	{name}: {n} стор., додано сторінку 1: виберіть сторінку в розділі «Вибраний макет»
+	Only a PDF or Illustrator file has pages	Сторінки є лише у файлів PDF та Illustrator
+	Mockup opened as a new document. DTF › Mockup… brings its window back as you left it.	Мокап відкрито як новий документ. DTF › Мокап… повертає вікно таким, яким ви його залишили.
+	Open in DTF Craft	Відкрити в DTF Craft
+	The mockup as a new document, without saving a file	Мокап як новий документ, без збереження файлу
+	Import Images (PNG, SVG, PDF, AI)	Імпорт зображень (PNG, SVG, PDF, AI)
+	At the photo's resolution, then opened as a new document. The PDF keeps the photo's real size.	У роздільності фото, потім відкривається як новий документ. PDF зберігає реальний розмір фото.
+	Open: the mockup becomes a new document, no file saved. DTF › Mockup… brings this window back as it is.	Відкрити: мокап стає новим документом, файл не зберігається. DTF › Мокап… повертає це вікно без змін.
+	Page:	Сторінка:
+	p.	с.
+	{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)	{name}: файли EPS не читаються: збережіть його у PDF з Illustrator (Файл › Зберегти як › Adobe PDF)
+	{name}: this Illustrator file has no PDF content: save it again with “Create PDF Compatible File” checked, or as a PDF	{name}: у цьому файлі Illustrator немає PDF-вмісту: збережіть його знову з позначкою «Створити PDF-сумісний файл» або у PDF
+	Manage Resources…	Керування ресурсами…
+	External Resources	Зовнішні ресурси
+	Control Target Generator	Генератор контрольних шкал
+	Color Scheme Designer	Color Scheme Designer
+	Give the resource a name	Дайте ресурсу назву
+	Give a web address, or a file or folder on this computer	Вкажіть вебадресу або файл чи теку на цьому комп'ютері
+	The name or the address is too long	Назва або адреса задовгі
+	Only web links (https://…) and files or folders on this computer	Лише вебпосилання (https://…) і файли або теки на цьому комп'ютері
+	The name or the address has a line break	Назва або адреса містить розрив рядка
+	{name} can't be opened: {error}	Не вдається відкрити {name}: {error}
+	Opened: {name}	Відкрито: {name}
+	At most {n} resources	Не більше {n} ресурсів
+	This file isn't a DTF Craft resource list	Цей файл не є списком ресурсів DTF Craft
+	{n} resources added	Додано ресурсів: {n}
+	Web pages, files or folders opened from the bottom of the DTF menu.	Вебсторінки, файли або теки, що відкриваються внизу меню DTF.
+	Name	Назва
+	Address	Адреса
+	provided	вбудований
+	Show in the Menu	Показати в меню
+	Hide from the Menu	Сховати з меню
+	Move Up	Вгору
+	Move Down	Вниз
+	Edit	Змінити
+	No resources of your own yet: add one below.	Власних ресурсів ще немає: додайте ресурс нижче.
+	Edit the Resource	Змінити ресурс
+	Add a Resource	Додати ресурс
+	Supplier's ink sheet	Паспорт постачальника чорнил
+	File…	Файл…
+	Folder…	Тека…
+	https://… or a file or folder	https://… або файл чи тека
+	A file on this computer	Файл на цьому комп'ютері
+	A folder on this computer	Тека на цьому комп'ютері
+	Import a List…	Імпортувати список…
+	Adds the resources of a list exported from DTF Craft	Додає ресурси зі списку, експортованого з DTF Craft
+	Export the List…	Експортувати список…
+	Your resources in a .json file, for another computer	Ваші ресурси у файлі .json для іншого комп'ютера
+	List exported: {path}	Список експортовано: {path}
+	Save	Зберегти

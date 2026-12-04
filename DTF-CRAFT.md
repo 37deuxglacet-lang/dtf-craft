@@ -23,8 +23,10 @@ produit officiel du projet PhotoCraft.
 | Plage de couleurs… | L'outil Plage de couleurs complet de PhotoCraft, dans sa propre fenêtre, sans verrou, remis à zéro à chaque ouverture : Sélection (couleurs échantillonnées, familles de teintes, tons clairs / moyens / foncés, tons chair, couleurs non imprimables), clusters de couleurs localisés et étendue, tolérance, plages de tons, pipettes échantillon / ajouter / soustraire sur l'image (Maj+clic, Alt+clic), Inverser, vignette Sélection / Image (blanc = effacé). OK efface la plage sur une copie « Sans fond » du calque, progressivement selon la tolérance ; l'original est masqué et intact ; une seule étape d'historique. Sans échantillon, OK est refusé et rien n'est effacé. Une sélection active limite la zone traitée et reste en place. À utiliser avant le Halftone DTF |
 | Halftone DTF… | Deux modes : pixels semi-transparents seulement, ou visuel entier (textile foncé/clair). Crée un dossier « Halftone DTF » au-dessus du calque source (masqué, intact) : calque « Halftone » tramé, sur un « Fond de contrôle » #231c1c (textile foncé) ou blanc (textile clair) ; sans fond pour les semi-transparents. L'aperçu montre ce résultat, avec une barre de progression sous les réglages pendant son calcul. La trame est calculée par bandes sur la copie : peu de mémoire de travail, même sur un gros fichier. Réglages toujours modifiables (pas de verrou) |
 | Gang sheet (bêta)… | Module en bêta. Fenêtre plein écran claire, aux couleurs du logo DTF Craft : import, réglages, plusieurs planches en onglets, construction auto, contrôle de la résolution, des chevauchements et des fonds, export PNG 300 dpi ouvert comme nouveau document (voir ci-dessous) |
-| Mockup (bêta)… | Module en bêta. Les visuels du client sur la photo du vêtement, à leur taille d'impression réelle : photo PNG/JPG, échelle par un repère tracé sur la photo et sa longueur en cm, visuels PNG/SVG ou document ouvert, ombres et plis du tissu, export PNG/JPG ouvert comme nouveau document (voir ci-dessous) |
+| Mockup (bêta)… | Module en bêta. Les visuels du client sur la photo du vêtement, à leur taille d'impression réelle : photo PNG/JPG, échelle par un repère tracé sur la photo et sa longueur en cm, visuels PNG/SVG/PDF/AI ou document ouvert, ombres et plis du tissu, export PNG/JPG/PDF/TIFF/WebP ouvert comme nouveau document, ou « Ouvrir dans DTF Craft » sans fichier (voir ci-dessous) |
 | Vectorisation… | Module plein écran (comme Camera Raw) : le visuel est réduit à une palette (8 couleurs par défaut, 2 à 16) puis nettoyé (les liserés trop fins d'une couleur intermédiaire entre deux autres, typiques des bords flous ou JPEG, reviennent à la plus proche des deux ; les contours sont lissés à la couleur majoritaire du voisinage, sans dents ni marches, à une échelle fixée par le niveau de détail) et tracé en formes vectorielles découpées, une couleur unie par forme, sans superposition. Réglages : type de visuel (logo · aplats / illustration · nuances), niveau de détail, lissage (courbes / angles vifs), suppression du fond lu au bord du visuel, joints fermés entre couleurs (chaque forme déborde d'un demi-pixel sur ses voisines ; à décocher pour un traceur de découpe). Aperçu original / vectorisé / côte à côte, contours, zoom jusqu'à 800 % (Ctrl+molette, boutons − / +, double-clic ; glisser ou molette pour se déplacer ; les deux images suivent en côte à côte ; la partie visible du vectorisé est redessinée nette à la résolution de l'écran), palette où décocher une couleur la retire du SVG. Nuancier de référence partagé avec l'Analyseur couleur : référence la plus proche et ΔE 2000 par couleur détectée, « Changer… », case ↔ (auto jusqu'à ΔE 5) qui remplace la couleur par la référence dans l'aperçu et le SVG, formes nommées d'après la référence (id SVG, calques à l'ouverture). Fiche PDF A4 : original et vectorisé côte à côte, couleurs du SVG et leurs références. Deux moteurs au choix : « DTF Craft » (ci-dessus) et « VectorCraft » (Image Trace de VectorCraft, copié sans modification) avec ses 15 préréglages et tous ses réglages : mode (noir et blanc avec seuil, niveaux de gris, couleur, logo aplats), palette (limitée, tons continus, automatique, ou le nuancier de référence), couleurs, détail couleur, tracés, angles, bruit, méthode (juxtaposée / superposée), remplissages et traits en lignes centrales avec leur épaisseur, ignorer une couleur, accrocher les courbes aux lignes, formes exactes, dégradés linéaires ; la table des couleurs, le nuancier, la fiche PDF et l'export sont les mêmes avec les deux moteurs. Export SVG à la taille d'impression du document, ouvert en option dans un nouvel onglet en calques de forme ; le document n'est pas modifié. Traceurs : visioncortex (MIT OR Apache-2.0) et VectorCraft Image Trace (ArtCraft Team et contributeurs VectorCraft, MIT OR Apache-2.0) |
+| Ressources externes | En bas du menu : pages web, fichiers ou dossiers ouverts d'un clic (voir ci-dessous) |
+| Gérer les ressources… | Ajouter, modifier, ordonner, supprimer ses ressources ; masquer les fournies ; importer / exporter la liste |
 | Analyseur couleur… | Module plein écran : couleurs détectées du visuel, comparées à un nuancier. Chaque couleur détectée (et la Plage de couleurs) peut être remplacée par une teinte du nuancier ou par une couleur libre : Blanc #FFFFFF, Noir #000000 ou tout code hexadécimal, avec ou sans nuancier chargé. Zoom sur l'aperçu : molette, Ctrl +/−/0, barre −/%/+/Ajuster (jusqu'à 800 %), main avec Espace ou bouton du milieu. |
 
 Toutes les commandes sont annulables (Édition › Annuler) et utilisables dans les actions.
@@ -232,8 +234,13 @@ le vêtement, à leur vraie taille.
      photo) : une zone par objet. Intervertir, Effacer, renommer, retirer. Chaque visuel est
      masqué par la zone sous son centre (recalculée quand il bouge) ; « Zone » dans « Visuel
      sélectionné » la force ou choisit « Non masqué ». Changer de photo efface les zones.
-  4. **Visuels** : PNG ou SVG importés, ou le document ouvert (aplati, rogné à ses pixels
-     visibles). Bloqués tant que l'échelle n'est pas donnée (« Indiquez d'abord l'échelle »).
+  4. **Visuels** : PNG, SVG, PDF ou AI importés, ou le document ouvert (aplati, rogné à ses
+     pixels visibles). Un PDF ou un AI (enregistré avec « Créer un fichier compatible PDF »,
+     l'option par défaut d'Illustrator) est rendu à 300 ppp sur fond transparent, à la taille
+     de sa page ; s'il a plusieurs pages, la page 1 est ajoutée et « Page » dans « Visuel
+     sélectionné » en choisit une autre (même centre, taille de la nouvelle page). Les EPS, et
+     les AI sans contenu PDF, ne sont pas lisibles (PostScript) : un message dit de les
+     enregistrer en PDF depuis Illustrator. Bloqués tant que l'échelle n'est pas donnée (« Indiquez d'abord l'échelle »).
      Chaque visuel arrive à sa taille d'impression (ses pixels à sa résolution, celle que
      l'outil Conformité impose à 300 ppp), au milieu du repère ; plusieurs visuels possibles.
 - **Photo** : le rendu tel qu'imprimé ; clic pour choisir un visuel, glisser pour le déplacer
@@ -242,7 +249,11 @@ le vêtement, à leur vraie taille.
   conservées ou non, rotation, centrer horizontalement sur le milieu du repère, supprimer ;
   un avertissement quand la taille diffère de celle du fichier : elle ne vaut que pour le
   mockup), **Rendu** (ombres du tissu 60 %, plis 35 %, opacité de l'encre 95 %) et **Export**
-  (PNG ou JPG, replié).
+  (PNG, JPG, PDF, TIFF ou WebP, replié ; le PDF garde la taille réelle de la photo).
+- **Ouvrir dans DTF Craft** (en-tête et section Export) : le mockup devient un nouveau document,
+  sans fichier enregistré ; la fenêtre est mise de côté telle quelle et DTF › Mockup… la rouvre
+  avec sa photo, ses visuels et ses réglages. Exporter… enregistre le fichier, l'ouvre et ferme
+  la fenêtre.
 - **Transformation** (les outils d'Édition › Transformation de PhotoCraft) : palette sur la photo,
   clic droit sur le visuel ou bloc « Transformation » à droite. Modification en direct ; Entrée
   ou Échap revient au simple déplacement ; « Réinitialiser la transformation » rend au visuel sa
@@ -271,10 +282,31 @@ En bêta, pas d'enregistrement de projet : l'export est le résultat.
 
 La commande `dtf.mockup` fait le même travail sans fenêtre : `photo`, `scale` (`from`, `to` en
 pixels de la photo, `cm`) ou `pixelsPerCm`, `visuals` (`path` ou `document`, `x`, `y` du centre,
-`widthCm`, `heightCm`, `rotation`, ou `corners` : ses 4 coins sur la photo, et `warp` : `style`,
+`page` pour un PDF ou un AI, `widthCm`, `heightCm`, `rotation`, ou `corners` : ses 4 coins sur la photo, et `warp` : `style`,
 `bend`, `vertical`, `points` pour une grille personnalisée, et `zone` : l'indice de sa zone),
 `zones` (masques PNG de la taille de la photo, blanc dedans), `shadows`, `folds`, `opacity`,
-`output` (.png ou .jpg), `open`.
+`output` (.png, .jpg, .pdf, .tif ou .webp), `open`. Sur le canal de contrôle, la fenêtre prend
+aussi `page` (visuel sélectionné), `format` et `openInApp`.
+
+## Ressources externes
+
+En bas du menu DTF, sous un séparateur et le titre « Ressources externes » : des pages web, des
+fichiers ou des dossiers ouverts d'un clic (le lien dans le navigateur, le fichier ou le dossier
+avec l'application du système), puis **Gérer les ressources…**.
+
+- Fournies avec DTF Craft : **Générateur de mire de contrôle**
+  (stephane-glacet.com/exemples/Generateur_Mire_Controle_1-41.html) et **Color Scheme Designer**
+  (aetherium.fr/colorschemedesigner). Elles se masquent (œil), sans se supprimer.
+- **Gérer les ressources…** : la liste (nom, adresse), puis un nom et une adresse pour en ajouter
+  une : lien web (`https://…`, `www.…`) ou fichier / dossier de l'ordinateur (boutons Fichier… et
+  Dossier…). Chaque ressource de l'utilisateur se monte, se descend, se modifie (crayon) ou se
+  supprime (corbeille) ; un clic sur l'adresse l'ouvre. 50 au plus. Seuls les liens http(s) et
+  les chemins sont acceptés (pas d'autre protocole).
+- **Exporter la liste…** l'écrit dans un fichier `.json` ; **Importer une liste…** ajoute celles
+  d'une liste exportée (sans doublon d'adresse) : la même liste sur tous les postes d'un atelier.
+- La liste est gardée dans les préférences (`dtfCraft.resources`) : elle reste après une mise à
+  jour. Canal de contrôle : `dtf.resources` avec `add`, `edit`, `remove`, `move`, `hide`,
+  `import`, `export`, `close` ; chaque ressource est la commande `dtf.resource.<id>`.
 
 ## Modules bêta et signalement des bugs
 

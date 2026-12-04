@@ -656,3 +656,54 @@
 	{size} MB	{size} МБ
 	{size} KB	{size} КБ
 	{size} B	{size} Б
+# DTF Craft (42)
+	{name}: {n} pages, page 1 added: choose the page under Selected Visual	{name}: {n} стр., добавлена страница 1: выберите страницу в разделе «Выбранный макет»
+	Only a PDF or Illustrator file has pages	Страницы есть только у файлов PDF и Illustrator
+	Mockup opened as a new document. DTF › Mockup… brings its window back as you left it.	Мокап открыт как новый документ. DTF › Мокап… возвращает окно в том виде, в каком вы его оставили.
+	Open in DTF Craft	Открыть в DTF Craft
+	The mockup as a new document, without saving a file	Мокап как новый документ, без сохранения файла
+	Import Images (PNG, SVG, PDF, AI)	Импорт изображений (PNG, SVG, PDF, AI)
+	At the photo's resolution, then opened as a new document. The PDF keeps the photo's real size.	В разрешении фото, затем открывается как новый документ. PDF сохраняет реальный размер фото.
+	Open: the mockup becomes a new document, no file saved. DTF › Mockup… brings this window back as it is.	Открыть: мокап становится новым документом, файл не сохраняется. DTF › Мокап… возвращает это окно без изменений.
+	Page:	Страница:
+	p.	с.
+	{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)	{name}: файлы EPS не читаются: сохраните его в PDF из Illustrator (Файл › Сохранить как › Adobe PDF)
+	{name}: this Illustrator file has no PDF content: save it again with “Create PDF Compatible File” checked, or as a PDF	{name}: в этом файле Illustrator нет PDF-содержимого: сохраните его заново с флажком «Создать PDF-совместимый файл» или в PDF
+	Manage Resources…	Управление ресурсами…
+	External Resources	Внешние ресурсы
+	Control Target Generator	Генератор контрольных шкал
+	Color Scheme Designer	Color Scheme Designer
+	Give the resource a name	Дайте ресурсу название
+	Give a web address, or a file or folder on this computer	Укажите веб-адрес или файл либо папку на этом компьютере
+	The name or the address is too long	Название или адрес слишком длинные
+	Only web links (https://…) and files or folders on this computer	Только веб-ссылки (https://…) и файлы или папки на этом компьютере
+	The name or the address has a line break	Название или адрес содержит перенос строки
+	{name} can't be opened: {error}	Не удаётся открыть {name}: {error}
+	Opened: {name}	Открыто: {name}
+	At most {n} resources	Не более {n} ресурсов
+	This file isn't a DTF Craft resource list	Этот файл не является списком ресурсов DTF Craft
+	{n} resources added	Добавлено ресурсов: {n}
+	Web pages, files or folders opened from the bottom of the DTF menu.	Веб-страницы, файлы или папки, открываемые внизу меню DTF.
+	Name	Название
+	Address	Адрес
+	provided	встроенный
+	Show in the Menu	Показать в меню
+	Hide from the Menu	Скрыть из меню
+	Move Up	Вверх
+	Move Down	Вниз
+	Edit	Изменить
+	No resources of your own yet: add one below.	Своих ресурсов пока нет: добавьте ресурс ниже.
+	Edit the Resource	Изменить ресурс
+	Add a Resource	Добавить ресурс
+	Supplier's ink sheet	Паспорт поставщика чернил
+	File…	Файл…
+	Folder…	Папка…
+	https://… or a file or folder	https://… или файл либо папка
+	A file on this computer	Файл на этом компьютере
+	A folder on this computer	Папка на этом компьютере
+	Import a List…	Импортировать список…
+	Adds the resources of a list exported from DTF Craft	Добавляет ресурсы из списка, экспортированного из DTF Craft
+	Export the List…	Экспортировать список…
+	Your resources in a .json file, for another computer	Ваши ресурсы в файле .json для другого компьютера
+	List exported: {path}	Список экспортирован: {path}
+	Save	Сохранить

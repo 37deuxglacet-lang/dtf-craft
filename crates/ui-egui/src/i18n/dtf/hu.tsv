@@ -638,3 +638,54 @@
 	{size} MB	{size} MB
 	{size} KB	{size} KB
 	{size} B	{size} B
+# DTF Craft (42)
+	{name}: {n} pages, page 1 added: choose the page under Selected Visual	{name}: {n} oldal, az 1. oldal hozzáadva: az oldalt a Kijelölt motívum részben válassza
+	Only a PDF or Illustrator file has pages	Csak PDF- vagy Illustrator-fájlnak vannak oldalai
+	Mockup opened as a new document. DTF › Mockup… brings its window back as you left it.	A mockup új dokumentumként megnyitva. A DTF › Mockup… úgy hozza vissza az ablakot, ahogy hagyta.
+	Open in DTF Craft	Megnyitás a DTF Craftban
+	The mockup as a new document, without saving a file	A mockup új dokumentumként, fájl mentése nélkül
+	Import Images (PNG, SVG, PDF, AI)	Képek importálása (PNG, SVG, PDF, AI)
+	At the photo's resolution, then opened as a new document. The PDF keeps the photo's real size.	A fénykép felbontásában, majd új dokumentumként megnyitva. A PDF megőrzi a fénykép valós méretét.
+	Open: the mockup becomes a new document, no file saved. DTF › Mockup… brings this window back as it is.	Megnyitás: a mockup új dokumentum lesz, fájl nem kerül mentésre. A DTF › Mockup… változatlanul hozza vissza ezt az ablakot.
+	Page:	Oldal:
+	p.	o.
+	{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)	{name}: az EPS-fájlok nem olvashatók: mentse PDF-ként az Illustratorból (Fájl › Mentés másként › Adobe PDF)
+	{name}: this Illustrator file has no PDF content: save it again with “Create PDF Compatible File” checked, or as a PDF	{name}: ennek az Illustrator-fájlnak nincs PDF-tartalma: mentse újra a „PDF-kompatibilis fájl létrehozása” bejelölésével, vagy PDF-ként
+	Manage Resources…	Erőforrások kezelése…
+	External Resources	Külső erőforrások
+	Control Target Generator	Tesztábra-generátor
+	Color Scheme Designer	Color Scheme Designer
+	Give the resource a name	Adjon nevet az erőforrásnak
+	Give a web address, or a file or folder on this computer	Adjon meg egy webcímet, vagy egy fájlt vagy mappát ezen a számítógépen
+	The name or the address is too long	A név vagy a cím túl hosszú
+	Only web links (https://…) and files or folders on this computer	Csak webes hivatkozások (https://…) és fájlok vagy mappák ezen a számítógépen
+	The name or the address has a line break	A név vagy a cím sortörést tartalmaz
+	{name} can't be opened: {error}	{name} nem nyitható meg: {error}
+	Opened: {name}	Megnyitva: {name}
+	At most {n} resources	Legfeljebb {n} erőforrás
+	This file isn't a DTF Craft resource list	Ez a fájl nem DTF Craft erőforráslista
+	{n} resources added	{n} erőforrás hozzáadva
+	Web pages, files or folders opened from the bottom of the DTF menu.	Weboldalak, fájlok vagy mappák, amelyek a DTF menü aljáról nyílnak meg.
+	Name	Név
+	Address	Cím
+	provided	beépített
+	Show in the Menu	Megjelenítés a menüben
+	Hide from the Menu	Elrejtés a menüből
+	Move Up	Fel
+	Move Down	Le
+	Edit	Szerkesztés
+	No resources of your own yet: add one below.	Még nincs saját erőforrása: adjon hozzá egyet lent.
+	Edit the Resource	Az erőforrás szerkesztése
+	Add a Resource	Erőforrás hozzáadása
+	Supplier's ink sheet	Tintaszállítói adatlap
+	File…	Fájl…
+	Folder…	Mappa…
+	https://… or a file or folder	https://… vagy egy fájl vagy mappa
+	A file on this computer	Egy fájl ezen a számítógépen
+	A folder on this computer	Egy mappa ezen a számítógépen
+	Import a List…	Lista importálása…
+	Adds the resources of a list exported from DTF Craft	Hozzáadja a DTF Craftból exportált lista erőforrásait
+	Export the List…	A lista exportálása…
+	Your resources in a .json file, for another computer	Az erőforrásai egy .json fájlban, egy másik számítógéphez
+	List exported: {path}	Lista exportálva: {path}
+	Save	Mentés

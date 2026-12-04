@@ -75,6 +75,7 @@ pub(crate) mod dtf_home;
 pub mod dtf_panel;
 pub mod gang_sheet_ui;
 pub mod mockup_ui;
+pub mod resources;
 /// DTF Craft: the start screen's background illustration, from Pixabay.
 pub mod home_image;
 /// DTF Craft: Stéphane Glacet's offers (training, quotes) in the DTF and Help menus.
@@ -668,6 +669,8 @@ pub struct PhotocraftApp {
     pub(crate) mockup: Option<mockup_ui::MockupDialog>,
     /// DTF Craft: the beta window and the bug report open (beta).
     pub(crate) beta: beta::BetaState,
+    /// DTF › Manage Resources… window (resources, DTF Craft).
+    pub(crate) resources: Option<resources::Manager>,
     /// DTF Craft: the start screen's Pixabay illustration.
     pub(crate) home_image: home_image::HomeImage,
     /// ⌘Z history of each open parameter dialog (edit_history).

@@ -647,3 +647,54 @@
 	{size} MB	{size} MB
 	{size} KB	{size} KB
 	{size} B	{size} B
+# DTF Craft (42)
+	{name}: {n} pages, page 1 added: choose the page under Selected Visual	{name}: {n} trang, đã thêm trang 1: chọn trang trong mục Hình đang chọn
+	Only a PDF or Illustrator file has pages	Chỉ tệp PDF hoặc Illustrator mới có trang
+	Mockup opened as a new document. DTF › Mockup… brings its window back as you left it.	Đã mở mockup thành tài liệu mới. DTF › Mockup… đưa cửa sổ trở lại như lúc bạn rời đi.
+	Open in DTF Craft	Mở trong DTF Craft
+	The mockup as a new document, without saving a file	Mockup thành tài liệu mới, không lưu tệp
+	Import Images (PNG, SVG, PDF, AI)	Nhập hình ảnh (PNG, SVG, PDF, AI)
+	At the photo's resolution, then opened as a new document. The PDF keeps the photo's real size.	Theo độ phân giải của ảnh, rồi mở thành tài liệu mới. PDF giữ kích thước thật của ảnh.
+	Open: the mockup becomes a new document, no file saved. DTF › Mockup… brings this window back as it is.	Mở: mockup thành tài liệu mới, không lưu tệp. DTF › Mockup… đưa cửa sổ này trở lại nguyên trạng.
+	Page:	Trang:
+	p.	tr.
+	{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)	{name}: không đọc được tệp EPS: hãy lưu thành PDF từ Illustrator (File › Save As › Adobe PDF)
+	{name}: this Illustrator file has no PDF content: save it again with “Create PDF Compatible File” checked, or as a PDF	{name}: tệp Illustrator này không có nội dung PDF: hãy lưu lại với “Create PDF Compatible File” được chọn, hoặc lưu thành PDF
+	Manage Resources…	Quản lý tài nguyên…
+	External Resources	Tài nguyên bên ngoài
+	Control Target Generator	Trình tạo bảng kiểm tra
+	Color Scheme Designer	Color Scheme Designer
+	Give the resource a name	Hãy đặt tên cho tài nguyên
+	Give a web address, or a file or folder on this computer	Hãy nhập địa chỉ web, hoặc một tệp hay thư mục trên máy tính này
+	The name or the address is too long	Tên hoặc địa chỉ quá dài
+	Only web links (https://…) and files or folders on this computer	Chỉ liên kết web (https://…) và tệp hoặc thư mục trên máy tính này
+	The name or the address has a line break	Tên hoặc địa chỉ có dấu xuống dòng
+	{name} can't be opened: {error}	Không mở được {name}: {error}
+	Opened: {name}	Đã mở: {name}
+	At most {n} resources	Tối đa {n} tài nguyên
+	This file isn't a DTF Craft resource list	Tệp này không phải danh sách tài nguyên DTF Craft
+	{n} resources added	Đã thêm {n} tài nguyên
+	Web pages, files or folders opened from the bottom of the DTF menu.	Trang web, tệp hoặc thư mục mở từ cuối menu DTF.
+	Name	Tên
+	Address	Địa chỉ
+	provided	có sẵn
+	Show in the Menu	Hiện trong menu
+	Hide from the Menu	Ẩn khỏi menu
+	Move Up	Lên
+	Move Down	Xuống
+	Edit	Sửa
+	No resources of your own yet: add one below.	Chưa có tài nguyên của riêng bạn: thêm một mục bên dưới.
+	Edit the Resource	Sửa tài nguyên
+	Add a Resource	Thêm tài nguyên
+	Supplier's ink sheet	Tài liệu nhà cung cấp mực
+	File…	Tệp…
+	Folder…	Thư mục…
+	https://… or a file or folder	https://… hoặc một tệp hay thư mục
+	A file on this computer	Một tệp trên máy tính này
+	A folder on this computer	Một thư mục trên máy tính này
+	Import a List…	Nhập danh sách…
+	Adds the resources of a list exported from DTF Craft	Thêm tài nguyên từ danh sách đã xuất từ DTF Craft
+	Export the List…	Xuất danh sách…
+	Your resources in a .json file, for another computer	Tài nguyên của bạn trong tệp .json, cho máy tính khác
+	List exported: {path}	Đã xuất danh sách: {path}
+	Save	Lưu

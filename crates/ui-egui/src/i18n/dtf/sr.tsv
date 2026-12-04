@@ -637,3 +637,54 @@
 	{size} MB	{size} MB
 	{size} KB	{size} KB
 	{size} B	{size} B
+# DTF Craft (42)
+	{name}: {n} pages, page 1 added: choose the page under Selected Visual	{name}: {n} strana, dodata strana 1: izaberite stranu u odeljku Izabrani motiv
+	Only a PDF or Illustrator file has pages	Samo PDF ili Illustrator datoteka ima strane
+	Mockup opened as a new document. DTF › Mockup… brings its window back as you left it.	Mockup otvoren kao novi dokument. DTF › Mockup… vraća prozor onakav kakav ste ga ostavili.
+	Open in DTF Craft	Otvori u DTF Craft
+	The mockup as a new document, without saving a file	Mockup kao novi dokument, bez čuvanja datoteke
+	Import Images (PNG, SVG, PDF, AI)	Uvezi slike (PNG, SVG, PDF, AI)
+	At the photo's resolution, then opened as a new document. The PDF keeps the photo's real size.	U rezoluciji fotografije, zatim otvoreno kao novi dokument. PDF zadržava stvarnu veličinu fotografije.
+	Open: the mockup becomes a new document, no file saved. DTF › Mockup… brings this window back as it is.	Otvori: mockup postaje novi dokument, datoteka se ne čuva. DTF › Mockup… vraća ovaj prozor nepromenjen.
+	Page:	Strana:
+	p.	str.
+	{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)	{name}: EPS datoteke ne mogu da se pročitaju: sačuvajte je kao PDF iz Illustratora (File › Save As › Adobe PDF)
+	{name}: this Illustrator file has no PDF content: save it again with “Create PDF Compatible File” checked, or as a PDF	{name}: ova Illustrator datoteka nema PDF sadržaj: sačuvajte je ponovo sa označenim „Create PDF Compatible File“, ili kao PDF
+	Manage Resources…	Upravljaj resursima…
+	External Resources	Spoljni resursi
+	Control Target Generator	Generator kontrolnih karti
+	Color Scheme Designer	Color Scheme Designer
+	Give the resource a name	Dajte resursu naziv
+	Give a web address, or a file or folder on this computer	Navedite veb adresu, ili datoteku ili fasciklu na ovom računaru
+	The name or the address is too long	Naziv ili adresa je predugačka
+	Only web links (https://…) and files or folders on this computer	Samo veb linkovi (https://…) i datoteke ili fascikle na ovom računaru
+	The name or the address has a line break	Naziv ili adresa sadrži prelom reda
+	{name} can't be opened: {error}	{name} ne može da se otvori: {error}
+	Opened: {name}	Otvoreno: {name}
+	At most {n} resources	Najviše {n} resursa
+	This file isn't a DTF Craft resource list	Ova datoteka nije lista resursa DTF Craft
+	{n} resources added	Dodato resursa: {n}
+	Web pages, files or folders opened from the bottom of the DTF menu.	Veb stranice, datoteke ili fascikle koje se otvaraju sa dna menija DTF.
+	Name	Naziv
+	Address	Adresa
+	provided	ugrađen
+	Show in the Menu	Prikaži u meniju
+	Hide from the Menu	Sakrij iz menija
+	Move Up	Pomeri gore
+	Move Down	Pomeri dole
+	Edit	Izmeni
+	No resources of your own yet: add one below.	Još nema vaših resursa: dodajte jedan ispod.
+	Edit the Resource	Izmeni resurs
+	Add a Resource	Dodaj resurs
+	Supplier's ink sheet	List dobavljača boja
+	File…	Datoteka…
+	Folder…	Fascikla…
+	https://… or a file or folder	https://… ili datoteka ili fascikla
+	A file on this computer	Datoteka na ovom računaru
+	A folder on this computer	Fascikla na ovom računaru
+	Import a List…	Uvezi listu…
+	Adds the resources of a list exported from DTF Craft	Dodaje resurse iz liste izvezene iz DTF Craft
+	Export the List…	Izvezi listu…
+	Your resources in a .json file, for another computer	Vaši resursi u .json datoteci, za drugi računar
+	List exported: {path}	Lista izvezena: {path}
+	Save	Sačuvaj

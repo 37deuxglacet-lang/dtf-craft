@@ -235,6 +235,78 @@ pub fn import(name: &str, bytes: &[u8], opts: &ImportOptions, ctl: &Interrupt) -
     Ok(ImportResult { warnings, document: doc, source_read_only: false, preview_only: false })
 }
 
+/// One page drawn on a transparent background (a visual placed on something else: DTF Craft's
+/// mockup): its pixels in straight-alpha RGBA8, its size and the resolution it was drawn at.
+#[derive(Clone, Debug)]
+pub struct PageImage {
+    pub width: u32,
+    pub height: u32,
+    /// Dots per inch: the page keeps its physical size (pixels / dpi inches).
+    pub dpi: f64,
+    pub rgba: Vec<u8>,
+    /// The PDF's number of pages.
+    pub pages: usize,
+}
+
+/// How many pages the PDF has.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn page_count(bytes: &[u8]) -> Result<usize, IoError> {
+    let pdf = craft_pdf::open_slice_with_options(bytes, None, &craft_pdf::OpenOptions::default()).map_err(open_error)?;
+    Ok(pdf.pages().len())
+}
+
+/// PDF pages are not counted in the web build.
+#[cfg(target_arch = "wasm32")]
+pub fn page_count(_bytes: &[u8]) -> Result<usize, IoError> {
+    Err(IoError::Unsupported("PDF import needs the desktop build".into()))
+}
+
+/// Page `page` (1-based) drawn at `dpi` (lowered if the renderer's bounds need it) on a
+/// transparent background, unlike [`import`], which composites onto white.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn render_page_transparent(bytes: &[u8], page: usize, dpi: f64) -> Result<PageImage, IoError> {
+    let pdf = craft_pdf::open_slice_with_options(bytes, None, &craft_pdf::OpenOptions::default()).map_err(open_error)?;
+    let pages = pdf.pages().len();
+    if pages == 0 {
+        return Err(IoError::Unsupported("PDF has no pages".into()));
+    }
+    if page == 0 || page > pages {
+        return Err(IoError::Unsupported(format!("PDF has {pages} pages: there is no page {page}")));
+    }
+    let p = &pdf.pages()[page - 1];
+    let (w_pt, h_pt) = p.render_dimensions();
+    if !w_pt.is_finite() || !h_pt.is_finite() || w_pt <= 0.0 || h_pt <= 0.0 {
+        return Err(IoError::Unsupported(format!("PDF page {page} has no area")));
+    }
+    let sizes = [(f64::from(w_pt), f64::from(h_pt))];
+    let requested = if dpi.is_finite() && dpi > 0.0 { dpi } else { 300.0 };
+    let dpi = effective_dpi(requested, &sizes, u64::from(raster::MAX_SIDE), raster::MAX_PIXELS, raster::MAX_PIXELS);
+    let (width, height) = (page_pixels(sizes[0].0, dpi), page_pixels(sizes[0].1, dpi));
+    let cache = RenderCache::new();
+    let options =
+        raster::Options { scale: [(dpi / 72.0) as f32; 2], size: Some([width, height]), offset: [0.0, 0.0], background: [0, 0, 0, 0], color_replacement: None };
+    let rendered = render_page(p, &cache, &options, &Interrupt::NONE).map_err(|error| render_error(page, dpi, error))?;
+    // craft-pdf gives premultiplied RGBA8: back to straight alpha.
+    let mut rgba = rendered.bytes().to_vec();
+    for px in rgba.chunks_exact_mut(4) {
+        let a = u32::from(px[3]);
+        if a == 0 {
+            px[..3].fill(0);
+        } else if a < 255 {
+            for c in &mut px[..3] {
+                *c = ((u32::from(*c) * 255 + a / 2) / a).min(255) as u8;
+            }
+        }
+    }
+    Ok(PageImage { width, height, dpi, rgba, pages })
+}
+
+/// PDF pages are not drawn in the web build.
+#[cfg(target_arch = "wasm32")]
+pub fn render_page_transparent(_bytes: &[u8], _page: usize, _dpi: f64) -> Result<PageImage, IoError> {
+    Err(IoError::Unsupported("PDF import needs the desktop build".into()))
+}
+
 /// Renders one page, forwarding `ctl`'s cancellation to craft-pdf while it interprets content.
 ///
 /// craft-pdf checks `InterpreterSettings::cancelled` between content operators, so a dense

@@ -7,14 +7,15 @@
 //! * Left column, in three numbered steps: **Product Photo** (a PNG or JPG of the garment),
 //!   **Scale** (a line drawn on the photo along something whose length is known, the chest width
 //!   say, and that length in cm: the photo's pixels per cm, and rulers in cm round it) and
-//!   **Visuals** (PNG or SVG files, or the open document; each arrives at its print size, its
+//!   **Visuals** (PNG, SVG, PDF or Illustrator files, or the open document; each arrives at its print size, its
 //!   pixels at its resolution). Visuals wait for the scale: without it their size means nothing.
 //! * Canvas: the photo with the visuals on it as they would print (fabric shadows and folds), the
 //!   reference line (its ends can be dragged) and the rulers. A click picks a visual, a drag moves
 //!   it; its size in cm is written under it.
 //! * Right column, in folding sections: **Selected Visual** (width and height in cm, proportions
 //!   kept or not, rotation, centre on the reference line, delete), **Rendering** (fabric shadows,
-//!   folds, ink opacity) and **Export** (PNG or JPG), folded.
+//!   folds, ink opacity) and **Export** (PNG, JPG, PDF, TIFF or WebP; or Open in DTF Craft, no file
+//!   written), folded.
 //! * Status bar: the scale, the photo's size in cm, the visuals, the last message.
 //!
 //! The sizes are the mockup's only: the visuals' files are not changed. Export renders the mockup
@@ -27,8 +28,9 @@
 //! Control channel: `ui.menu.invoke {"id":"dtf.mockup","params":{"ui":{…}}}` with `photo` (a
 //! path), `scale` (`from`, `to`: photo pixels, `cm`), `draw` (arm the line), `addFiles`,
 //! `addDocument`, `select` (index or `null`), `visual` (`index`, `x`, `y`, `widthCm`, `heightCm`,
-//! `lock`, `rotation`), `center`, `remove` (index), `render` (`shadows`, `folds`, `opacity`),
-//! `format` (`png`/`jpg`), `export` (path), `cancel`.
+//! `lock`, `rotation`), `page` (the selected visual's PDF page), `center`, `remove` (index), `render`
+//! (`shadows`, `folds`, `opacity`), `format` (`png`/`jpg`/`pdf`/`tif`/`webp`), `export` (path),
+//! `openInApp`, `cancel`.
 
 use egui::{Align2, Color32, FontId, Pos2, Rect as ERect, Sense, Shape, Stroke, StrokeKind, TextureHandle, pos2, vec2};
 use photocraft_algo::transform::Homography;
@@ -76,8 +78,54 @@ const MAX_ZOOM: f32 = 8.0;
 /// Where a visual comes from: the export reloads it from there.
 #[derive(Clone, Debug, PartialEq)]
 enum Origin {
-    File(String),
+    /// A file, and its page (a PDF or Illustrator file; 1 for the others).
+    File(String, usize),
     Document(DocId),
+}
+
+/// The export's format.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Format {
+    Png,
+    Jpg,
+    Pdf,
+    Tiff,
+    Webp,
+}
+
+impl Format {
+    const ALL: [Format; 5] = [Format::Png, Format::Jpg, Format::Pdf, Format::Tiff, Format::Webp];
+
+    fn ext(self) -> &'static str {
+        match self {
+            Format::Png => "png",
+            Format::Jpg => "jpg",
+            Format::Pdf => "pdf",
+            Format::Tiff => "tif",
+            Format::Webp => "webp",
+        }
+    }
+
+    fn label(self) -> &'static str {
+        match self {
+            Format::Png => "PNG",
+            Format::Jpg => "JPG",
+            Format::Pdf => "PDF",
+            Format::Tiff => "TIFF",
+            Format::Webp => "WebP",
+        }
+    }
+
+    fn from_ext(ext: &str) -> Option<Format> {
+        Some(match ext.trim_start_matches('.').to_ascii_lowercase().as_str() {
+            "png" => Format::Png,
+            "jpg" | "jpeg" => Format::Jpg,
+            "pdf" => Format::Pdf,
+            "tif" | "tiff" => Format::Tiff,
+            "webp" => Format::Webp,
+            _ => return None,
+        })
+    }
 }
 
 /// Edit › Transform's tools, in its menu order.
@@ -151,6 +199,8 @@ fn style_label(s: WarpStyle) -> &'static str {
 struct Item {
     origin: Origin,
     visual: Visual,
+    /// Its file's number of pages (a PDF's; 1 for the others).
+    pages: usize,
     /// Its corners on the photo (photo pixels, clockwise from the top left) and its warp.
     placement: Placement,
     lock: bool,
@@ -540,7 +590,9 @@ pub struct MockupDialog {
     shadows: f32,
     folds: f32,
     opacity: f32,
-    jpg: bool,
+    format: Format,
+    /// Set aside after "Open in DTF Craft": not drawn, kept as it is until DTF › Mockup….
+    hidden: bool,
     closed: [bool; 4],
     status: String,
     drag: Option<Drag>,
@@ -579,7 +631,8 @@ impl MockupDialog {
             shadows: cmd::DEFAULT_SHADOWS as f32,
             folds: cmd::DEFAULT_FOLDS as f32,
             opacity: cmd::DEFAULT_OPACITY as f32,
-            jpg: false,
+            format: Format::Png,
+            hidden: false,
             closed: [false, false, false, true],
             status: String::new(),
             drag: None,
@@ -668,7 +721,7 @@ impl MockupDialog {
         [(base[0] + step).min(f64::from(ph.width)), (base[1] + step).min(f64::from(ph.height))]
     }
 
-    fn add_visual(&mut self, origin: Origin, v: Visual) -> Result<(), String> {
+    fn add_visual(&mut self, origin: Origin, v: Visual, pages: usize) -> Result<(), String> {
         let Some(ppcm) = self.ppcm() else { return Err(tl!("Set the scale first").to_string()) };
         if self.items.len() >= MAX_ITEMS {
             return Err(crate::i18n::fmt(tl!("At most {n} visuals"), &[("n", &MAX_ITEMS.to_string())]));
@@ -677,6 +730,7 @@ impl MockupDialog {
         let corners = cmd::rect_corners(self.landing(), w * ppcm, h * ppcm, 0.0);
         self.items.push(Item {
             origin,
+            pages: pages.max(1),
             thumb: Some(preview_image(&v)),
             visual: v,
             placement: Placement { corners, bend: Bend::default() },
@@ -689,6 +743,32 @@ impl MockupDialog {
         self.sized_at = Some(ppcm);
         self.selected = Some(self.items.len() - 1);
         self.closed[SECTION_VISUAL] = false;
+        self.dirty = true;
+        Ok(())
+    }
+
+    /// Visual `i` drawn from page `page` of its PDF: same centre and rotation, at the page's own
+    /// print size.
+    fn set_page(&mut self, i: usize, page: usize) -> Result<(), String> {
+        let k = self.ppcm().ok_or(tl!("Set the scale first"))?;
+        let it = self.items.get_mut(i).ok_or("no such visual")?;
+        let Origin::File(path, current) = &it.origin else { return Err(tl!("Only a PDF or Illustrator file has pages").to_string()) };
+        let page = page.clamp(1, it.pages);
+        if page == *current {
+            return Ok(());
+        }
+        let path = path.clone();
+        let (v, pages) = cmd::load_visual_file(&path, page).map_err(|e| e.to_string())?;
+        let (w, h) = cmd::natural_size_cm(&v);
+        it.placement = Placement { corners: cmd::rect_corners(it.center(), w * k, h * k, it.rotation()), bend: Bend::default() };
+        it.origin = Origin::File(path, page);
+        it.pages = pages;
+        it.thumb = Some(preview_image(&v));
+        it.visual = v;
+        it.tex = None;
+        it.cache = None;
+        it.placed = None;
+        self.status.clear();
         self.dirty = true;
         Ok(())
     }
@@ -988,7 +1068,8 @@ impl MockupDialog {
         let zone_of: Vec<Option<usize>> = (0..self.items.len()).map(|i| self.zone_of(i)).collect();
         for (k, it) in self.items.iter().enumerate() {
             let mut v = match &it.origin {
-                Origin::File(path) => json!({"path": path}),
+                Origin::File(path, page) if cmd::is_pdf_file(path) => json!({"path": path, "page": page}),
+                Origin::File(path, _) => json!({"path": path}),
                 Origin::Document(id) => {
                     let i = app
                         .session
@@ -1035,7 +1116,8 @@ impl MockupDialog {
             "selected": self.selected,
             "tool": self.tool.map(Tool::id),
             "render": {"shadows": self.shadows, "folds": self.folds, "opacity": self.opacity},
-            "format": if self.jpg { "jpg" } else { "png" },
+            "format": self.format.ext(),
+            "hidden": self.hidden,
             "status": self.status,
         })
     }
@@ -1056,11 +1138,19 @@ fn bend_json(b: &Bend) -> Value {
 // ---------------------------------------------------------------- opening, files, export
 
 pub fn open(app: &mut PhotocraftApp) {
+    if let Some(d) = app.mockup.as_mut() {
+        d.hidden = false;
+    }
     if app.mockup.is_none() {
         app.mockup = Some(MockupDialog::new());
         // In beta: its window, the first time in this version.
         crate::beta::opened(app, cmd::MOCKUP);
     }
+}
+
+/// Whether the Mockup window is on screen (open and not set aside).
+pub fn visible(app: &PhotocraftApp) -> bool {
+    app.mockup.as_ref().is_some_and(|d| !d.hidden)
 }
 
 fn set_status(app: &mut PhotocraftApp, msg: String) {
@@ -1140,23 +1230,47 @@ pub fn zones_from_document(app: &mut PhotocraftApp) -> Result<usize, String> {
     Ok(n)
 }
 
-/// PNG and SVG visuals from disk; failures go to the status line.
+/// PNG, SVG, PDF and Illustrator visuals from disk (a PDF's first page); failures go to the
+/// status line.
 pub fn add_files(app: &mut PhotocraftApp, paths: &[String]) {
     let Some(d) = app.mockup.as_mut() else { return };
     let mut errors = Vec::new();
     for path in paths {
-        match gang::load_file(path) {
-            Ok(v) => {
-                if let Err(e) = d.add_visual(Origin::File(path.clone()), v) {
+        match cmd::load_visual_file(path, 1) {
+            Ok((v, pages)) => {
+                let name = v.name.clone();
+                if let Err(e) = d.add_visual(Origin::File(path.clone(), 1), v, pages) {
                     errors.push(e);
                     break;
                 }
+                if pages > 1 {
+                    errors.push(crate::i18n::fmt(
+                        tl!("{name}: {n} pages, page 1 added: choose the page under Selected Visual"),
+                        &[("name", &name), ("n", &pages.to_string())],
+                    ));
+                }
             }
-            Err(e) => errors.push(e.to_string()),
+            Err(e) => errors.push(explain(path, e.to_string())),
         }
     }
     if !errors.is_empty() {
         d.status = errors.join(" · ");
+    }
+}
+
+/// The engine's message for a file that can't be read, in the interface's language when it says
+/// how to save it (EPS, Illustrator without PDF content).
+fn explain(path: &str, e: String) -> String {
+    let name = std::path::Path::new(path).file_name().map_or_else(|| path.to_string(), |n| n.to_string_lossy().into_owned());
+    if e.contains("EPS files can't be read") {
+        crate::i18n::fmt(tl!("{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)"), &[("name", &name)])
+    } else if e.contains("has no PDF content") {
+        crate::i18n::fmt(
+            tl!("{name}: this Illustrator file has no PDF content: save it again with “Create PDF Compatible File” checked, or as a PDF"),
+            &[("name", &name)],
+        )
+    } else {
+        e
     }
 }
 
@@ -1165,10 +1279,11 @@ pub fn add_document(app: &mut PhotocraftApp) -> Result<(), String> {
     let st = app.session.active().ok_or(tl!("Open a document first"))?;
     let v = gang::load_document(&st.doc, &st.doc.name).map_err(|e| e.to_string())?;
     let id = st.doc.id;
-    app.mockup.as_mut().map_or(Ok(()), |d| d.add_visual(Origin::Document(id), v))
+    app.mockup.as_mut().map_or(Ok(()), |d| d.add_visual(Origin::Document(id), v, 1))
 }
 
-/// Files dropped on the window: the photo first (PNG or JPG), then the visuals (PNG or SVG).
+/// Files dropped on the window: the photo first (PNG or JPG), then the visuals (PNG, SVG, PDF or
+/// AI).
 pub fn drop_files(app: &mut PhotocraftApp, files: &[egui::DroppedFileHandle]) {
     let paths: Vec<String> = files.iter().map(|f| f.path()).filter(|p| p.is_absolute()).map(|p| p.to_string_lossy().into_owned()).collect();
     let mut visuals = Vec::new();
@@ -1208,13 +1323,13 @@ fn pick_photo(app: &mut PhotocraftApp) {
 fn pick_visuals(app: &mut PhotocraftApp) {
     let initial_dir = crate::file_dialog::last_used_dir(&app.ui.recent_files);
     let r = app.ask_file(
-        FileDialogRequest::Open { multiple: true, initial_dir, extensions: Some(vec!["png".into(), "svg".into(), "svgz".into()]) },
+        FileDialogRequest::Open { multiple: true, initial_dir, extensions: Some(cmd::VISUAL_EXTENSIONS.iter().map(|e| e.to_string()).collect()) },
         |app, answer| match answer {
             FileDialogAnswer::Paths(paths) => {
                 add_files(app, &paths);
                 Ok(Value::Null)
             }
-            _ => Err("PNG and SVG files are added from a folder on this computer".to_string()),
+            _ => Err("PNG, SVG, PDF and AI files are added from a folder on this computer".to_string()),
         },
     );
     if let Err(e) = r
@@ -1227,6 +1342,41 @@ fn pick_visuals(app: &mut PhotocraftApp) {
 /// Renders the mockup at the photo's resolution, writes it to `path` and opens it; the window
 /// closes on success.
 fn export_to(app: &mut PhotocraftApp, path: &str) -> Result<Value, String> {
+    let mut params = render_params(app)?;
+    params["output"] = json!(path);
+    match app.run(cmd::MOCKUP, params) {
+        Ok(v) => {
+            app.mockup = None;
+            Ok(v)
+        }
+        Err(e) => {
+            set_status(app, e.clone());
+            Err(e)
+        }
+    }
+}
+
+/// Renders the mockup at the photo's resolution and opens it as a new document, without writing
+/// a file. The window is set aside as it is: DTF › Mockup… brings it back.
+pub fn open_in_app(app: &mut PhotocraftApp) -> Result<Value, String> {
+    let params = render_params(app)?;
+    match app.run(cmd::MOCKUP, params) {
+        Ok(v) => {
+            if let Some(d) = app.mockup.as_mut() {
+                d.hidden = true;
+            }
+            app.ui.status = tl!("Mockup opened as a new document. DTF › Mockup… brings its window back as you left it.").into();
+            Ok(v)
+        }
+        Err(e) => {
+            set_status(app, e.clone());
+            Err(e)
+        }
+    }
+}
+
+/// The render's params, the product zones written as PNG masks in the temporary folder.
+fn render_params(app: &PhotocraftApp) -> Result<Value, String> {
     let d = app.mockup.as_ref().ok_or("Mockup isn't open")?;
     let mut params = d.params(app)?;
     // The zones go to the render as PNG masks in the temporary folder.
@@ -1241,17 +1391,7 @@ fn export_to(app: &mut PhotocraftApp, path: &str) -> Result<Value, String> {
         }
         params["zones"] = json!(paths);
     }
-    params["output"] = json!(path);
-    match app.run(cmd::MOCKUP, params) {
-        Ok(v) => {
-            app.mockup = None;
-            Ok(v)
-        }
-        Err(e) => {
-            set_status(app, e.clone());
-            Err(e)
-        }
-    }
+    Ok(params)
 }
 
 fn export(app: &mut PhotocraftApp) {
@@ -1261,7 +1401,7 @@ fn export(app: &mut PhotocraftApp) {
         return;
     }
     let name = d.photo.as_ref().map_or("Mockup".to_string(), |p| format!("{} mockup", p.name));
-    let suggested = format!("{name}.{}", if d.jpg { "jpg" } else { "png" });
+    let suggested = format!("{name}.{}", d.format.ext());
     let r = app.pick_save(&suggested, |app, path| export_to(app, &path));
     if let Err(e) = r
         && e != crate::file_dialog::CANCELLED
@@ -1457,10 +1597,19 @@ fn control(app: &mut PhotocraftApp, ui: &Value) -> Result<Value, String> {
         d.dirty = true;
     }
     if let Some(f) = ui.get("format").and_then(Value::as_str) {
-        d.jpg = f.eq_ignore_ascii_case("jpg") || f.eq_ignore_ascii_case("jpeg");
+        d.format = Format::from_ext(f).ok_or_else(|| format!("no format {f}: png, jpg, pdf, tif or webp"))?;
+    }
+    if let Some(page) = ui.get("page").and_then(Value::as_u64)
+        && let Some(d) = app.mockup.as_mut()
+    {
+        let i = d.selected.ok_or("no visual selected")?;
+        d.set_page(i, page as usize)?;
     }
     if let Some(path) = ui.get("export").and_then(Value::as_str) {
         return export_to(app, path);
+    }
+    if ui.get("openInApp").and_then(Value::as_bool) == Some(true) {
+        return open_in_app(app);
     }
     if ui.get("cancel").and_then(Value::as_bool) == Some(true) {
         app.mockup = None;
@@ -1479,13 +1628,14 @@ struct Actions {
     add_files: bool,
     add_document: bool,
     export: bool,
+    open_in_app: bool,
     cancel: bool,
     report_bug: bool,
 }
 
 pub fn show(app: &mut PhotocraftApp, ctx: &egui::Context) {
     let _dtf = crate::dtf_i18n::scope();
-    if app.mockup.is_none() {
+    if !visible(app) {
         return;
     }
     let has_doc =
@@ -1536,6 +1686,9 @@ pub fn show(app: &mut PhotocraftApp, ctx: &egui::Context) {
     }
     if act.export {
         export(app);
+    }
+    if act.open_in_app {
+        let _ = open_in_app(app);
     }
     if act.cancel {
         app.mockup = None;
@@ -1591,7 +1744,7 @@ fn ready(d: &MockupDialog) -> bool {
 }
 
 /// The header: the logo, "DTF Mockup" (its last word in the logo's magenta) and the BETA badge,
-/// then Report a Bug, Cancel and Export… on the right.
+/// then Report a Bug, Cancel, Open in DTF Craft and Export… on the right.
 fn header_bar(ui: &mut egui::Ui, d: &mut MockupDialog, rect: ERect, t: &Tokens, act: &mut Actions) {
     let p = ui.painter().clone();
     p.rect_filled(rect, 0.0, Color32::WHITE);
@@ -1615,12 +1768,16 @@ fn header_bar(ui: &mut egui::Ui, d: &mut MockupDialog, rect: ERect, t: &Tokens, 
             .layout(egui::Layout::left_to_right(egui::Align::Center)),
     );
     crate::beta::badge(&mut bx);
-    let buttons = ERect::from_min_max(pos2(rect.right() - 470.0, rect.top()), rect.max).shrink2(vec2(16.0, 10.0));
+    let buttons = ERect::from_min_max(pos2(rect.right() - 640.0, rect.top()), rect.max).shrink2(vec2(16.0, 10.0));
     let mut b = ui.new_child(egui::UiBuilder::new().max_rect(buttons).layout(egui::Layout::right_to_left(egui::Align::Center)));
     let ok = ready(d);
     let r = b.add_enabled_ui(ok, |h| widgets::primary_button(h, tl!("Export…"), 120.0)).inner;
     if r.on_disabled_hover_text(tl!("A photo, its scale and at least one visual")).clicked() {
         act.export = true;
+    }
+    let r = b.add_enabled_ui(ok, |h| widgets::secondary_button(h, tl!("Open in DTF Craft"), 160.0)).inner;
+    if r.on_hover_text(tl!("The mockup as a new document, without saving a file")).clicked() {
+        act.open_in_app = true;
     }
     if widgets::secondary_button(&mut b, tl!("Cancel"), 90.0).clicked() {
         act.cancel = true;
@@ -1739,7 +1896,7 @@ fn left_column(ui: &mut egui::Ui, d: &mut MockupDialog, rect: ERect, t: &Tokens,
             let ppcm = d.ppcm();
             let scaled = ppcm.is_some();
             ui.add_enabled_ui(scaled, |ui| {
-                if blue_button(ui, tl!("Import Images (PNG, SVG)"), ui.available_width(), false).clicked() {
+                if blue_button(ui, tl!("Import Images (PNG, SVG, PDF, AI)"), ui.available_width(), false).clicked() {
                     act.add_files = true;
                 }
                 ui.add_enabled_ui(has_doc, |ui| {
@@ -1783,7 +1940,10 @@ fn left_column(ui: &mut egui::Ui, d: &mut MockupDialog, rect: ERect, t: &Tokens,
                 let dpi = crate::i18n::fmt(tl!("{dpi} ppi"), &[("dpi", &format!("{:.0}", it.visual.dpi))]);
                 let (wp, hp) = it.size_px();
                 let k = ppcm.unwrap_or(1.0);
-                let sub = format!("{} × {} cm · {dpi}", num_text(wp / k, 1), num_text(hp / k, 1));
+                let mut sub = format!("{} × {} cm · {dpi}", num_text(wp / k, 1), num_text(hp / k, 1));
+                if let (Origin::File(_, page), true) = (&it.origin, it.pages > 1) {
+                    sub = format!("{} {page}/{} · {sub}", tl!("p."), it.pages);
+                }
                 ui.painter().text(pos2(img.right() + 8.0, row.top() + 27.0), Align2::LEFT_TOP, sub, FontId::proportional(11.0), t.text_faint);
                 let x = ERect::from_center_size(pos2(row.right() - 16.0, row.center().y), vec2(18.0, 18.0));
                 let xr = ui.interact(x, ui.scope_id().with(("mockup-x", i)), Sense::click());
@@ -1956,8 +2116,16 @@ fn visual_section(ui: &mut egui::Ui, d: &mut MockupDialog, t: &Tokens) {
     let mut center = false;
     let mut delete = false;
     let mut changed = false;
+    let mut page_to = None;
     if let Some(it) = d.items.get_mut(i) {
         ui.label(egui::RichText::new(&it.visual.name).font(crate::theme::semibold(12.5)).color(t.text));
+        if let (Origin::File(_, page), true) = (&it.origin, it.pages > 1) {
+            let mut p = *page as f32;
+            let unit = format!("/ {}", it.pages);
+            if number_row(ui, tl!("Page:"), &mut p, 1.0..=it.pages as f32, &unit, 0) && p.round() as usize != *page {
+                page_to = Some(p.round().max(1.0) as usize);
+            }
+        }
         let (wp, hp) = it.size_px();
         let (w0, h0) = ((wp / k) as f32, (hp / k) as f32);
         let (mut w, mut h) = (w0, h0);
@@ -2011,6 +2179,11 @@ fn visual_section(ui: &mut egui::Ui, d: &mut MockupDialog, t: &Tokens) {
     }
     if changed {
         d.dirty = true;
+    }
+    if let Some(page) = page_to
+        && let Err(e) = d.set_page(i, page)
+    {
+        d.status = e;
     }
     if center {
         d.center(i);
@@ -2105,20 +2278,32 @@ fn render_section(ui: &mut egui::Ui, d: &mut MockupDialog, t: &Tokens) {
 
 fn export_section(ui: &mut egui::Ui, d: &mut MockupDialog, t: &Tokens, act: &mut Actions) {
     ui.horizontal(|ui| {
-        let w = (ui.available_width() - 8.0) / 2.0;
-        if toggle_button(ui, "PNG", !d.jpg, w).clicked() {
-            d.jpg = false;
-        }
-        if toggle_button(ui, "JPG", d.jpg, w).clicked() {
-            d.jpg = true;
+        ui.spacing_mut().item_spacing.x = 4.0;
+        let w = (ui.available_width() - 4.0 * (Format::ALL.len() - 1) as f32) / Format::ALL.len() as f32;
+        for f in Format::ALL {
+            if toggle_button(ui, f.label(), d.format == f, w).clicked() {
+                d.format = f;
+            }
         }
     });
-    ui.label(egui::RichText::new(tl!("At the photo's resolution, then opened as a new document.")).size(11.0).color(t.text_faint));
+    ui.label(
+        egui::RichText::new(tl!("At the photo's resolution, then opened as a new document. The PDF keeps the photo's real size."))
+            .size(11.0)
+            .color(t.text_faint),
+    );
     let ok = ready(d);
     let w = ui.available_width();
     if ui.add_enabled_ui(ok, |ui| widgets::primary_button(ui, tl!("Export…"), w)).inner.clicked() {
         act.export = true;
     }
+    if ui.add_enabled_ui(ok, |ui| widgets::secondary_button(ui, tl!("Open in DTF Craft"), w)).inner.clicked() {
+        act.open_in_app = true;
+    }
+    ui.label(
+        egui::RichText::new(tl!("Open: the mockup becomes a new document, no file saved. DTF › Mockup… brings this window back as it is."))
+            .size(11.0)
+            .color(t.text_faint),
+    );
 }
 
 fn status_bar(ui: &mut egui::Ui, d: &MockupDialog, rect: ERect, t: &Tokens) {
@@ -2771,6 +2956,74 @@ mod tests {
         (photo, logo)
     }
 
+    /// A two-page PDF: a red 1 × 0.5 in band, then a 2 in blue square.
+    fn two_page_pdf(dir: &std::path::Path) -> String {
+        let pages = [(200.0, 100.0, "1 0 0 rg 20 20 72 36 re f"), (144.0, 144.0, "0 0 1 rg 0 0 144 144 re f")];
+        let kids: Vec<String> = (0..2).map(|i| format!("{} 0 R", 3 + 2 * i)).collect();
+        let mut objs = vec!["<< /Type /Catalog /Pages 2 0 R >>".to_string(), format!("<< /Type /Pages /Kids [{}] /Count 2 >>", kids.join(" "))];
+        for (i, (w, h, c)) in pages.iter().enumerate() {
+            objs.push(format!("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {w} {h}] /Contents {} 0 R /Resources << >> >>", 4 + 2 * i));
+            objs.push(format!("<< /Length {} >>\nstream\n{c}\nendstream", c.len()));
+        }
+        let mut out = b"%PDF-1.4\n".to_vec();
+        let mut offsets = Vec::new();
+        for (i, o) in objs.iter().enumerate() {
+            offsets.push(out.len());
+            out.extend(format!("{} 0 obj\n{o}\nendobj\n", i + 1).bytes());
+        }
+        let xref = out.len();
+        out.extend(format!("xref\n0 {}\n0000000000 65535 f \n", objs.len() + 1).bytes());
+        for o in offsets {
+            out.extend(format!("{o:010} 00000 n \n").bytes());
+        }
+        out.extend(format!("trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n", objs.len() + 1).bytes());
+        let path = dir.join("affiche.pdf");
+        std::fs::write(&path, out).unwrap();
+        path.to_string_lossy().into_owned()
+    }
+
+    /// A PDF visual arrives at its page's print size, its page can be changed; Open in DTF Craft
+    /// opens the mockup as a document and sets the window aside, DTF › Mockup… brings it back.
+    #[test]
+    fn a_pdf_visual_then_open_in_dtf_craft() {
+        let dir = temp_dir("pdf");
+        let (photo, _) = files(&dir, 600, 400, "#d8d8d8");
+        let pdf = two_page_pdf(&dir);
+        let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), Default::default());
+        let ctx = egui::Context::default();
+        invoke(&mut app, &ctx, json!({"photo": photo, "scale": {"from": [200, 150], "to": [400, 150], "cm": 20}}));
+        let v = invoke(&mut app, &ctx, json!({"addFiles": [pdf]}));
+        let it = &v["visuals"][0];
+        assert!((it["widthCm"].as_f64().unwrap() - 2.54).abs() < 0.02 && (it["heightCm"].as_f64().unwrap() - 1.27).abs() < 0.02, "{it}");
+        assert!(v["status"].as_str().unwrap().contains('2'), "the pages are told: {}", v["status"]);
+        assert_eq!(app.mockup.as_ref().unwrap().items[0].pages, 2);
+        let v = invoke(&mut app, &ctx, json!({"select": 0, "page": 2}));
+        let it = &v["visuals"][0];
+        assert!((it["widthCm"].as_f64().unwrap() - 5.08).abs() < 0.02 && (it["heightCm"].as_f64().unwrap() - 5.08).abs() < 0.02, "page 2's size: {it}");
+        assert_eq!((it["x"].as_f64().unwrap().round(), it["y"].as_f64().unwrap().round()), (300.0, 150.0), "same centre");
+        assert_eq!(app.mockup.as_ref().unwrap().params(&app).unwrap()["visuals"][0]["page"], 2);
+        let v = invoke(&mut app, &ctx, json!({"format": "webp"}));
+        assert_eq!(v["format"], "webp");
+        assert!(menu(&mut app, &ctx, cmd::MOCKUP, &json!({"ui": {"format": "gif"}})).unwrap().is_err());
+        // Open in DTF Craft: a new document, no file; the window set aside, as it was.
+        let before = app.session.documents().len();
+        invoke(&mut app, &ctx, json!({"render": {"shadows": 0, "folds": 0, "opacity": 100}, "openInApp": true}));
+        assert_eq!(app.session.documents().len(), before + 1);
+        let st = app.session.active().unwrap();
+        assert_eq!((st.doc.size.width, st.doc.size.height), (600, 400));
+        assert!(st.path.is_none(), "no file written");
+        assert!(app.mockup.is_some() && !visible(&app));
+        crate::menus::invoke(&mut app, &ctx, cmd::MOCKUP, json!({})).unwrap();
+        assert!(visible(&app));
+        assert_eq!(app.mockup.as_ref().unwrap().items.len(), 1, "kept as it was");
+        // EPS is refused with what to do.
+        let eps = dir.join("logo.eps");
+        std::fs::write(&eps, b"%!PS-Adobe-3.0 EPSF-3.0\n").unwrap();
+        let v = invoke(&mut app, &ctx, json!({"addFiles": [eps.to_string_lossy()]}));
+        assert!(v["status"].as_str().unwrap().contains("PDF"), "{}", v["status"]);
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
     /// DTF › Mockup (beta)… opens the window with its beta notice; the visuals wait for the scale;
     /// a visual arrives at its print size; the export renders the photo with it and closes.
     #[test]
@@ -3060,7 +3313,9 @@ mod tests {
         let dir = temp_dir("capture");
         let (flat, _) = files(&dir, 1000, 1000, "#e9e7e2");
         let photo = std::env::var("MOCKUP_PHOTO").unwrap_or(flat);
-        for (name, mode) in [("mockup", 1), ("mockup_vide", 0), ("mockup_deformer", 2), ("mockup_zones", 3), ("mockup_zoom", 4)] {
+        let pdf = two_page_pdf(&dir);
+        for (name, mode) in [("mockup", 1), ("mockup_vide", 0), ("mockup_deformer", 2), ("mockup_zones", 3), ("mockup_zoom", 4), ("mockup_pdf_export", 5)] {
+            let pdf = pdf.clone();
             let photo = if mode >= 3 { std::env::var("MOCKUP_PHOTO4").unwrap_or_else(|_| photo.clone()) } else { photo.clone() };
             let photo = photo.clone();
             let mut h = egui_kittest::Harness::builder().with_size(vec2(1440.0, 900.0)).with_max_steps(64).wgpu().build_eframe(move |cc| {
@@ -3111,6 +3366,15 @@ mod tests {
                         if let Some(d) = app.mockup.as_mut() {
                             d.view = Some(View { zoom: 2.4, center: [486.0, 160.0] });
                             d.lasso = vec![[420.0, 92.0], [450.0, 118.0], [486.0, 128.0], [522.0, 118.0]];
+                        }
+                    }
+                    if mode == 5 {
+                        // A two-page PDF, its page 2 chosen; Export open on PDF.
+                        invoke(&mut app, &ctx, json!({"addFiles": [pdf]}));
+                        invoke(&mut app, &ctx, json!({"select": 2, "page": 2}));
+                        invoke(&mut app, &ctx, json!({"visual": {"index": 2, "widthCm": 9, "x": w * 0.36, "y": w * 0.27}, "format": "pdf"}));
+                        if let Some(d) = app.mockup.as_mut() {
+                            d.closed = [false, true, true, false];
                         }
                     }
                 }

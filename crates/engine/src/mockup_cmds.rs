@@ -2,8 +2,8 @@
 //! DTF › Mockup (DTF Craft, beta): visuals shown on a photo of the garment at their real size.
 //!
 //! The photo's scale comes from a line drawn on it whose real length is known (`scale`: its two
-//! ends in photo pixels and its length in cm) or straight from `pixelsPerCm`. Each visual (a PNG
-//! or SVG file, or an open document, flattened and cropped like a gang sheet's) is placed by its
+//! ends in photo pixels and its length in cm) or straight from `pixelsPerCm`. Each visual (a PNG,
+//! SVG, PDF or Illustrator file, or an open document, flattened and cropped like a gang sheet's) is placed by its
 //! centre on the photo, at its print size in cm (by default its own: pixels at its resolution),
 //! turned by `rotation` degrees clockwise; or by its four `corners` on the photo (Edit › Transform's
 //! Skew, Distort and Perspective), and bent by a `warp` (Edit › Transform › Warp: a preset of
@@ -17,7 +17,7 @@
 //! * **opacity** lets the fabric show through.
 //!
 //! The result is one document the size of the photo (opened by default) and, with `output`, a
-//! PNG or JPG file. Only a preview of the print: the files to print are not changed.
+//! PNG, JPG, PDF, TIFF or WebP file. Only a preview of the print: the files to print are not changed.
 
 use photocraft_algo::transform::Homography;
 use photocraft_color::{ColorMode, SampleType};
@@ -70,6 +70,60 @@ fn check_range(p: &Value, key: &str, lo: f64, hi: f64) -> Result<()> {
             _ => Err(bad(format!("`{key}` must be a number in {lo}..{hi} (got {v})"))),
         },
     }
+}
+
+// ---------------------------------------------------------------- the visuals' files
+
+/// A visual file's extensions: PNG, SVG, and PDF or Illustrator (`.ai` saved with PDF content).
+pub const VISUAL_EXTENSIONS: [&str; 5] = ["png", "svg", "svgz", "pdf", "ai"];
+/// The resolution a PDF or Illustrator page is drawn at.
+pub const PDF_DPI: f64 = 300.0;
+/// The formats the mockup is written in.
+pub const OUTPUT_EXTENSIONS: [&str; 7] = ["png", "jpg", "jpeg", "pdf", "tif", "tiff", "webp"];
+
+/// Whether `file` is a PDF or an Illustrator file.
+pub fn is_pdf_file(file: &str) -> bool {
+    matches!(file_cmds::extension(file).as_deref(), Some("pdf" | "ai"))
+}
+
+/// Whether the mockup can be written to `file` (see [`OUTPUT_EXTENSIONS`]).
+pub fn is_output_file(file: &str) -> bool {
+    file_cmds::extension(file).is_some_and(|e| OUTPUT_EXTENSIONS.contains(&e.as_str()))
+}
+
+/// A visual file's visual (`page`, 1-based, for a PDF or Illustrator file) and the file's number
+/// of pages (1 but for a PDF). A PDF page is drawn at [`PDF_DPI`] on a transparent background,
+/// at its print size, then cropped to its visible part like any visual. PostScript (EPS, and
+/// Illustrator files saved without PDF content) cannot be read: the error says how to save it.
+pub fn load_visual_bytes(file: &str, bytes: &[u8], page: usize) -> Result<(Visual, usize)> {
+    let name = file_cmds::file_name(file);
+    if bytes.starts_with(b"%PDF-") {
+        crate::allocation::checkpoint("drawing a PDF page for a mockup")?;
+        let img = photocraft_io::pdf_page_transparent(bytes, page.max(1), PDF_DPI).map_err(|e| bad(format!("{name}: {e}")))?;
+        let mut doc = Document::new(file_cmds::stem(file), Size::new(img.width, img.height), ColorMode::Rgb, SampleType::U8);
+        doc.resolution_dpi = img.dpi as f32;
+        doc.layers.clear();
+        let surf = Surface::from_interleaved(gang::format(), Rect::new(0, 0, img.width as i32, img.height as i32), &img.rgba);
+        doc.layers.push(Layer::new(doc.name.clone(), LayerContent::Raster(surf)));
+        let v = gang::load_document(&doc, &file_cmds::stem(file)).map_err(|e| bad(e.to_string()))?;
+        return Ok((v, img.pages));
+    }
+    let postscript = bytes.starts_with(b"%!") || bytes.starts_with(&[0xC5, 0xD0, 0xD3, 0xC6]);
+    match file_cmds::extension(file).as_deref() {
+        Some("ai") => {
+            Err(bad(format!("{name}: this Illustrator file has no PDF content: save it again with “Create PDF Compatible File” checked, or as a PDF")))
+        }
+        Some("eps" | "epsf" | "ps") => Err(bad(format!("{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)"))),
+        Some("pdf") => Err(bad(format!("{name}: not a PDF file"))),
+        _ if postscript => Err(bad(format!("{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)"))),
+        _ => Ok((gang::load_bytes(file, bytes).map_err(|e| bad(e.to_string()))?, 1)),
+    }
+}
+
+/// [`load_visual_bytes`] from disk.
+pub fn load_visual_file(path: &str, page: usize) -> Result<(Visual, usize)> {
+    let bytes = file_cmds::read_file(path)?;
+    load_visual_bytes(path, &bytes, page)
 }
 
 // ---------------------------------------------------------------- the photo
@@ -883,7 +937,11 @@ pub fn zone_at(zones: &[&[u8]], w: u32, h: u32, q: [f64; 2]) -> Option<usize> {
 
 fn load_visual(s: &Session, i: usize, v: &Value) -> Result<Visual> {
     if let Some(path) = v.get("path").and_then(Value::as_str) {
-        gang::load_file(path).map_err(|e| bad(e.to_string()))
+        let page = match v.get("page") {
+            None | Some(Value::Null) => 1,
+            Some(n) => n.as_u64().filter(|n| (1..=10_000).contains(n)).ok_or_else(|| bad(format!("visual {i}: `page` is a page number from 1")))? as usize,
+        };
+        load_visual_file(path, page).map(|(v, _)| v)
     } else if let Some(d) = v.get("document").and_then(Value::as_u64) {
         let st = s.documents().get(d as usize).ok_or_else(|| bad(format!("visual {i}: no document {d}")))?;
         gang::load_document(&st.doc, &st.doc.name).map_err(|e| bad(e.to_string()))
@@ -988,8 +1046,8 @@ fn mockup_cmd(s: &mut Session, p: &Value) -> Result<Value> {
     doc.layers.push(Layer::new(name.clone(), LayerContent::Raster(surf)));
     let mut out = json!({"pixels": [photo.width, photo.height], "pixelsPerCm": ppcm, "visuals": placements});
     if let Some(path) = p.get("output").and_then(Value::as_str).filter(|v| !v.trim().is_empty()) {
-        if !is_photo_file(path) {
-            return Err(bad("the mockup is written as a PNG or JPG: give a .png or .jpg `output`"));
+        if !is_output_file(path) {
+            return Err(bad("the mockup is written as a PNG, JPG, PDF, TIFF or WebP file: give a .png, .jpg, .pdf, .tif or .webp `output`"));
         }
         let warnings = file_cmds::save_doc(&doc, path, file_cmds::SaveOpts::default())?;
         out["path"] = json!(path);
@@ -1008,7 +1066,7 @@ pub fn specs() -> Vec<CommandSpec> {
         label: "Mockup…",
         menu: &["DTF"],
         shortcut: None,
-        params: r##"{"photo":str (the garment's photo, a PNG or JPG path),"scale":{"from":[x,y],"to":[x,y] (a line on the photo, in its pixels),"cm":0.1..1000 (its real length)}|"pixelsPerCm":0.01..2000,"visuals":[{"path":str (a PNG or SVG)|"document":int,"x":px,"y":px (its centre on the photo; default the photo's centre),"widthCm":0.1..500,"heightCm":0.1..500 (one alone keeps the proportions; default its own print size),"rotation":-360..360=0 (degrees, clockwise),"corners":[[x,y]×4] (in place of x/y/size/rotation: clockwise from the top left, photo pixels),"warp":{"style":"arc|arch|bulge|flag|inflate|custom","bend":-100..100,"vertical":bool,"points":[[u,v]×16] (custom: the 4×4 control grid in the visual's box units)},"zone":int (index in `zones`: the ink stops at its edge; none: not masked)}],"zones":[str] (product zones: PNG masks the photo's size, white inside),"shadows":0..100=60,"folds":0..100=35,"opacity":0..100=95,"name":str,"output":str (a .png or .jpg path),"open":bool=true}"##,
+        params: r##"{"photo":str (the garment's photo, a PNG or JPG path),"scale":{"from":[x,y],"to":[x,y] (a line on the photo, in its pixels),"cm":0.1..1000 (its real length)}|"pixelsPerCm":0.01..2000,"visuals":[{"path":str (a PNG, SVG, PDF or AI)|"document":int,"page":int=1 (PDF or AI: the page),"x":px,"y":px (its centre on the photo; default the photo's centre),"widthCm":0.1..500,"heightCm":0.1..500 (one alone keeps the proportions; default its own print size),"rotation":-360..360=0 (degrees, clockwise),"corners":[[x,y]×4] (in place of x/y/size/rotation: clockwise from the top left, photo pixels),"warp":{"style":"arc|arch|bulge|flag|inflate|custom","bend":-100..100,"vertical":bool,"points":[[u,v]×16] (custom: the 4×4 control grid in the visual's box units)},"zone":int (index in `zones`: the ink stops at its edge; none: not masked)}],"zones":[str] (product zones: PNG masks the photo's size, white inside),"shadows":0..100=60,"folds":0..100=35,"opacity":0..100=95,"name":str,"output":str (a .png, .jpg, .pdf, .tif or .webp path),"open":bool=true}"##,
         enabled: crate::commands::always,
         run: mockup_cmd,
         journal: true,
@@ -1197,6 +1255,98 @@ mod tests {
 
     /// `dtf.mockup` puts a visual at its print size on the photo, at the scale of the line, and
     /// writes the result.
+    /// A PDF whose pages are (width pt, height pt, content stream).
+    pub(crate) fn sample_pdf(pages: &[(f64, f64, &str)]) -> Vec<u8> {
+        let n = pages.len();
+        let kids: Vec<String> = (0..n).map(|i| format!("{} 0 R", 3 + 2 * i)).collect();
+        let mut objs = vec!["<< /Type /Catalog /Pages 2 0 R >>".to_string(), format!("<< /Type /Pages /Kids [{}] /Count {n} >>", kids.join(" "))];
+        for (i, (w, h, c)) in pages.iter().enumerate() {
+            objs.push(format!("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {w} {h}] /Contents {} 0 R /Resources << >> >>", 4 + 2 * i));
+            objs.push(format!("<< /Length {} >>\nstream\n{c}\nendstream", c.len()));
+        }
+        let mut out = b"%PDF-1.4\n".to_vec();
+        let mut offsets = Vec::new();
+        for (i, o) in objs.iter().enumerate() {
+            offsets.push(out.len());
+            out.extend(format!("{} 0 obj\n{o}\nendobj\n", i + 1).bytes());
+        }
+        let xref = out.len();
+        out.extend(format!("xref\n0 {}\n0000000000 65535 f \n", objs.len() + 1).bytes());
+        for o in offsets {
+            out.extend(format!("{o:010} 00000 n \n").bytes());
+        }
+        out.extend(format!("trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n", objs.len() + 1).bytes());
+        out
+    }
+
+    /// A PDF (or an Illustrator file with PDF content) arrives at its print size, on a
+    /// transparent background, page by page; PostScript is refused with what to do.
+    #[test]
+    fn pdf_and_illustrator_visuals_keep_their_print_size() {
+        // Page 1: a red 1 × 0.5 in band on a 200 × 100 pt page; page 2: a 2 in blue square.
+        let pdf = sample_pdf(&[(200.0, 100.0, "1 0 0 rg 20 20 72 36 re f"), (144.0, 144.0, "0 0 1 rg 0 0 144 144 re f")]);
+        let (v, pages) = load_visual_bytes("logo.pdf", &pdf, 1).unwrap();
+        assert_eq!(pages, 2);
+        assert!((v.dpi - PDF_DPI).abs() < 1e-6);
+        assert!((v.width as i64 - 300).abs() <= 2 && (v.height as i64 - 150).abs() <= 2, "cropped to the band: {}×{}", v.width, v.height);
+        let (w, h) = natural_size_cm(&v);
+        assert!((w - 2.54).abs() < 0.02 && (h - 1.27).abs() < 0.02, "{w} × {h} cm");
+        assert!(!v.background, "transparent around the band");
+        let mid = v.pixels.read_region(Rect::new(150, 75, 151, 76));
+        assert!(mid[0] > 0.95 && mid[2] < 0.05 && mid[3] > 0.99, "{mid:?}");
+        let (v2, _) = load_visual_bytes("logo.ai", &pdf, 2).unwrap();
+        assert!((v2.width as i64 - 600).abs() <= 2 && (v2.height as i64 - 600).abs() <= 2, "{}×{}", v2.width, v2.height);
+        assert!(load_visual_bytes("logo.pdf", &pdf, 3).is_err(), "no page 3");
+        let ps = b"%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 10 10\n";
+        let e = load_visual_bytes("old.ai", ps, 1).err().unwrap().to_string();
+        assert!(e.contains("PDF Compatible"), "{e}");
+        let e = load_visual_bytes("logo.eps", ps, 1).err().unwrap().to_string();
+        assert!(e.contains("EPS") && e.contains("PDF"), "{e}");
+        assert!(load_visual_bytes("logo.png", ps, 1).err().unwrap().to_string().contains("EPS"), "PostScript under another name");
+        assert!(load_visual_bytes("x.pdf", b"not a pdf", 1).is_err());
+        assert!(load_visual_bytes("x.pdf", b"%PDF-1.4 broken", 1).is_err());
+    }
+
+    /// The mockup is written as PNG, JPG, PDF, TIFF or WebP; a PDF visual's page is chosen.
+    #[test]
+    fn the_mockup_is_written_in_every_format() {
+        let dir = temp_dir("formats");
+        let mut s = Session::new();
+        s.execute("file.new", json!({"width": 400, "height": 300, "resolution": 72, "background": "white"})).unwrap();
+        let photo = dir.join("tee.png").to_string_lossy().into_owned();
+        s.execute("file.saveACopy", json!({"path": photo})).unwrap();
+        let pdf = dir.join("logo.pdf");
+        std::fs::write(&pdf, sample_pdf(&[(200.0, 100.0, "1 0 0 rg 20 20 72 36 re f"), (144.0, 144.0, "0 0 1 rg 0 0 144 144 re f")])).unwrap();
+        let pdf = pdf.to_string_lossy().into_owned();
+        for ext in ["png", "jpg", "pdf", "tif", "webp"] {
+            let out = dir.join(format!("mockup.{ext}")).to_string_lossy().into_owned();
+            let r = s
+                .execute(
+                    MOCKUP,
+                    json!({"photo": photo, "pixelsPerCm": 10, "visuals": [{"path": pdf, "page": 2, "x": 200, "y": 150}], "output": out, "open": false}),
+                )
+                .unwrap();
+            assert_eq!(r["path"], json!(out));
+            assert!(std::fs::metadata(&out).map(|m| m.len() > 0).unwrap_or(false), "{ext} written");
+        }
+        // Page 2's blue square, 5.08 cm: 50.8 px at 10 px/cm, opaque blue at the centre.
+        s.execute(
+            MOCKUP,
+            json!({"photo": photo, "pixelsPerCm": 10, "visuals": [{"path": pdf, "page": 2, "x": 200, "y": 150}], "shadows": 0, "folds": 0, "opacity": 100}),
+        )
+        .unwrap();
+        let surf = s.active().unwrap().doc.layers[0].surface().unwrap().clone();
+        let c = surf.read_region(Rect::new(200, 150, 201, 151));
+        assert!(c[2] > 0.9 && c[0] < 0.1, "{c:?}");
+        assert!(surf.read_region(Rect::new(230, 150, 231, 151))[0] > 0.95, "past the 25 px half-width");
+        let gif = dir.join("mockup.gif").to_string_lossy().into_owned();
+        assert!(s.execute(MOCKUP, json!({"photo": photo, "pixelsPerCm": 10, "visuals": [{"path": pdf}], "output": gif})).is_err());
+        assert!(s.execute(MOCKUP, json!({"photo": photo, "pixelsPerCm": 10, "visuals": [{"path": pdf, "page": 0}]})).is_err());
+        assert!(s.execute(MOCKUP, json!({"photo": photo, "pixelsPerCm": 10, "visuals": [{"path": pdf, "page": "two"}]})).is_err());
+        assert!(s.execute(MOCKUP, json!({"photo": photo, "pixelsPerCm": 10, "visuals": [{"path": pdf, "page": 9}]})).is_err());
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
     #[test]
     fn the_command_renders_the_mockup_at_scale() {
         let dir = temp_dir("cmd");

@@ -262,10 +262,13 @@ mod tests {
         let _fr = french();
         let items = crate::menus::menu_items(&app);
         let dtf: Vec<&str> = items.iter().filter(|i| i.path.first().map(String::as_str) == Some("DTF")).map(|i| i.id.as_str()).collect();
-        assert_eq!(dtf[dtf.len() - 3..], ["---", TRAINING, QUOTE], "{dtf:?}");
+        let at = dtf.iter().position(|i| *i == TRAINING).expect("in the DTF menu");
+        assert_eq!(dtf[at - 1..at + 3], ["---", TRAINING, QUOTE, "---"], "{dtf:?}");
+        assert_eq!(dtf.last(), Some(&crate::resources::MANAGE), "the resources follow: {dtf:?}");
         let help: Vec<&str> = items.iter().filter(|i| i.path.first().map(String::as_str) == Some("Help")).map(|i| i.id.as_str()).collect();
         let at = help.iter().position(|i| *i == HELP_TRAINING).expect("in the Help menu");
-        assert_eq!(help[at..at + 4], [HELP_TRAINING, HELP_QUOTE, "---", "help.systemInfo"], "{help:?}");
+        // Then Report a Bug… (beta) and System Info.
+        assert_eq!(help[at..at + 5], [HELP_TRAINING, HELP_QUOTE, "---", "help.reportBug", "help.systemInfo"], "{help:?}");
         // Translated.
         assert_eq!(crate::i18n::tr(fr(), TRAINING_LABEL), "Formation aux outils DTF (1 h · 75 €)…");
         assert_eq!(crate::i18n::tr(fr(), QUOTE_LABEL), "Demander un devis de développement…");

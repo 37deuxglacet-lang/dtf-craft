@@ -19,9 +19,9 @@ pub const VERSION: &str = match option_env!("PHOTOCRAFT_OVERRIDE_VERSION") {
 };
 
 /// DTF Craft's own version (the one the subscription follows: 1.0, 2.0…; 1.1, 1.2 are updates).
-pub const DTF_CRAFT_VERSION: &str = "1.1";
+pub const DTF_CRAFT_VERSION: &str = "1.2";
 
-/// `1.1 — PhotoCraft 0.23.1 (3f2a9c1d0, 2026-10-01)`: DTF Craft's version, then its base's.
+/// `1.2 — PhotoCraft 0.23.1 (3f2a9c1d0, 2026-10-01)`: DTF Craft's version, then its base's.
 pub fn dtf_craft_version() -> String {
     format!("{DTF_CRAFT_VERSION} — PhotoCraft {}", long_version())
 }

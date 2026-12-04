@@ -70,6 +70,7 @@ mod pdf_editable;
 mod pdf_import;
 mod pdn;
 pub use pcraft_cache::PcraftExportCache;
+pub use pdf_import::{PageImage as PdfPageImage, page_count as pdf_page_count, render_page_transparent as pdf_page_transparent};
 pub mod pixels;
 pub mod psd_budget;
 mod psd_export;

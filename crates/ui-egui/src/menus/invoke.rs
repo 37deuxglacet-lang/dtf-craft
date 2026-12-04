@@ -137,6 +137,9 @@ fn invoke_early_commands(app: &mut PhotocraftApp, ctx: &egui::Context, id: &str,
     if let Some(r) = crate::offers::menu(app, ctx, id) {
         return Some(r);
     }
+    if let Some(r) = crate::resources::menu(app, ctx, id, params) {
+        return Some(r);
+    }
     if let Some(r) = crate::tool_reset::invoke(app, id, params) {
         return Some(r);
     }

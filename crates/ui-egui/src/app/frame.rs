@@ -128,7 +128,7 @@ impl PhotocraftApp {
         }
         crate::file_open::log_drag_over(ctx, hovering);
         let dropped = ctx.input(|i| i.raw.dropped_files.clone());
-        if !dropped.is_empty() && self.mockup.is_some() {
+        if !dropped.is_empty() && crate::mockup_ui::visible(self) {
             // DTF Craft: files dropped while Mockup is open: the photo, then the visuals.
             crate::mockup_ui::drop_files(self, &dropped);
         } else if !dropped.is_empty() && self.gang_sheet.is_some() {
@@ -396,6 +396,7 @@ impl PhotocraftApp {
         crate::mockup_ui::show(self, &ctx);
         // DTF Craft: a beta module's window and the bug report, above them.
         crate::beta::show(self, &ctx);
+        crate::resources::show(self, &ctx);
         canvas::extra_windows(self, &ctx);
         notices::show(self, &ctx);
         updates_ui::show(self, &ctx);

@@ -192,6 +192,7 @@ impl PhotocraftApp {
             gang_sheet: None,
             mockup: None,
             beta: Default::default(),
+            resources: None,
             home_image: crate::home_image::HomeImage::default(),
             dialog_edits: Default::default(),
             color_picker_live: Vec::new(),

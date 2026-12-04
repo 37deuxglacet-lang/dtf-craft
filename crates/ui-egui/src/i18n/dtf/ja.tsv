@@ -647,3 +647,54 @@
 	{size} MB	{size} MB
 	{size} KB	{size} KB
 	{size} B	{size} B
+# DTF Craft (42)
+	{name}: {n} pages, page 1 added: choose the page under Selected Visual	{name}: {n} ページ、1 ページ目を追加しました。ページは「選択中のデザイン」で選べます
+	Only a PDF or Illustrator file has pages	ページがあるのは PDF と Illustrator ファイルだけです
+	Mockup opened as a new document. DTF › Mockup… brings its window back as you left it.	モックアップを新規ドキュメントとして開きました。DTF › モックアップ… でウィンドウを元の状態のまま戻せます。
+	Open in DTF Craft	DTF Craft で開く
+	The mockup as a new document, without saving a file	ファイルを保存せずに、モックアップを新規ドキュメントとして開きます
+	Import Images (PNG, SVG, PDF, AI)	画像を読み込む (PNG, SVG, PDF, AI)
+	At the photo's resolution, then opened as a new document. The PDF keeps the photo's real size.	写真の解像度で書き出し、新規ドキュメントとして開きます。PDF は写真の実寸を保ちます。
+	Open: the mockup becomes a new document, no file saved. DTF › Mockup… brings this window back as it is.	開く：モックアップが新規ドキュメントになり、ファイルは保存されません。DTF › モックアップ… でこのウィンドウをそのまま戻せます。
+	Page:	ページ:
+	p.	p.
+	{name}: EPS files can't be read: save it as a PDF from Illustrator (File › Save As › Adobe PDF)	{name}: EPS ファイルは読み込めません。Illustrator から PDF として保存してください（ファイル › 別名で保存 › Adobe PDF）
+	{name}: this Illustrator file has no PDF content: save it again with “Create PDF Compatible File” checked, or as a PDF	{name}: この Illustrator ファイルには PDF の内容がありません。「PDF 互換ファイルを作成」をオンにして保存し直すか、PDF として保存してください
+	Manage Resources…	リソースを管理…
+	External Resources	外部リソース
+	Control Target Generator	コントロールチャート生成ツール
+	Color Scheme Designer	Color Scheme Designer
+	Give the resource a name	リソースの名前を入力してください
+	Give a web address, or a file or folder on this computer	Web アドレス、またはこのコンピューター上のファイルかフォルダーを指定してください
+	The name or the address is too long	名前またはアドレスが長すぎます
+	Only web links (https://…) and files or folders on this computer	Web リンク (https://…) と、このコンピューター上のファイルやフォルダーのみです
+	The name or the address has a line break	名前またはアドレスに改行が含まれています
+	{name} can't be opened: {error}	{name} を開けません: {error}
+	Opened: {name}	開きました: {name}
+	At most {n} resources	リソースは最大 {n} 件です
+	This file isn't a DTF Craft resource list	このファイルは DTF Craft のリソースリストではありません
+	{n} resources added	{n} 件のリソースを追加しました
+	Web pages, files or folders opened from the bottom of the DTF menu.	DTF メニューの下部から開く Web ページ、ファイル、フォルダー。
+	Name	名前
+	Address	アドレス
+	provided	標準
+	Show in the Menu	メニューに表示
+	Hide from the Menu	メニューから隠す
+	Move Up	上へ
+	Move Down	下へ
+	Edit	編集
+	No resources of your own yet: add one below.	独自のリソースはまだありません。下で追加してください。
+	Edit the Resource	リソースを編集
+	Add a Resource	リソースを追加
+	Supplier's ink sheet	インク業者の資料
+	File…	ファイル…
+	Folder…	フォルダー…
+	https://… or a file or folder	https://… またはファイルかフォルダー
+	A file on this computer	このコンピューター上のファイル
+	A folder on this computer	このコンピューター上のフォルダー
+	Import a List…	リストを読み込む…
+	Adds the resources of a list exported from DTF Craft	DTF Craft から書き出したリストのリソースを追加します
+	Export the List…	リストを書き出す…
+	Your resources in a .json file, for another computer	リソースを .json ファイルに保存し、別のコンピューターで使えます
+	List exported: {path}	リストを書き出しました: {path}
+	Save	保存
