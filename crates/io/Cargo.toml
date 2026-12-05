@@ -56,6 +56,9 @@ resvg = { version = "0.45", default-features = false, features = ["text", "syste
 ttf-parser = { version = "0.25", default-features = false }
 # PDF import (pdf_import.rs): craft-pdf rasterizes pages in pure Rust; no shared library ships.
 craft-pdf = { workspace = true }
+# PDF page placement (pdf_stamp.rs): a PDF or Illustrator page copied, as it is, into another
+# PDF (DTF Craft's proof sheet). Already in the lock as a dev-dependency; MIT.
+lopdf = { version = "0.38", default-features = false }
 # Editable PDF import (pdf_editable.rs): craft-pdf's Device trait uses kurbo paths and transforms.
 # This is the same kurbo 0.13 that craft-pdf already links; naming it adds no crate to the graph.
 kurbo = { version = "0.13", optional = true }

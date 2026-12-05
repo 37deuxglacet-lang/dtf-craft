@@ -708,3 +708,71 @@
 	Your resources in a .json file, for another computer	Sumber Anda dalam file .json, untuk komputer lain
 	List exported: {path}	Daftar diekspor: {path}
 	Save	Simpan
+# DTF Craft (43)
+	Page {n} / {of}	Halaman {n} / {of}
+	PROOF SHEET	PROOF PERSETUJUAN
+	No. {number}	No. {number}
+	Issued {date} · Visual {n} / {of}	Diterbitkan {date} · Desain {n} / {of}
+	Quantity: {n}	Jumlah: {n}
+	Ref. {reference}	Ref. {reference}
+	File: {name}	File: {name}
+	Product	Produk
+	Technique	Teknik
+	DTF Transfer	Transfer DTF
+	Visual (vector)	Desain (vektor)
+	Position	Posisi
+	Nearest: {swatch}	Terdekat: {swatch}
+	Workshop	Bengkel
+	Client: approved for printing	Klien: disetujui untuk dicetak
+	Name, date, signature	Nama, tanggal, tanda tangan
+	top {d} cm below the neckline	tepi atas {d} cm di bawah kerah
+	top {d} cm above the neckline	tepi atas {d} cm di atas kerah
+	centred on the axis	di tengah sumbu
+	centre {d} cm left of the axis (front view)	tengah {d} cm di kiri sumbu (tampak depan)
+	centre {d} cm right of the axis (front view)	tengah {d} cm di kanan sumbu (tampak depan)
+	vector	vektor
+	{ppi} ppi at this size	{ppi} ppi pada ukuran ini
+	Proof Sheet	Proof persetujuan
+	Proof sheet saved: {path}	Proof disimpan: {path}
+	Select a visual first	Pilih desain terlebih dahulu
+	Sheet No.	No. proof
+	automatic	otomatis
+	Black T-shirt, cotton	Kaus hitam, katun
+	Quantity	Jumlah
+	Select a visual: its placement, colours and logo go on its own page.	Pilih desain: posisi, warna, dan logonya masuk ke halamannya sendiri.
+	Page of {name}	Halaman {name}
+	Colours of the visual (editable)	Warna desain (bisa diubah)
+	Colour	Warna
+	Remove the Colour	Hapus warna
+	Add a Colour	Tambah warna
+	Find Again	Cari lagi
+	The colours found on the visual	Warna yang ditemukan pada desain
+	Logo on the sheet	Logo di proof
+	The visual itself: vector when it comes from a PDF or AI file	Desain itu sendiri: vektor bila berasal dari file PDF atau AI
+	Open File	File terbuka
+	The document open in DTF Craft, flattened	Dokumen yang terbuka di DTF Craft, diratakan
+	AI File…	File AI…
+	An Illustrator file (or PDF), placed as it is: vector	File Illustrator (atau PDF), apa adanya: vektor
+	Workshop Details…	Data bengkel…
+	Logo and details at the top and foot of the sheet	Logo dan data di atas dan bawah proof
+	Create the Proof Sheet (PDF)…	Buat proof (PDF)…
+	One page per visual. Saved, then opened.	Satu halaman per desain. Disimpan, lalu dibuka.
+	Move the Neckline Marker	Pindahkan penanda kerah
+	Place the Neckline Marker	Pasang penanda kerah
+	One click in the middle of the neckline: where the proof sheet's distances start	Satu klik di tengah kerah: titik awal ukuran pada proof
+	✓ Neckline marked: the sheet gives distances from it	✓ Kerah ditandai: proof mengukur dari sana
+	Workshop Details	Data bengkel
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Di atas dan bawah setiap proof. Diketik sekali, disimpan di preferensi.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI, atau PDF
+	Choose…	Pilih…
+	Phone	Telepon
+	Email	Email
+	SIRET / VAT	NPWP / NIB
+	Note	Catatan
+	Printed on every sheet: your conditions, tolerances…	Dicetak di setiap proof: syarat, toleransi Anda…
+	Front	Depan
+	Left Sleeve	Lengan kiri
+	Right Sleeve	Lengan kanan
+	Other	Lainnya
+	Click the middle of the neckline	Klik di tengah kerah

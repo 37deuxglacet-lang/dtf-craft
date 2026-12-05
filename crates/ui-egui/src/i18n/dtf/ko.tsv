@@ -702,3 +702,71 @@
 	Your resources in a .json file, for another computer	다른 컴퓨터에서 쓸 수 있도록 리소스를 .json 파일로 저장합니다
 	List exported: {path}	목록을 내보냈습니다: {path}
 	Save	저장
+# DTF Craft (43)
+	Page {n} / {of}	{n} / {of} 페이지
+	PROOF SHEET	인쇄 승인서
+	No. {number}	번호 {number}
+	Issued {date} · Visual {n} / {of}	발행 {date} · 디자인 {n} / {of}
+	Quantity: {n}	수량: {n}
+	Ref. {reference}	참조 {reference}
+	File: {name}	파일: {name}
+	Product	제품
+	Technique	기법
+	DTF Transfer	DTF 전사
+	Visual (vector)	디자인(벡터)
+	Position	위치
+	Nearest: {swatch}	가장 가까운: {swatch}
+	Workshop	작업장
+	Client: approved for printing	고객: 인쇄 승인
+	Name, date, signature	이름, 날짜, 서명
+	top {d} cm below the neckline	윗변이 목선 아래 {d} cm
+	top {d} cm above the neckline	윗변이 목선 위 {d} cm
+	centred on the axis	축 가운데
+	centre {d} cm left of the axis (front view)	중심이 축 왼쪽 {d} cm(정면)
+	centre {d} cm right of the axis (front view)	중심이 축 오른쪽 {d} cm(정면)
+	vector	벡터
+	{ppi} ppi at this size	이 크기에서 {ppi} ppi
+	Proof Sheet	인쇄 승인서
+	Proof sheet saved: {path}	인쇄 승인서를 저장했습니다: {path}
+	Select a visual first	먼저 디자인을 선택하세요
+	Sheet No.	승인서 번호
+	automatic	자동
+	Black T-shirt, cotton	검은 티셔츠, 면
+	Quantity	수량
+	Select a visual: its placement, colours and logo go on its own page.	디자인을 선택하세요: 위치, 색, 로고가 각자의 페이지에 들어갑니다.
+	Page of {name}	{name} 페이지
+	Colours of the visual (editable)	디자인 색(편집 가능)
+	Colour	색
+	Remove the Colour	색 제거
+	Add a Colour	색 추가
+	Find Again	다시 찾기
+	The colours found on the visual	디자인에서 찾은 색
+	Logo on the sheet	승인서 로고
+	The visual itself: vector when it comes from a PDF or AI file	디자인 자체: PDF 또는 AI 파일이면 벡터
+	Open File	열린 파일
+	The document open in DTF Craft, flattened	DTF Craft에 열린 문서(병합)
+	AI File…	AI 파일…
+	An Illustrator file (or PDF), placed as it is: vector	Illustrator 파일(또는 PDF), 그대로: 벡터
+	Workshop Details…	작업장 정보…
+	Logo and details at the top and foot of the sheet	승인서 위아래의 로고와 정보
+	Create the Proof Sheet (PDF)…	인쇄 승인서 만들기(PDF)…
+	One page per visual. Saved, then opened.	디자인마다 한 페이지. 저장한 뒤 엽니다.
+	Move the Neckline Marker	목선 표시 이동
+	Place the Neckline Marker	목선 표시 놓기
+	One click in the middle of the neckline: where the proof sheet's distances start	목선 가운데를 한 번 클릭: 승인서 치수의 기준점
+	✓ Neckline marked: the sheet gives distances from it	✓ 목선 표시됨: 승인서가 여기서부터 잽니다
+	Workshop Details	작업장 정보
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	모든 인쇄 승인서의 위아래. 한 번 입력하면 환경설정에 저장됩니다.
+	Logo	로고
+	PNG, SVG, AI or PDF	PNG, SVG, AI 또는 PDF
+	Choose…	선택…
+	Phone	전화
+	Email	이메일
+	SIRET / VAT	사업자등록번호
+	Note	메모
+	Printed on every sheet: your conditions, tolerances…	모든 승인서에 인쇄: 조건, 허용 오차 등…
+	Front	앞면
+	Left Sleeve	왼쪽 소매
+	Right Sleeve	오른쪽 소매
+	Other	기타
+	Click the middle of the neckline	목선 가운데를 클릭하세요

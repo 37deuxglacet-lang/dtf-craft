@@ -688,3 +688,71 @@
 	Your resources in a .json file, for another computer	Vaši resursi u .json datoteci, za drugi računar
 	List exported: {path}	Lista izvezena: {path}
 	Save	Sačuvaj
+# DTF Craft (43)
+	Page {n} / {of}	Strana {n} / {of}
+	PROOF SHEET	PROBNI OTISAK
+	No. {number}	Br. {number}
+	Issued {date} · Visual {n} / {of}	Izdato {date} · Motiv {n} / {of}
+	Quantity: {n}	Količina: {n}
+	Ref. {reference}	Ref. {reference}
+	File: {name}	Datoteka: {name}
+	Product	Proizvod
+	Technique	Tehnika
+	DTF Transfer	DTF transfer
+	Visual (vector)	Motiv (vektorski)
+	Position	Pozicija
+	Nearest: {swatch}	Najbliža: {swatch}
+	Workshop	Radionica
+	Client: approved for printing	Kupac: odobreno za štampu
+	Name, date, signature	Ime, datum, potpis
+	top {d} cm below the neckline	gornja ivica {d} cm ispod okovratnika
+	top {d} cm above the neckline	gornja ivica {d} cm iznad okovratnika
+	centred on the axis	centrirano na osi
+	centre {d} cm left of the axis (front view)	centar {d} cm levo od ose (pogled spreda)
+	centre {d} cm right of the axis (front view)	centar {d} cm desno od ose (pogled spreda)
+	vector	vektorski
+	{ppi} ppi at this size	{ppi} ppi u ovoj veličini
+	Proof Sheet	Probni otisak
+	Proof sheet saved: {path}	Probni otisak sačuvan: {path}
+	Select a visual first	Prvo izaberite motiv
+	Sheet No.	Br. otiska
+	automatic	automatski
+	Black T-shirt, cotton	Crna majica, pamuk
+	Quantity	Količina
+	Select a visual: its placement, colours and logo go on its own page.	Izaberite motiv: njegova pozicija, boje i logo idu na posebnu stranu.
+	Page of {name}	Strana motiva {name}
+	Colours of the visual (editable)	Boje motiva (mogu se menjati)
+	Colour	Boja
+	Remove the Colour	Ukloni boju
+	Add a Colour	Dodaj boju
+	Find Again	Ponovo pronađi
+	The colours found on the visual	Boje pronađene na motivu
+	Logo on the sheet	Logo na otisku
+	The visual itself: vector when it comes from a PDF or AI file	Sam motiv: vektorski kada potiče iz PDF ili AI datoteke
+	Open File	Otvorena datoteka
+	The document open in DTF Craft, flattened	Dokument otvoren u DTF Craft, spojen
+	AI File…	AI datoteka…
+	An Illustrator file (or PDF), placed as it is: vector	Illustrator datoteka (ili PDF), preuzeta kakva jeste: vektorski
+	Workshop Details…	Podaci radionice…
+	Logo and details at the top and foot of the sheet	Logo i podaci na vrhu i dnu otiska
+	Create the Proof Sheet (PDF)…	Napravi probni otisak (PDF)…
+	One page per visual. Saved, then opened.	Jedna strana po motivu. Sačuvano, zatim otvoreno.
+	Move the Neckline Marker	Pomeri oznaku okovratnika
+	Place the Neckline Marker	Postavi oznaku okovratnika
+	One click in the middle of the neckline: where the proof sheet's distances start	Jedan klik na sredinu okovratnika: polazna tačka mera na otisku
+	✓ Neckline marked: the sheet gives distances from it	✓ Okovratnik označen: otisak meri od njega
+	Workshop Details	Podaci radionice
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Na vrhu i dnu svakog otiska. Unose se jednom, čuvaju se u podešavanjima.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI ili PDF
+	Choose…	Izaberi…
+	Phone	Telefon
+	Email	E-pošta
+	SIRET / VAT	PIB / MB
+	Note	Napomena
+	Printed on every sheet: your conditions, tolerances…	Štampa se na svakom otisku: vaši uslovi, tolerancije…
+	Front	Prednja strana
+	Left Sleeve	Levi rukav
+	Right Sleeve	Desni rukav
+	Other	Drugo
+	Click the middle of the neckline	Kliknite na sredinu okovratnika

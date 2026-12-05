@@ -733,3 +733,71 @@
 	Your resources in a .json file, for another computer	Vos ressources dans un fichier .json, pour un autre ordinateur
 	List exported: {path}	Liste exportée : {path}
 	Save	Enregistrer
+# DTF Craft (43)
+	Page {n} / {of}	Page {n} / {of}
+	PROOF SHEET	BON À TIRER
+	No. {number}	N° {number}
+	Issued {date} · Visual {n} / {of}	Édité le {date} · Visuel {n} / {of}
+	Quantity: {n}	Quantité : {n}
+	Ref. {reference}	Réf. {reference}
+	File: {name}	Fichier : {name}
+	Product	Produit
+	Technique	Technique
+	DTF Transfer	Transfert DTF
+	Visual (vector)	Visuel (vectoriel)
+	Position	Position
+	Nearest: {swatch}	Proche : {swatch}
+	Workshop	Atelier
+	Client: approved for printing	Client : « Bon pour accord »
+	Name, date, signature	Nom, date, signature
+	top {d} cm below the neckline	haut du visuel à {d} cm sous l'encolure
+	top {d} cm above the neckline	haut du visuel à {d} cm au-dessus de l'encolure
+	centred on the axis	centré sur l'axe
+	centre {d} cm left of the axis (front view)	centre à {d} cm à gauche de l'axe (vue de face)
+	centre {d} cm right of the axis (front view)	centre à {d} cm à droite de l'axe (vue de face)
+	vector	vectoriel
+	{ppi} ppi at this size	{ppi} ppp à cette taille
+	Proof Sheet	Bon à tirer
+	Proof sheet saved: {path}	Bon à tirer enregistré : {path}
+	Select a visual first	Sélectionnez d'abord un visuel
+	Sheet No.	N° de BAT
+	automatic	automatique
+	Black T-shirt, cotton	Tee-shirt noir, coton
+	Quantity	Quantité
+	Select a visual: its placement, colours and logo go on its own page.	Sélectionnez un visuel : son emplacement, ses couleurs et son logo vont sur sa propre page.
+	Page of {name}	Page du visuel {name}
+	Colours of the visual (editable)	Couleurs du visuel (modifiables)
+	Colour	Couleur
+	Remove the Colour	Retirer la couleur
+	Add a Colour	Ajouter une couleur
+	Find Again	Relever à nouveau
+	The colours found on the visual	Les couleurs relevées sur le visuel
+	Logo on the sheet	Logo du BAT
+	The visual itself: vector when it comes from a PDF or AI file	Le visuel lui-même : vectoriel s'il vient d'un fichier PDF ou AI
+	Open File	Fichier ouvert
+	The document open in DTF Craft, flattened	Le document ouvert dans DTF Craft, aplati
+	AI File…	Fichier AI…
+	An Illustrator file (or PDF), placed as it is: vector	Un fichier Illustrator (ou PDF), repris tel quel : vectoriel
+	Workshop Details…	Coordonnées de l'atelier…
+	Logo and details at the top and foot of the sheet	Logo et coordonnées en haut et en bas du BAT
+	Create the Proof Sheet (PDF)…	Créer le BAT (PDF)…
+	One page per visual. Saved, then opened.	Une page par visuel. Enregistré, puis ouvert.
+	Move the Neckline Marker	Déplacer le repère d'encolure
+	Place the Neckline Marker	Placer le repère d'encolure
+	One click in the middle of the neckline: where the proof sheet's distances start	Un clic au milieu de l'encolure : point de départ des cotes du BAT
+	✓ Neckline marked: the sheet gives distances from it	✓ Encolure repérée : le BAT donne les cotes depuis ce point
+	Workshop Details	Coordonnées de l'atelier
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	En haut et en bas de chaque BAT. Saisies une fois, gardées dans les préférences.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI ou PDF
+	Choose…	Choisir…
+	Phone	Téléphone
+	Email	Email
+	SIRET / VAT	SIRET / TVA
+	Note	Mention libre
+	Printed on every sheet: your conditions, tolerances…	Imprimée sur chaque BAT : vos conditions, tolérances…
+	Front	Devant
+	Left Sleeve	Manche gauche
+	Right Sleeve	Manche droite
+	Other	Autre
+	Click the middle of the neckline	Cliquez au milieu de l'encolure

@@ -689,3 +689,71 @@
 	Your resources in a .json file, for another computer	Kaynaklarınız başka bir bilgisayar için .json dosyasında
 	List exported: {path}	Liste dışa aktarıldı: {path}
 	Save	Kaydet
+# DTF Craft (43)
+	Page {n} / {of}	Sayfa {n} / {of}
+	PROOF SHEET	BASKI ONAYI
+	No. {number}	No. {number}
+	Issued {date} · Visual {n} / {of}	Düzenlenme {date} · Tasarım {n} / {of}
+	Quantity: {n}	Adet: {n}
+	Ref. {reference}	Ref. {reference}
+	File: {name}	Dosya: {name}
+	Product	Ürün
+	Technique	Teknik
+	DTF Transfer	DTF transfer
+	Visual (vector)	Tasarım (vektör)
+	Position	Konum
+	Nearest: {swatch}	En yakın: {swatch}
+	Workshop	Atölye
+	Client: approved for printing	Müşteri: baskıya onaylandı
+	Name, date, signature	Ad, tarih, imza
+	top {d} cm below the neckline	üst kenar yakanın {d} cm altında
+	top {d} cm above the neckline	üst kenar yakanın {d} cm üstünde
+	centred on the axis	eksende ortalı
+	centre {d} cm left of the axis (front view)	merkez eksenin {d} cm solunda (önden görünüm)
+	centre {d} cm right of the axis (front view)	merkez eksenin {d} cm sağında (önden görünüm)
+	vector	vektör
+	{ppi} ppi at this size	bu boyutta {ppi} ppi
+	Proof Sheet	Baskı onayı
+	Proof sheet saved: {path}	Baskı onayı kaydedildi: {path}
+	Select a visual first	Önce bir tasarım seçin
+	Sheet No.	Onay no.
+	automatic	otomatik
+	Black T-shirt, cotton	Siyah tişört, pamuk
+	Quantity	Adet
+	Select a visual: its placement, colours and logo go on its own page.	Bir tasarım seçin: konumu, renkleri ve logosu kendi sayfasına gelir.
+	Page of {name}	{name} sayfası
+	Colours of the visual (editable)	Tasarımın renkleri (düzenlenebilir)
+	Colour	Renk
+	Remove the Colour	Rengi kaldır
+	Add a Colour	Renk ekle
+	Find Again	Yeniden bul
+	The colours found on the visual	Tasarımda bulunan renkler
+	Logo on the sheet	Onaydaki logo
+	The visual itself: vector when it comes from a PDF or AI file	Tasarımın kendisi: PDF veya AI dosyasından geliyorsa vektör
+	Open File	Açık dosya
+	The document open in DTF Craft, flattened	DTF Craft'ta açık olan belge, birleştirilmiş
+	AI File…	AI dosyası…
+	An Illustrator file (or PDF), placed as it is: vector	Illustrator dosyası (veya PDF), olduğu gibi: vektör
+	Workshop Details…	Atölye bilgileri…
+	Logo and details at the top and foot of the sheet	Onayın üstünde ve altında logo ve bilgiler
+	Create the Proof Sheet (PDF)…	Baskı onayı oluştur (PDF)…
+	One page per visual. Saved, then opened.	Tasarım başına bir sayfa. Kaydedilir, sonra açılır.
+	Move the Neckline Marker	Yaka işaretini taşı
+	Place the Neckline Marker	Yaka işaretini yerleştir
+	One click in the middle of the neckline: where the proof sheet's distances start	Yakanın ortasına bir tıklama: onaydaki ölçülerin başlangıç noktası
+	✓ Neckline marked: the sheet gives distances from it	✓ Yaka işaretlendi: onay ölçüleri buradan verir
+	Workshop Details	Atölye bilgileri
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Her baskı onayının üstünde ve altında. Bir kez yazılır, tercihlerde saklanır.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI veya PDF
+	Choose…	Seç…
+	Phone	Telefon
+	Email	E-posta
+	SIRET / VAT	Vergi no. / Ticaret sicil
+	Note	Not
+	Printed on every sheet: your conditions, tolerances…	Her onaya basılır: koşullarınız, toleranslarınız…
+	Front	Ön
+	Left Sleeve	Sol kol
+	Right Sleeve	Sağ kol
+	Other	Diğer
+	Click the middle of the neckline	Yakanın ortasına tıklayın

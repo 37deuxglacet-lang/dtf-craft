@@ -717,3 +717,71 @@
 	Your resources in a .json file, for another computer	將您的資源存為 .json 檔案，供另一台電腦使用
 	List exported: {path}	清單已匯出：{path}
 	Save	儲存
+# DTF Craft (43)
+	Page {n} / {of}	第 {n} / {of} 頁
+	PROOF SHEET	印刷確認單
+	No. {number}	編號 {number}
+	Issued {date} · Visual {n} / {of}	開立日期 {date} · 圖案 {n} / {of}
+	Quantity: {n}	數量：{n}
+	Ref. {reference}	參考 {reference}
+	File: {name}	檔案：{name}
+	Product	產品
+	Technique	工藝
+	DTF Transfer	DTF 轉印
+	Visual (vector)	圖案（向量）
+	Position	位置
+	Nearest: {swatch}	最接近：{swatch}
+	Workshop	工作室
+	Client: approved for printing	客戶：同意印刷
+	Name, date, signature	姓名、日期、簽名
+	top {d} cm below the neckline	上緣在領口下方 {d} cm
+	top {d} cm above the neckline	上緣在領口上方 {d} cm
+	centred on the axis	位於軸線中央
+	centre {d} cm left of the axis (front view)	中心在軸線左側 {d} cm（正視）
+	centre {d} cm right of the axis (front view)	中心在軸線右側 {d} cm（正視）
+	vector	向量
+	{ppi} ppi at this size	此尺寸下 {ppi} ppi
+	Proof Sheet	印刷確認單
+	Proof sheet saved: {path}	確認單已儲存：{path}
+	Select a visual first	請先選取一個圖案
+	Sheet No.	確認單編號
+	automatic	自動
+	Black T-shirt, cotton	黑色 T 恤，純棉
+	Quantity	數量
+	Select a visual: its placement, colours and logo go on its own page.	選取一個圖案：其位置、顏色和標誌放在單獨的一頁。
+	Page of {name}	{name} 的頁面
+	Colours of the visual (editable)	圖案顏色（可編輯）
+	Colour	顏色
+	Remove the Colour	移除顏色
+	Add a Colour	加入顏色
+	Find Again	重新辨識
+	The colours found on the visual	在圖案上找到的顏色
+	Logo on the sheet	確認單上的標誌
+	The visual itself: vector when it comes from a PDF or AI file	圖案本身：來自 PDF 或 AI 檔案時為向量
+	Open File	開啟的檔案
+	The document open in DTF Craft, flattened	在 DTF Craft 中開啟的文件（合併）
+	AI File…	AI 檔案…
+	An Illustrator file (or PDF), placed as it is: vector	Illustrator 檔案（或 PDF），原樣置入：向量
+	Workshop Details…	工作室資訊…
+	Logo and details at the top and foot of the sheet	確認單頂部和底部的標誌與資訊
+	Create the Proof Sheet (PDF)…	建立印刷確認單（PDF）…
+	One page per visual. Saved, then opened.	每個圖案一頁。儲存後開啟。
+	Move the Neckline Marker	移動領口標記
+	Place the Neckline Marker	放置領口標記
+	One click in the middle of the neckline: where the proof sheet's distances start	在領口中央按一下：確認單尺寸的起點
+	✓ Neckline marked: the sheet gives distances from it	✓ 已標記領口：確認單從這裡測量
+	Workshop Details	工作室資訊
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	位於每張確認單的頂部和底部。只需輸入一次，儲存在偏好設定中。
+	Logo	標誌
+	PNG, SVG, AI or PDF	PNG、SVG、AI 或 PDF
+	Choose…	選擇…
+	Phone	電話
+	Email	電子郵件
+	SIRET / VAT	統一編號
+	Note	備註
+	Printed on every sheet: your conditions, tolerances…	印在每張確認單上：您的條件、公差…
+	Front	前面
+	Left Sleeve	左袖
+	Right Sleeve	右袖
+	Other	其他
+	Click the middle of the neckline	按一下領口中央

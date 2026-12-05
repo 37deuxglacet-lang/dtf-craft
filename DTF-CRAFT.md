@@ -23,7 +23,7 @@ produit officiel du projet PhotoCraft.
 | Plage de couleurs… | L'outil Plage de couleurs complet de PhotoCraft, dans sa propre fenêtre, sans verrou, remis à zéro à chaque ouverture : Sélection (couleurs échantillonnées, familles de teintes, tons clairs / moyens / foncés, tons chair, couleurs non imprimables), clusters de couleurs localisés et étendue, tolérance, plages de tons, pipettes échantillon / ajouter / soustraire sur l'image (Maj+clic, Alt+clic), Inverser, vignette Sélection / Image (blanc = effacé). OK efface la plage sur une copie « Sans fond » du calque, progressivement selon la tolérance ; l'original est masqué et intact ; une seule étape d'historique. Sans échantillon, OK est refusé et rien n'est effacé. Une sélection active limite la zone traitée et reste en place. À utiliser avant le Halftone DTF |
 | Halftone DTF… | Deux modes : pixels semi-transparents seulement, ou visuel entier (textile foncé/clair). Crée un dossier « Halftone DTF » au-dessus du calque source (masqué, intact) : calque « Halftone » tramé, sur un « Fond de contrôle » #231c1c (textile foncé) ou blanc (textile clair) ; sans fond pour les semi-transparents. L'aperçu montre ce résultat, avec une barre de progression sous les réglages pendant son calcul. La trame est calculée par bandes sur la copie : peu de mémoire de travail, même sur un gros fichier. Réglages toujours modifiables (pas de verrou) |
 | Gang sheet (bêta)… | Module en bêta. Fenêtre plein écran claire, aux couleurs du logo DTF Craft : import, réglages, plusieurs planches en onglets, construction auto, contrôle de la résolution, des chevauchements et des fonds, export PNG 300 dpi ouvert comme nouveau document (voir ci-dessous) |
-| Mockup (bêta)… | Module en bêta. Les visuels du client sur la photo du vêtement, à leur taille d'impression réelle : photo PNG/JPG, échelle par un repère tracé sur la photo et sa longueur en cm, visuels PNG/SVG/PDF/AI ou document ouvert, ombres et plis du tissu, export PNG/JPG/PDF/TIFF/WebP ouvert comme nouveau document, ou « Ouvrir dans DTF Craft » sans fichier (voir ci-dessous) |
+| Mockup (bêta)… | Module en bêta. Les visuels du client sur la photo du vêtement, à leur taille d'impression réelle : photo PNG/JPG, échelle par un repère tracé sur la photo et sa longueur en cm, visuels PNG/SVG/PDF/AI ou document ouvert, ombres et plis du tissu, export PNG/JPG/PDF/TIFF/WebP ouvert comme nouveau document, ou « Ouvrir dans DTF Craft » sans fichier ; bon à tirer PDF, une page par visuel (voir ci-dessous) |
 | Vectorisation… | Module plein écran (comme Camera Raw) : le visuel est réduit à une palette (8 couleurs par défaut, 2 à 16) puis nettoyé (les liserés trop fins d'une couleur intermédiaire entre deux autres, typiques des bords flous ou JPEG, reviennent à la plus proche des deux ; les contours sont lissés à la couleur majoritaire du voisinage, sans dents ni marches, à une échelle fixée par le niveau de détail) et tracé en formes vectorielles découpées, une couleur unie par forme, sans superposition. Réglages : type de visuel (logo · aplats / illustration · nuances), niveau de détail, lissage (courbes / angles vifs), suppression du fond lu au bord du visuel, joints fermés entre couleurs (chaque forme déborde d'un demi-pixel sur ses voisines ; à décocher pour un traceur de découpe). Aperçu original / vectorisé / côte à côte, contours, zoom jusqu'à 800 % (Ctrl+molette, boutons − / +, double-clic ; glisser ou molette pour se déplacer ; les deux images suivent en côte à côte ; la partie visible du vectorisé est redessinée nette à la résolution de l'écran), palette où décocher une couleur la retire du SVG. Nuancier de référence partagé avec l'Analyseur couleur : référence la plus proche et ΔE 2000 par couleur détectée, « Changer… », case ↔ (auto jusqu'à ΔE 5) qui remplace la couleur par la référence dans l'aperçu et le SVG, formes nommées d'après la référence (id SVG, calques à l'ouverture). Fiche PDF A4 : original et vectorisé côte à côte, couleurs du SVG et leurs références. Deux moteurs au choix : « DTF Craft » (ci-dessus) et « VectorCraft » (Image Trace de VectorCraft, copié sans modification) avec ses 15 préréglages et tous ses réglages : mode (noir et blanc avec seuil, niveaux de gris, couleur, logo aplats), palette (limitée, tons continus, automatique, ou le nuancier de référence), couleurs, détail couleur, tracés, angles, bruit, méthode (juxtaposée / superposée), remplissages et traits en lignes centrales avec leur épaisseur, ignorer une couleur, accrocher les courbes aux lignes, formes exactes, dégradés linéaires ; la table des couleurs, le nuancier, la fiche PDF et l'export sont les mêmes avec les deux moteurs. Export SVG à la taille d'impression du document, ouvert en option dans un nouvel onglet en calques de forme ; le document n'est pas modifié. Traceurs : visioncortex (MIT OR Apache-2.0) et VectorCraft Image Trace (ArtCraft Team et contributeurs VectorCraft, MIT OR Apache-2.0) |
 | Ressources externes | En bas du menu : pages web, fichiers ou dossiers ouverts d'un clic (voir ci-dessous) |
 | Gérer les ressources… | Ajouter, modifier, ordonner, supprimer ses ressources ; masquer les fournies ; importer / exporter la liste |
@@ -286,7 +286,43 @@ pixels de la photo, `cm`) ou `pixelsPerCm`, `visuals` (`path` ou `document`, `x`
 `bend`, `vertical`, `points` pour une grille personnalisée, et `zone` : l'indice de sa zone),
 `zones` (masques PNG de la taille de la photo, blanc dedans), `shadows`, `folds`, `opacity`,
 `output` (.png, .jpg, .pdf, .tif ou .webp), `open`. Sur le canal de contrôle, la fenêtre prend
-aussi `page` (visuel sélectionné), `format` et `openInApp`.
+aussi `page` (visuel sélectionné), `format`, `openInApp` et `bat` (ci-dessous).
+
+### Bon à tirer (BAT)
+
+Section « Bon à tirer » de la colonne de droite du Mockup (repliée par défaut) : un PDF A4
+portrait, **une page par visuel**, enregistré puis ouvert. Chaque BAT est indépendant.
+
+- **Champs du BAT** : client, référence, n° de BAT (vide : `BAT-aaaa-mm-nnn`, compteur du mois
+  dans les préférences), produit, quantité.
+- **Par visuel** (le visuel sélectionné) : emplacement (Nuque, Cœur enfant / adulte, Dos enfant
+  / adulte, Devant, Manche gauche / droite, Autre) ; couleurs relevées sur le visuel (6 au plus,
+  en hex, modifiables, « Ajouter une couleur », « Relever à nouveau ») avec le Pantone le plus
+  proche si un nuancier est chargé dans l'Analyseur couleur ; logo du BAT : le visuel lui-même,
+  le fichier ouvert (aplati, en image) ou un fichier AI / PDF.
+- **Logo vectoriel** : un visuel ou un logo venant d'un PDF ou d'un AI (compatible PDF) est
+  repris tel quel dans le BAT, sans conversion (page du fichier placée en objet PDF, vectorielle).
+  Un PNG ou un SVG est inséré en image, avec sa résolution à la taille du mockup.
+- **Repère d'encolure** (carte « Échelle de la photo ») : un clic au milieu de l'encolure. Le BAT
+  donne alors la distance du haut du visuel sous l'encolure et celle de son centre à l'axe
+  (vue de face). Sans repère, pas de ligne Position. Le repère est effacé au changement de photo.
+- **Coordonnées de l'atelier…** : logo (PNG, SVG, AI ou PDF ; vectoriel pour AI / PDF), nom,
+  adresse, téléphone, email, site, SIRET / TVA, mention libre. Saisies une fois, gardées dans
+  les préférences (`dtfCraft.batWorkshop`) : en-tête, mention et pied de page de chaque BAT.
+- **Page du BAT** : logo de l'atelier, « BON À TIRER », n°, date, « Visuel n / N » ; cadres
+  Client, Produit, Technique (Transfert DTF, nom du fichier) ; le mockup avec le contour du
+  visuel, ses cotes (largeur, hauteur) et le repère d'encolure ; le visuel seul sur damier ;
+  dimensions, emplacement, position, résolution ; couleurs (pastille, hex, RVB, Pantone proche) ;
+  mention libre de l'atelier ; cadres de signature Atelier et Client « Bon pour accord » ; pied
+  de page avec les coordonnées de l'atelier et le numéro de page.
+- Texte du PDF en Helvetica standard (jeu WinAnsi, comme la fiche couleur) : les langues à
+  alphabet non latin s'impriment mal ; le français, l'anglais et les langues d'Europe de l'Ouest
+  passent.
+
+Canal de contrôle : `ui.bat` avec `form` (`client`, `reference`, `number`, `product`,
+`quantity`), `neck` (`[x, y]` en pixels de la photo, ou `null`), `visual` (`index`,
+`placement`, `colors`, `logo` : `visual`, `document` ou un chemin AI / PDF), `workshop`
+(enregistré), `export` (un chemin .pdf).
 
 ## Ressources externes
 

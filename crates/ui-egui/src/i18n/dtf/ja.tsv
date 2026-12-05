@@ -698,3 +698,71 @@
 	Your resources in a .json file, for another computer	リソースを .json ファイルに保存し、別のコンピューターで使えます
 	List exported: {path}	リストを書き出しました: {path}
 	Save	保存
+# DTF Craft (43)
+	Page {n} / {of}	{n} / {of} ページ
+	PROOF SHEET	校正確認書
+	No. {number}	No. {number}
+	Issued {date} · Visual {n} / {of}	発行日 {date} · デザイン {n} / {of}
+	Quantity: {n}	数量: {n}
+	Ref. {reference}	参照 {reference}
+	File: {name}	ファイル: {name}
+	Product	製品
+	Technique	技法
+	DTF Transfer	DTF転写
+	Visual (vector)	デザイン（ベクター）
+	Position	位置
+	Nearest: {swatch}	近似: {swatch}
+	Workshop	工房
+	Client: approved for printing	お客様: 印刷承認
+	Name, date, signature	氏名・日付・署名
+	top {d} cm below the neckline	上端は襟から {d} cm 下
+	top {d} cm above the neckline	上端は襟から {d} cm 上
+	centred on the axis	軸の中央
+	centre {d} cm left of the axis (front view)	中心は軸から左へ {d} cm（正面図）
+	centre {d} cm right of the axis (front view)	中心は軸から右へ {d} cm（正面図）
+	vector	ベクター
+	{ppi} ppi at this size	このサイズで {ppi} ppi
+	Proof Sheet	校正確認書
+	Proof sheet saved: {path}	校正確認書を保存しました: {path}
+	Select a visual first	先にデザインを選択してください
+	Sheet No.	確認書番号
+	automatic	自動
+	Black T-shirt, cotton	黒Tシャツ、綿
+	Quantity	数量
+	Select a visual: its placement, colours and logo go on its own page.	デザインを選択: 位置、色、ロゴはそれぞれのページに入ります。
+	Page of {name}	{name} のページ
+	Colours of the visual (editable)	デザインの色（編集可）
+	Colour	色
+	Remove the Colour	色を削除
+	Add a Colour	色を追加
+	Find Again	再検出
+	The colours found on the visual	デザインで見つかった色
+	Logo on the sheet	確認書のロゴ
+	The visual itself: vector when it comes from a PDF or AI file	デザインそのもの: PDF または AI ファイルからならベクター
+	Open File	開いているファイル
+	The document open in DTF Craft, flattened	DTF Craft で開いている書類（統合）
+	AI File…	AI ファイル…
+	An Illustrator file (or PDF), placed as it is: vector	Illustrator ファイル（または PDF）をそのまま: ベクター
+	Workshop Details…	工房情報…
+	Logo and details at the top and foot of the sheet	確認書の上部と下部のロゴと情報
+	Create the Proof Sheet (PDF)…	校正確認書を作成（PDF）…
+	One page per visual. Saved, then opened.	デザインごとに 1 ページ。保存して開きます。
+	Move the Neckline Marker	襟マーカーを移動
+	Place the Neckline Marker	襟マーカーを配置
+	One click in the middle of the neckline: where the proof sheet's distances start	襟の中央を 1 回クリック: 確認書の寸法の基点
+	✓ Neckline marked: the sheet gives distances from it	✓ 襟を指定済み: 確認書はここから測ります
+	Workshop Details	工房情報
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	各校正確認書の上部と下部。一度入力すれば環境設定に保存されます。
+	Logo	ロゴ
+	PNG, SVG, AI or PDF	PNG、SVG、AI または PDF
+	Choose…	選択…
+	Phone	電話
+	Email	メール
+	SIRET / VAT	法人番号 / 登録番号
+	Note	備考
+	Printed on every sheet: your conditions, tolerances…	すべての確認書に印刷: 条件、許容差など…
+	Front	前
+	Left Sleeve	左袖
+	Right Sleeve	右袖
+	Other	その他
+	Click the middle of the neckline	襟の中央をクリック

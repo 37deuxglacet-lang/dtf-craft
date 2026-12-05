@@ -48,15 +48,15 @@ pub struct ColorSheet {
     pub rows: Vec<SheetRow>,
 }
 
-const PAGE_W: f64 = 595.28;
-const PAGE_H: f64 = 841.89;
+pub(crate) const PAGE_W: f64 = 595.28;
+pub(crate) const PAGE_H: f64 = 841.89;
 const MARGIN: f64 = 42.0;
 const ROW_H: f64 = 38.0;
 const PATCH: f64 = 30.0;
 const FOOTER_H: f64 = 52.0;
 
 #[derive(Clone, Copy, PartialEq)]
-enum Font {
+pub(crate) enum Font {
     Regular,
     Bold,
     Mono,
@@ -81,7 +81,7 @@ const HELVETICA: [u16; 95] = [
 ];
 
 /// The WinAnsi byte of `c` (`None`: not in the encoding).
-fn win_ansi(c: char) -> Option<u8> {
+pub(crate) fn win_ansi(c: char) -> Option<u8> {
     let u = c as u32;
     if (0x20..0x7f).contains(&u) || (0xa0..=0xff).contains(&u) {
         return Some(u as u8);
@@ -120,7 +120,7 @@ fn win_ansi(c: char) -> Option<u8> {
 }
 
 /// Width of `s` in points at `size`.
-fn width(font: Font, size: f64, s: &str) -> f64 {
+pub(crate) fn width(font: Font, size: f64, s: &str) -> f64 {
     let em: f64 = s
         .chars()
         .map(|c| match font {
@@ -144,7 +144,7 @@ fn width(font: Font, size: f64, s: &str) -> f64 {
 }
 
 /// `s` cut with "…" to fit `max` points.
-fn fit(font: Font, size: f64, s: &str, max: f64) -> String {
+pub(crate) fn fit(font: Font, size: f64, s: &str, max: f64) -> String {
     if width(font, size, s) <= max {
         return s.to_string();
     }
@@ -156,7 +156,7 @@ fn fit(font: Font, size: f64, s: &str, max: f64) -> String {
 }
 
 /// `text` broken into lines of at most `max` points.
-fn wrap(font: Font, size: f64, text: &str, max: f64) -> Vec<String> {
+pub(crate) fn wrap(font: Font, size: f64, text: &str, max: f64) -> Vec<String> {
     let mut lines = Vec::new();
     let mut line = String::new();
     for word in text.split(' ') {
@@ -180,7 +180,7 @@ pub fn decimal(v: f64, digits: usize) -> String {
     if comma { s.replace('.', ",") } else { s }
 }
 
-fn rgb_ops(rgb: [u8; 3]) -> String {
+pub(crate) fn rgb_ops(rgb: [u8; 3]) -> String {
     format!("{:.3} {:.3} {:.3}", f64::from(rgb[0]) / 255.0, f64::from(rgb[1]) / 255.0, f64::from(rgb[2]) / 255.0)
 }
 
@@ -191,14 +191,14 @@ pub fn hex(rgb: [u8; 3]) -> String {
 
 /// One page's content stream, drawn with y measured from the top of the page.
 #[derive(Default)]
-struct Page {
-    ops: String,
+pub(crate) struct Page {
+    pub(crate) ops: String,
 }
 
 impl Page {
     /// `s` with its left end at `x` and its baseline `y` points from the top. Δ is drawn as a
     /// path: it is in no standard-14 font every viewer has (Symbol is missing from some).
-    fn text(&mut self, font: Font, size: f64, x: f64, y: f64, rgb: [u8; 3], s: &str) {
+    pub(crate) fn text(&mut self, font: Font, size: f64, x: f64, y: f64, rgb: [u8; 3], s: &str) {
         let mut cursor = x;
         for (i, part) in s.split('Δ').enumerate() {
             if i > 0 {
@@ -225,16 +225,16 @@ impl Page {
         self.ops.push_str(&format!("q {} RG {t:.2} w 0 j {left:.2} {base:.2} m {right:.2} {base:.2} l {mid:.2} {top:.2} l h S Q\n", rgb_ops(rgb)));
     }
 
-    fn text_right(&mut self, font: Font, size: f64, right: f64, y: f64, rgb: [u8; 3], s: &str) {
+    pub(crate) fn text_right(&mut self, font: Font, size: f64, right: f64, y: f64, rgb: [u8; 3], s: &str) {
         self.text(font, size, right - width(font, size, s), y, rgb, s);
     }
 
     /// A filled rectangle, `y` its top, with a grey border.
-    fn patch(&mut self, x: f64, y: f64, w: f64, h: f64, rgb: [u8; 3]) {
+    pub(crate) fn patch(&mut self, x: f64, y: f64, w: f64, h: f64, rgb: [u8; 3]) {
         self.ops.push_str(&format!("q {} rg 0.741 0.741 0.741 RG 0.75 w {x:.2} {:.2} {w:.2} {h:.2} re B Q\n", rgb_ops(rgb), PAGE_H - y - h));
     }
 
-    fn line(&mut self, x0: f64, x1: f64, y: f64, w: f64, grey: f64) {
+    pub(crate) fn line(&mut self, x0: f64, x1: f64, y: f64, w: f64, grey: f64) {
         self.ops.push_str(&format!("q {grey:.3} G {w:.2} w {x0:.2} {:.2} m {x1:.2} {:.2} l S Q\n", PAGE_H - y, PAGE_H - y));
     }
 }
@@ -345,13 +345,13 @@ fn summary(sheet: &ColorSheet) -> (String, String) {
     (title, text)
 }
 
-fn deflate(data: &[u8]) -> Vec<u8> {
+pub(crate) fn deflate(data: &[u8]) -> Vec<u8> {
     let mut e = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::default());
     let _ = e.write_all(data);
     e.finish().unwrap_or_default()
 }
 
-fn stream(dict: &str, data: &[u8]) -> Vec<u8> {
+pub(crate) fn stream(dict: &str, data: &[u8]) -> Vec<u8> {
     let z = deflate(data);
     let mut body = format!("<< {dict} /Filter /FlateDecode /Length {} >>\nstream\n", z.len()).into_bytes();
     body.extend_from_slice(&z);

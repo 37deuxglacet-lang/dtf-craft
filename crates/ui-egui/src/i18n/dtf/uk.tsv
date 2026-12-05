@@ -700,3 +700,71 @@
 	Your resources in a .json file, for another computer	Ваші ресурси у файлі .json для іншого комп'ютера
 	List exported: {path}	Список експортовано: {path}
 	Save	Зберегти
+# DTF Craft (43)
+	Page {n} / {of}	Сторінка {n} / {of}
+	PROOF SHEET	МАКЕТ НА ЗАТВЕРДЖЕННЯ
+	No. {number}	№ {number}
+	Issued {date} · Visual {n} / {of}	Видано {date} · Макет {n} / {of}
+	Quantity: {n}	Кількість: {n}
+	Ref. {reference}	Реф. {reference}
+	File: {name}	Файл: {name}
+	Product	Виріб
+	Technique	Технологія
+	DTF Transfer	DTF-перенесення
+	Visual (vector)	Макет (векторний)
+	Position	Положення
+	Nearest: {swatch}	Найближчий: {swatch}
+	Workshop	Майстерня
+	Client: approved for printing	Клієнт: до друку затверджую
+	Name, date, signature	ПІБ, дата, підпис
+	top {d} cm below the neckline	верх на {d} см нижче горловини
+	top {d} cm above the neckline	верх на {d} см вище горловини
+	centred on the axis	по центру осі
+	centre {d} cm left of the axis (front view)	центр на {d} см лівіше осі (вигляд спереду)
+	centre {d} cm right of the axis (front view)	центр на {d} см правіше осі (вигляд спереду)
+	vector	векторний
+	{ppi} ppi at this size	{ppi} ppi за цього розміру
+	Proof Sheet	Макет на затвердження
+	Proof sheet saved: {path}	Макет збережено: {path}
+	Select a visual first	Спочатку виберіть макет
+	Sheet No.	№ макета
+	automatic	автоматично
+	Black T-shirt, cotton	Чорна футболка, бавовна
+	Quantity	Кількість
+	Select a visual: its placement, colours and logo go on its own page.	Виберіть макет: його місце, кольори й логотип ідуть на окрему сторінку.
+	Page of {name}	Сторінка {name}
+	Colours of the visual (editable)	Кольори макета (можна змінювати)
+	Colour	Колір
+	Remove the Colour	Вилучити колір
+	Add a Colour	Додати колір
+	Find Again	Знайти знову
+	The colours found on the visual	Кольори, знайдені в макеті
+	Logo on the sheet	Логотип у макеті
+	The visual itself: vector when it comes from a PDF or AI file	Сам макет: векторний, якщо взятий із файлу PDF або AI
+	Open File	Відкритий файл
+	The document open in DTF Craft, flattened	Документ, відкритий у DTF Craft, зведений
+	AI File…	Файл AI…
+	An Illustrator file (or PDF), placed as it is: vector	Файл Illustrator (або PDF), як є: векторний
+	Workshop Details…	Дані майстерні…
+	Logo and details at the top and foot of the sheet	Логотип і дані вгорі та внизу макета
+	Create the Proof Sheet (PDF)…	Створити макет (PDF)…
+	One page per visual. Saved, then opened.	Одна сторінка на макет. Зберігається, потім відкривається.
+	Move the Neckline Marker	Перемістити мітку горловини
+	Place the Neckline Marker	Поставити мітку горловини
+	One click in the middle of the neckline: where the proof sheet's distances start	Одне клацання посередині горловини: від неї рахуються розміри
+	✓ Neckline marked: the sheet gives distances from it	✓ Горловину позначено: розміри рахуються від неї
+	Workshop Details	Дані майстерні
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Вгорі та внизу кожного макета. Вводяться один раз і зберігаються в налаштуваннях.
+	Logo	Логотип
+	PNG, SVG, AI or PDF	PNG, SVG, AI або PDF
+	Choose…	Вибрати…
+	Phone	Телефон
+	Email	Email
+	SIRET / VAT	ЄДРПОУ / ІПН
+	Note	Примітка
+	Printed on every sheet: your conditions, tolerances…	Друкується на кожному макеті: ваші умови, допуски…
+	Front	Перед
+	Left Sleeve	Лівий рукав
+	Right Sleeve	Правий рукав
+	Other	Інше
+	Click the middle of the neckline	Клацніть посередині горловини

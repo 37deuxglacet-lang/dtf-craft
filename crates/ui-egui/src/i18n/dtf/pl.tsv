@@ -701,3 +701,71 @@
 	Your resources in a .json file, for another computer	Twoje zasoby w pliku .json, dla innego komputera
 	List exported: {path}	Wyeksportowano listę: {path}
 	Save	Zapisz
+# DTF Craft (43)
+	Page {n} / {of}	Strona {n} / {of}
+	PROOF SHEET	PROOF DO AKCEPTACJI
+	No. {number}	Nr {number}
+	Issued {date} · Visual {n} / {of}	Wystawiono {date} · Grafika {n} / {of}
+	Quantity: {n}	Ilość: {n}
+	Ref. {reference}	Ref. {reference}
+	File: {name}	Plik: {name}
+	Product	Produkt
+	Technique	Technika
+	DTF Transfer	Transfer DTF
+	Visual (vector)	Grafika (wektorowa)
+	Position	Pozycja
+	Nearest: {swatch}	Najbliższy: {swatch}
+	Workshop	Pracownia
+	Client: approved for printing	Klient: akceptacja do druku
+	Name, date, signature	Imię i nazwisko, data, podpis
+	top {d} cm below the neckline	górna krawędź {d} cm poniżej dekoltu
+	top {d} cm above the neckline	górna krawędź {d} cm powyżej dekoltu
+	centred on the axis	na środku osi
+	centre {d} cm left of the axis (front view)	środek {d} cm w lewo od osi (widok z przodu)
+	centre {d} cm right of the axis (front view)	środek {d} cm w prawo od osi (widok z przodu)
+	vector	wektorowa
+	{ppi} ppi at this size	{ppi} ppi w tym rozmiarze
+	Proof Sheet	Proof do akceptacji
+	Proof sheet saved: {path}	Zapisano proof: {path}
+	Select a visual first	Najpierw zaznacz grafikę
+	Sheet No.	Nr proofu
+	automatic	automatycznie
+	Black T-shirt, cotton	Czarny T-shirt, bawełna
+	Quantity	Ilość
+	Select a visual: its placement, colours and logo go on its own page.	Zaznacz grafikę: jej położenie, kolory i logo trafiają na osobną stronę.
+	Page of {name}	Strona: {name}
+	Colours of the visual (editable)	Kolory grafiki (do edycji)
+	Colour	Kolor
+	Remove the Colour	Usuń kolor
+	Add a Colour	Dodaj kolor
+	Find Again	Wykryj ponownie
+	The colours found on the visual	Kolory znalezione w grafice
+	Logo on the sheet	Logo na proofie
+	The visual itself: vector when it comes from a PDF or AI file	Sama grafika: wektorowa, gdy pochodzi z pliku PDF lub AI
+	Open File	Otwarty plik
+	The document open in DTF Craft, flattened	Dokument otwarty w DTF Craft, spłaszczony
+	AI File…	Plik AI…
+	An Illustrator file (or PDF), placed as it is: vector	Plik Illustratora (lub PDF), bez zmian: wektorowy
+	Workshop Details…	Dane pracowni…
+	Logo and details at the top and foot of the sheet	Logo i dane u góry i u dołu proofu
+	Create the Proof Sheet (PDF)…	Utwórz proof (PDF)…
+	One page per visual. Saved, then opened.	Jedna strona na grafikę. Zapisany, potem otwarty.
+	Move the Neckline Marker	Przesuń znacznik dekoltu
+	Place the Neckline Marker	Umieść znacznik dekoltu
+	One click in the middle of the neckline: where the proof sheet's distances start	Jedno kliknięcie na środku dekoltu: punkt odniesienia wymiarów proofu
+	✓ Neckline marked: the sheet gives distances from it	✓ Dekolt zaznaczony: proof podaje odległości od niego
+	Workshop Details	Dane pracowni
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	U góry i u dołu każdego proofu. Wpisane raz, zapisane w preferencjach.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI lub PDF
+	Choose…	Wybierz…
+	Phone	Telefon
+	Email	E-mail
+	SIRET / VAT	NIP / REGON
+	Note	Uwaga
+	Printed on every sheet: your conditions, tolerances…	Drukowana na każdym proofie: Twoje warunki, tolerancje…
+	Front	Przód
+	Left Sleeve	Lewy rękaw
+	Right Sleeve	Prawy rękaw
+	Other	Inne
+	Click the middle of the neckline	Kliknij na środku dekoltu

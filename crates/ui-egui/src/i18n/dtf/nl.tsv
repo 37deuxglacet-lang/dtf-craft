@@ -689,3 +689,71 @@
 	Your resources in a .json file, for another computer	Uw bronnen in een .json-bestand, voor een andere computer
 	List exported: {path}	Lijst geëxporteerd: {path}
 	Save	Opslaan
+# DTF Craft (43)
+	Page {n} / {of}	Pagina {n} / {of}
+	PROOF SHEET	DRUKPROEF
+	No. {number}	Nr. {number}
+	Issued {date} · Visual {n} / {of}	Uitgegeven op {date} · Ontwerp {n} / {of}
+	Quantity: {n}	Aantal: {n}
+	Ref. {reference}	Ref. {reference}
+	File: {name}	Bestand: {name}
+	Product	Product
+	Technique	Techniek
+	DTF Transfer	DTF-transfer
+	Visual (vector)	Ontwerp (vector)
+	Position	Positie
+	Nearest: {swatch}	Dichtstbijzijnde: {swatch}
+	Workshop	Werkplaats
+	Client: approved for printing	Klant: akkoord voor druk
+	Name, date, signature	Naam, datum, handtekening
+	top {d} cm below the neckline	bovenkant {d} cm onder de halslijn
+	top {d} cm above the neckline	bovenkant {d} cm boven de halslijn
+	centred on the axis	gecentreerd op de as
+	centre {d} cm left of the axis (front view)	midden {d} cm links van de as (vooraanzicht)
+	centre {d} cm right of the axis (front view)	midden {d} cm rechts van de as (vooraanzicht)
+	vector	vector
+	{ppi} ppi at this size	{ppi} ppi op dit formaat
+	Proof Sheet	Drukproef
+	Proof sheet saved: {path}	Drukproef opgeslagen: {path}
+	Select a visual first	Selecteer eerst een ontwerp
+	Sheet No.	Proefnr.
+	automatic	automatisch
+	Black T-shirt, cotton	Zwart T-shirt, katoen
+	Quantity	Aantal
+	Select a visual: its placement, colours and logo go on its own page.	Selecteer een ontwerp: plaatsing, kleuren en logo komen op een eigen pagina.
+	Page of {name}	Pagina van {name}
+	Colours of the visual (editable)	Kleuren van het ontwerp (bewerkbaar)
+	Colour	Kleur
+	Remove the Colour	Kleur verwijderen
+	Add a Colour	Kleur toevoegen
+	Find Again	Opnieuw bepalen
+	The colours found on the visual	De kleuren gevonden in het ontwerp
+	Logo on the sheet	Logo op de proef
+	The visual itself: vector when it comes from a PDF or AI file	Het ontwerp zelf: vector als het uit een PDF- of AI-bestand komt
+	Open File	Geopend bestand
+	The document open in DTF Craft, flattened	Het document dat in DTF Craft open is, samengevoegd
+	AI File…	AI-bestand…
+	An Illustrator file (or PDF), placed as it is: vector	Een Illustrator-bestand (of PDF), ongewijzigd: vector
+	Workshop Details…	Gegevens van de werkplaats…
+	Logo and details at the top and foot of the sheet	Logo en gegevens boven- en onderaan de proef
+	Create the Proof Sheet (PDF)…	Drukproef maken (PDF)…
+	One page per visual. Saved, then opened.	Eén pagina per ontwerp. Opgeslagen, daarna geopend.
+	Move the Neckline Marker	Halsmarkering verplaatsen
+	Place the Neckline Marker	Halsmarkering plaatsen
+	One click in the middle of the neckline: where the proof sheet's distances start	Eén klik midden in de halslijn: vertrekpunt van de maten op de proef
+	✓ Neckline marked: the sheet gives distances from it	✓ Halslijn gemarkeerd: de proef meet vanaf daar
+	Workshop Details	Gegevens van de werkplaats
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Boven- en onderaan elke drukproef. Eén keer ingevuld, bewaard in de voorkeuren.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI of PDF
+	Choose…	Kiezen…
+	Phone	Telefoon
+	Email	E-mail
+	SIRET / VAT	KvK / btw
+	Note	Opmerking
+	Printed on every sheet: your conditions, tolerances…	Op elke proef gedrukt: uw voorwaarden, toleranties…
+	Front	Voorkant
+	Left Sleeve	Linkermouw
+	Right Sleeve	Rechtermouw
+	Other	Anders
+	Click the middle of the neckline	Klik midden in de halslijn

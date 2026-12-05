@@ -698,3 +698,71 @@
 	Your resources in a .json file, for another computer	Tài nguyên của bạn trong tệp .json, cho máy tính khác
 	List exported: {path}	Đã xuất danh sách: {path}
 	Save	Lưu
+# DTF Craft (43)
+	Page {n} / {of}	Trang {n} / {of}
+	PROOF SHEET	BẢN DUYỆT IN
+	No. {number}	Số {number}
+	Issued {date} · Visual {n} / {of}	Ngày lập {date} · Hình {n} / {of}
+	Quantity: {n}	Số lượng: {n}
+	Ref. {reference}	Mã {reference}
+	File: {name}	Tệp: {name}
+	Product	Sản phẩm
+	Technique	Kỹ thuật
+	DTF Transfer	In chuyển DTF
+	Visual (vector)	Hình (vector)
+	Position	Vị trí
+	Nearest: {swatch}	Gần nhất: {swatch}
+	Workshop	Xưởng
+	Client: approved for printing	Khách hàng: đồng ý cho in
+	Name, date, signature	Họ tên, ngày, chữ ký
+	top {d} cm below the neckline	mép trên cách cổ áo {d} cm phía dưới
+	top {d} cm above the neckline	mép trên cách cổ áo {d} cm phía trên
+	centred on the axis	căn giữa trục
+	centre {d} cm left of the axis (front view)	tâm cách trục {d} cm về bên trái (nhìn trước)
+	centre {d} cm right of the axis (front view)	tâm cách trục {d} cm về bên phải (nhìn trước)
+	vector	vector
+	{ppi} ppi at this size	{ppi} ppi ở kích thước này
+	Proof Sheet	Bản duyệt in
+	Proof sheet saved: {path}	Đã lưu bản duyệt: {path}
+	Select a visual first	Hãy chọn một hình trước
+	Sheet No.	Số bản duyệt
+	automatic	tự động
+	Black T-shirt, cotton	Áo thun đen, cotton
+	Quantity	Số lượng
+	Select a visual: its placement, colours and logo go on its own page.	Chọn một hình: vị trí, màu và logo của hình nằm trên trang riêng.
+	Page of {name}	Trang của {name}
+	Colours of the visual (editable)	Màu của hình (có thể sửa)
+	Colour	Màu
+	Remove the Colour	Bỏ màu
+	Add a Colour	Thêm màu
+	Find Again	Tìm lại
+	The colours found on the visual	Các màu tìm thấy trên hình
+	Logo on the sheet	Logo trên bản duyệt
+	The visual itself: vector when it comes from a PDF or AI file	Chính hình đó: vector nếu lấy từ tệp PDF hoặc AI
+	Open File	Tệp đang mở
+	The document open in DTF Craft, flattened	Tài liệu đang mở trong DTF Craft, đã gộp
+	AI File…	Tệp AI…
+	An Illustrator file (or PDF), placed as it is: vector	Tệp Illustrator (hoặc PDF), giữ nguyên: vector
+	Workshop Details…	Thông tin xưởng…
+	Logo and details at the top and foot of the sheet	Logo và thông tin ở đầu và cuối bản duyệt
+	Create the Proof Sheet (PDF)…	Tạo bản duyệt (PDF)…
+	One page per visual. Saved, then opened.	Mỗi hình một trang. Lưu rồi mở.
+	Move the Neckline Marker	Di chuyển dấu cổ áo
+	Place the Neckline Marker	Đặt dấu cổ áo
+	One click in the middle of the neckline: where the proof sheet's distances start	Một cú nhấp vào giữa cổ áo: điểm bắt đầu các kích thước trên bản duyệt
+	✓ Neckline marked: the sheet gives distances from it	✓ Đã đánh dấu cổ áo: bản duyệt đo từ đó
+	Workshop Details	Thông tin xưởng
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Ở đầu và cuối mỗi bản duyệt. Nhập một lần, lưu trong tùy chọn.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI hoặc PDF
+	Choose…	Chọn…
+	Phone	Điện thoại
+	Email	Email
+	SIRET / VAT	Mã số thuế
+	Note	Ghi chú
+	Printed on every sheet: your conditions, tolerances…	In trên mỗi bản duyệt: điều kiện, dung sai của bạn…
+	Front	Mặt trước
+	Left Sleeve	Tay trái
+	Right Sleeve	Tay phải
+	Other	Khác
+	Click the middle of the neckline	Nhấp vào giữa cổ áo

@@ -709,3 +709,71 @@
 	Your resources in a .json file, for another computer	Ihre Ressourcen in einer .json-Datei, für einen anderen Computer
 	List exported: {path}	Liste exportiert: {path}
 	Save	Speichern
+# DTF Craft (43)
+	Page {n} / {of}	Seite {n} / {of}
+	PROOF SHEET	DRUCKFREIGABE
+	No. {number}	Nr. {number}
+	Issued {date} · Visual {n} / {of}	Erstellt am {date} · Motiv {n} / {of}
+	Quantity: {n}	Menge: {n}
+	Ref. {reference}	Ref. {reference}
+	File: {name}	Datei: {name}
+	Product	Produkt
+	Technique	Technik
+	DTF Transfer	DTF-Transfer
+	Visual (vector)	Motiv (Vektor)
+	Position	Position
+	Nearest: {swatch}	Nächste: {swatch}
+	Workshop	Werkstatt
+	Client: approved for printing	Kunde: Druck freigegeben
+	Name, date, signature	Name, Datum, Unterschrift
+	top {d} cm below the neckline	Oberkante {d} cm unter dem Halsausschnitt
+	top {d} cm above the neckline	Oberkante {d} cm über dem Halsausschnitt
+	centred on the axis	mittig auf der Achse
+	centre {d} cm left of the axis (front view)	Mitte {d} cm links der Achse (Vorderansicht)
+	centre {d} cm right of the axis (front view)	Mitte {d} cm rechts der Achse (Vorderansicht)
+	vector	Vektor
+	{ppi} ppi at this size	{ppi} ppi in dieser Größe
+	Proof Sheet	Druckfreigabe
+	Proof sheet saved: {path}	Druckfreigabe gespeichert: {path}
+	Select a visual first	Wählen Sie zuerst ein Motiv
+	Sheet No.	Freigabe-Nr.
+	automatic	automatisch
+	Black T-shirt, cotton	Schwarzes T-Shirt, Baumwolle
+	Quantity	Menge
+	Select a visual: its placement, colours and logo go on its own page.	Wählen Sie ein Motiv: Platzierung, Farben und Logo kommen auf seine eigene Seite.
+	Page of {name}	Seite von {name}
+	Colours of the visual (editable)	Farben des Motivs (bearbeitbar)
+	Colour	Farbe
+	Remove the Colour	Farbe entfernen
+	Add a Colour	Farbe hinzufügen
+	Find Again	Neu ermitteln
+	The colours found on the visual	Die im Motiv gefundenen Farben
+	Logo on the sheet	Logo auf der Freigabe
+	The visual itself: vector when it comes from a PDF or AI file	Das Motiv selbst: Vektor, wenn es aus einer PDF- oder AI-Datei stammt
+	Open File	Geöffnete Datei
+	The document open in DTF Craft, flattened	Das in DTF Craft geöffnete Dokument, reduziert
+	AI File…	AI-Datei…
+	An Illustrator file (or PDF), placed as it is: vector	Eine Illustrator-Datei (oder PDF), unverändert übernommen: Vektor
+	Workshop Details…	Werkstattangaben…
+	Logo and details at the top and foot of the sheet	Logo und Angaben oben und unten auf der Freigabe
+	Create the Proof Sheet (PDF)…	Druckfreigabe erstellen (PDF)…
+	One page per visual. Saved, then opened.	Eine Seite pro Motiv. Gespeichert, dann geöffnet.
+	Move the Neckline Marker	Halsmarke verschieben
+	Place the Neckline Marker	Halsmarke setzen
+	One click in the middle of the neckline: where the proof sheet's distances start	Ein Klick in die Mitte des Halsausschnitts: Ausgangspunkt der Maße auf der Freigabe
+	✓ Neckline marked: the sheet gives distances from it	✓ Halsausschnitt markiert: die Freigabe misst ab dort
+	Workshop Details	Werkstattangaben
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Oben und unten auf jeder Druckfreigabe. Einmal eingegeben, in den Voreinstellungen gespeichert.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI oder PDF
+	Choose…	Auswählen…
+	Phone	Telefon
+	Email	E-Mail
+	SIRET / VAT	Handelsregister / USt-IdNr.
+	Note	Hinweis
+	Printed on every sheet: your conditions, tolerances…	Auf jeder Freigabe gedruckt: Ihre Bedingungen, Toleranzen…
+	Front	Vorderseite
+	Left Sleeve	Linker Ärmel
+	Right Sleeve	Rechter Ärmel
+	Other	Andere
+	Click the middle of the neckline	Klicken Sie in die Mitte des Halsausschnitts

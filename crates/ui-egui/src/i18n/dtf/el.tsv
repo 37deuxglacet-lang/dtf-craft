@@ -692,3 +692,71 @@
 	Your resources in a .json file, for another computer	Οι πόροι σας σε αρχείο .json, για άλλον υπολογιστή
 	List exported: {path}	Η λίστα εξήχθη: {path}
 	Save	Αποθήκευση
+# DTF Craft (43)
+	Page {n} / {of}	Σελίδα {n} / {of}
+	PROOF SHEET	ΔΟΚΙΜΙΟ ΕΓΚΡΙΣΗΣ
+	No. {number}	Αρ. {number}
+	Issued {date} · Visual {n} / {of}	Έκδοση {date} · Σχέδιο {n} / {of}
+	Quantity: {n}	Ποσότητα: {n}
+	Ref. {reference}	Αναφ. {reference}
+	File: {name}	Αρχείο: {name}
+	Product	Προϊόν
+	Technique	Τεχνική
+	DTF Transfer	Μεταφορά DTF
+	Visual (vector)	Σχέδιο (διανυσματικό)
+	Position	Θέση
+	Nearest: {swatch}	Πλησιέστερο: {swatch}
+	Workshop	Εργαστήριο
+	Client: approved for printing	Πελάτης: εγκρίνεται για εκτύπωση
+	Name, date, signature	Όνομα, ημερομηνία, υπογραφή
+	top {d} cm below the neckline	πάνω άκρο {d} cm κάτω από τη λαιμόκοψη
+	top {d} cm above the neckline	πάνω άκρο {d} cm πάνω από τη λαιμόκοψη
+	centred on the axis	στο κέντρο του άξονα
+	centre {d} cm left of the axis (front view)	κέντρο {d} cm αριστερά του άξονα (μπροστινή όψη)
+	centre {d} cm right of the axis (front view)	κέντρο {d} cm δεξιά του άξονα (μπροστινή όψη)
+	vector	διανυσματικό
+	{ppi} ppi at this size	{ppi} ppi σε αυτό το μέγεθος
+	Proof Sheet	Δοκίμιο έγκρισης
+	Proof sheet saved: {path}	Το δοκίμιο αποθηκεύτηκε: {path}
+	Select a visual first	Επιλέξτε πρώτα ένα σχέδιο
+	Sheet No.	Αρ. δοκιμίου
+	automatic	αυτόματα
+	Black T-shirt, cotton	Μαύρο T-shirt, βαμβάκι
+	Quantity	Ποσότητα
+	Select a visual: its placement, colours and logo go on its own page.	Επιλέξτε ένα σχέδιο: η θέση, τα χρώματα και το λογότυπό του μπαίνουν στη δική του σελίδα.
+	Page of {name}	Σελίδα του {name}
+	Colours of the visual (editable)	Χρώματα του σχεδίου (επεξεργάσιμα)
+	Colour	Χρώμα
+	Remove the Colour	Αφαίρεση χρώματος
+	Add a Colour	Προσθήκη χρώματος
+	Find Again	Νέος εντοπισμός
+	The colours found on the visual	Τα χρώματα που βρέθηκαν στο σχέδιο
+	Logo on the sheet	Λογότυπο στο δοκίμιο
+	The visual itself: vector when it comes from a PDF or AI file	Το ίδιο το σχέδιο: διανυσματικό όταν προέρχεται από αρχείο PDF ή AI
+	Open File	Ανοιχτό αρχείο
+	The document open in DTF Craft, flattened	Το έγγραφο που είναι ανοιχτό στο DTF Craft, ενοποιημένο
+	AI File…	Αρχείο AI…
+	An Illustrator file (or PDF), placed as it is: vector	Αρχείο Illustrator (ή PDF), όπως είναι: διανυσματικό
+	Workshop Details…	Στοιχεία εργαστηρίου…
+	Logo and details at the top and foot of the sheet	Λογότυπο και στοιχεία πάνω και κάτω στο δοκίμιο
+	Create the Proof Sheet (PDF)…	Δημιουργία δοκιμίου (PDF)…
+	One page per visual. Saved, then opened.	Μία σελίδα ανά σχέδιο. Αποθηκεύεται και ανοίγει.
+	Move the Neckline Marker	Μετακίνηση δείκτη λαιμόκοψης
+	Place the Neckline Marker	Τοποθέτηση δείκτη λαιμόκοψης
+	One click in the middle of the neckline: where the proof sheet's distances start	Ένα κλικ στη μέση της λαιμόκοψης: η αφετηρία των αποστάσεων του δοκιμίου
+	✓ Neckline marked: the sheet gives distances from it	✓ Η λαιμόκοψη σημειώθηκε: το δοκίμιο μετρά από εκεί
+	Workshop Details	Στοιχεία εργαστηρίου
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Πάνω και κάτω σε κάθε δοκίμιο. Πληκτρολογούνται μία φορά, φυλάσσονται στις προτιμήσεις.
+	Logo	Λογότυπο
+	PNG, SVG, AI or PDF	PNG, SVG, AI ή PDF
+	Choose…	Επιλογή…
+	Phone	Τηλέφωνο
+	Email	Email
+	SIRET / VAT	ΑΦΜ / ΓΕΜΗ
+	Note	Σημείωση
+	Printed on every sheet: your conditions, tolerances…	Τυπώνεται σε κάθε δοκίμιο: οι όροι, οι ανοχές σας…
+	Front	Μπροστά
+	Left Sleeve	Αριστερό μανίκι
+	Right Sleeve	Δεξί μανίκι
+	Other	Άλλο
+	Click the middle of the neckline	Κάντε κλικ στη μέση της λαιμόκοψης

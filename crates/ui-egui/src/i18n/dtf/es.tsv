@@ -714,3 +714,71 @@
 	Your resources in a .json file, for another computer	Sus recursos en un archivo .json, para otro equipo
 	List exported: {path}	Lista exportada: {path}
 	Save	Guardar
+# DTF Craft (43)
+	Page {n} / {of}	Página {n} / {of}
+	PROOF SHEET	PRUEBA PARA APROBACIÓN
+	No. {number}	N.º {number}
+	Issued {date} · Visual {n} / {of}	Emitido el {date} · Diseño {n} / {of}
+	Quantity: {n}	Cantidad: {n}
+	Ref. {reference}	Ref. {reference}
+	File: {name}	Archivo: {name}
+	Product	Producto
+	Technique	Técnica
+	DTF Transfer	Transfer DTF
+	Visual (vector)	Diseño (vectorial)
+	Position	Posición
+	Nearest: {swatch}	Más cercano: {swatch}
+	Workshop	Taller
+	Client: approved for printing	Cliente: conforme para imprimir
+	Name, date, signature	Nombre, fecha, firma
+	top {d} cm below the neckline	parte superior a {d} cm bajo el cuello
+	top {d} cm above the neckline	parte superior a {d} cm sobre el cuello
+	centred on the axis	centrado en el eje
+	centre {d} cm left of the axis (front view)	centro a {d} cm a la izquierda del eje (vista frontal)
+	centre {d} cm right of the axis (front view)	centro a {d} cm a la derecha del eje (vista frontal)
+	vector	vectorial
+	{ppi} ppi at this size	{ppi} ppp a este tamaño
+	Proof Sheet	Prueba para aprobación
+	Proof sheet saved: {path}	Prueba guardada: {path}
+	Select a visual first	Seleccione primero un diseño
+	Sheet No.	N.º de prueba
+	automatic	automático
+	Black T-shirt, cotton	Camiseta negra, algodón
+	Quantity	Cantidad
+	Select a visual: its placement, colours and logo go on its own page.	Seleccione un diseño: su ubicación, colores y logo van en su propia página.
+	Page of {name}	Página de {name}
+	Colours of the visual (editable)	Colores del diseño (editables)
+	Colour	Color
+	Remove the Colour	Quitar el color
+	Add a Colour	Añadir un color
+	Find Again	Volver a detectar
+	The colours found on the visual	Los colores detectados en el diseño
+	Logo on the sheet	Logo en la prueba
+	The visual itself: vector when it comes from a PDF or AI file	El propio diseño: vectorial si procede de un archivo PDF o AI
+	Open File	Archivo abierto
+	The document open in DTF Craft, flattened	El documento abierto en DTF Craft, acoplado
+	AI File…	Archivo AI…
+	An Illustrator file (or PDF), placed as it is: vector	Un archivo de Illustrator (o PDF), tal cual: vectorial
+	Workshop Details…	Datos del taller…
+	Logo and details at the top and foot of the sheet	Logo y datos en la parte superior e inferior de la prueba
+	Create the Proof Sheet (PDF)…	Crear la prueba (PDF)…
+	One page per visual. Saved, then opened.	Una página por diseño. Se guarda y se abre.
+	Move the Neckline Marker	Mover la marca del cuello
+	Place the Neckline Marker	Colocar la marca del cuello
+	One click in the middle of the neckline: where the proof sheet's distances start	Un clic en el centro del cuello: punto de partida de las medidas de la prueba
+	✓ Neckline marked: the sheet gives distances from it	✓ Cuello marcado: la prueba da las medidas desde ahí
+	Workshop Details	Datos del taller
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Arriba y abajo de cada prueba. Se escriben una vez y se guardan en las preferencias.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI o PDF
+	Choose…	Elegir…
+	Phone	Teléfono
+	Email	Email
+	SIRET / VAT	NIF / IVA
+	Note	Nota
+	Printed on every sheet: your conditions, tolerances…	Impresa en cada prueba: sus condiciones, tolerancias…
+	Front	Delantero
+	Left Sleeve	Manga izquierda
+	Right Sleeve	Manga derecha
+	Other	Otro
+	Click the middle of the neckline	Haga clic en el centro del cuello

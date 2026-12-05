@@ -689,3 +689,71 @@
 	Your resources in a .json file, for another computer	Le tue risorse in un file .json, per un altro computer
 	List exported: {path}	Elenco esportato: {path}
 	Save	Salva
+# DTF Craft (43)
+	Page {n} / {of}	Pagina {n} / {of}
+	PROOF SHEET	BOZZA DI STAMPA
+	No. {number}	N. {number}
+	Issued {date} · Visual {n} / {of}	Emesso il {date} · Grafica {n} / {of}
+	Quantity: {n}	Quantità: {n}
+	Ref. {reference}	Rif. {reference}
+	File: {name}	File: {name}
+	Product	Prodotto
+	Technique	Tecnica
+	DTF Transfer	Transfer DTF
+	Visual (vector)	Grafica (vettoriale)
+	Position	Posizione
+	Nearest: {swatch}	Più vicino: {swatch}
+	Workshop	Laboratorio
+	Client: approved for printing	Cliente: visto si stampi
+	Name, date, signature	Nome, data, firma
+	top {d} cm below the neckline	bordo superiore a {d} cm sotto il collo
+	top {d} cm above the neckline	bordo superiore a {d} cm sopra il collo
+	centred on the axis	centrato sull'asse
+	centre {d} cm left of the axis (front view)	centro a {d} cm a sinistra dell'asse (vista frontale)
+	centre {d} cm right of the axis (front view)	centro a {d} cm a destra dell'asse (vista frontale)
+	vector	vettoriale
+	{ppi} ppi at this size	{ppi} ppi a questa dimensione
+	Proof Sheet	Bozza di stampa
+	Proof sheet saved: {path}	Bozza salvata: {path}
+	Select a visual first	Seleziona prima una grafica
+	Sheet No.	N. bozza
+	automatic	automatico
+	Black T-shirt, cotton	T-shirt nera, cotone
+	Quantity	Quantità
+	Select a visual: its placement, colours and logo go on its own page.	Seleziona una grafica: posizione, colori e logo vanno sulla sua pagina.
+	Page of {name}	Pagina di {name}
+	Colours of the visual (editable)	Colori della grafica (modificabili)
+	Colour	Colore
+	Remove the Colour	Rimuovi il colore
+	Add a Colour	Aggiungi un colore
+	Find Again	Rileva di nuovo
+	The colours found on the visual	I colori rilevati sulla grafica
+	Logo on the sheet	Logo sulla bozza
+	The visual itself: vector when it comes from a PDF or AI file	La grafica stessa: vettoriale se viene da un file PDF o AI
+	Open File	File aperto
+	The document open in DTF Craft, flattened	Il documento aperto in DTF Craft, unito
+	AI File…	File AI…
+	An Illustrator file (or PDF), placed as it is: vector	Un file Illustrator (o PDF), ripreso così com'è: vettoriale
+	Workshop Details…	Dati del laboratorio…
+	Logo and details at the top and foot of the sheet	Logo e dati in alto e in basso nella bozza
+	Create the Proof Sheet (PDF)…	Crea la bozza (PDF)…
+	One page per visual. Saved, then opened.	Una pagina per grafica. Salvata, poi aperta.
+	Move the Neckline Marker	Sposta il riferimento del collo
+	Place the Neckline Marker	Posiziona il riferimento del collo
+	One click in the middle of the neckline: where the proof sheet's distances start	Un clic al centro del collo: punto di partenza delle quote della bozza
+	✓ Neckline marked: the sheet gives distances from it	✓ Collo segnato: la bozza dà le quote da qui
+	Workshop Details	Dati del laboratorio
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	In alto e in basso in ogni bozza. Inseriti una volta, salvati nelle preferenze.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI o PDF
+	Choose…	Scegli…
+	Phone	Telefono
+	Email	Email
+	SIRET / VAT	P. IVA / C.F.
+	Note	Nota
+	Printed on every sheet: your conditions, tolerances…	Stampata su ogni bozza: le tue condizioni, tolleranze…
+	Front	Davanti
+	Left Sleeve	Manica sinistra
+	Right Sleeve	Manica destra
+	Other	Altro
+	Click the middle of the neckline	Fai clic al centro del collo

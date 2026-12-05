@@ -689,3 +689,71 @@
 	Your resources in a .json file, for another computer	Az erőforrásai egy .json fájlban, egy másik számítógéphez
 	List exported: {path}	Lista exportálva: {path}
 	Save	Mentés
+# DTF Craft (43)
+	Page {n} / {of}	{n}. oldal / {of}
+	PROOF SHEET	NYOMDAI JÓVÁHAGYÁS
+	No. {number}	Sz. {number}
+	Issued {date} · Visual {n} / {of}	Kiállítva: {date} · {n}. motívum / {of}
+	Quantity: {n}	Mennyiség: {n}
+	Ref. {reference}	Hiv. {reference}
+	File: {name}	Fájl: {name}
+	Product	Termék
+	Technique	Technika
+	DTF Transfer	DTF transzfer
+	Visual (vector)	Motívum (vektoros)
+	Position	Pozíció
+	Nearest: {swatch}	Legközelebbi: {swatch}
+	Workshop	Műhely
+	Client: approved for printing	Ügyfél: nyomtatásra jóváhagyva
+	Name, date, signature	Név, dátum, aláírás
+	top {d} cm below the neckline	felső él {d} cm-rel a nyakkivágás alatt
+	top {d} cm above the neckline	felső él {d} cm-rel a nyakkivágás felett
+	centred on the axis	a tengelyen középen
+	centre {d} cm left of the axis (front view)	közép {d} cm-rel a tengelytől balra (elölnézet)
+	centre {d} cm right of the axis (front view)	közép {d} cm-rel a tengelytől jobbra (elölnézet)
+	vector	vektoros
+	{ppi} ppi at this size	{ppi} ppi ebben a méretben
+	Proof Sheet	Nyomdai jóváhagyás
+	Proof sheet saved: {path}	Jóváhagyó lap mentve: {path}
+	Select a visual first	Előbb jelöljön ki egy motívumot
+	Sheet No.	Lapszám
+	automatic	automatikus
+	Black T-shirt, cotton	Fekete póló, pamut
+	Quantity	Mennyiség
+	Select a visual: its placement, colours and logo go on its own page.	Jelöljön ki egy motívumot: helye, színei és logója a saját oldalára kerül.
+	Page of {name}	{name} oldala
+	Colours of the visual (editable)	A motívum színei (szerkeszthetők)
+	Colour	Szín
+	Remove the Colour	Szín eltávolítása
+	Add a Colour	Szín hozzáadása
+	Find Again	Újrakeresés
+	The colours found on the visual	A motívumon talált színek
+	Logo on the sheet	Logó a lapon
+	The visual itself: vector when it comes from a PDF or AI file	Maga a motívum: vektoros, ha PDF- vagy AI-fájlból származik
+	Open File	Megnyitott fájl
+	The document open in DTF Craft, flattened	A DTF Craftban megnyitott dokumentum, egyesítve
+	AI File…	AI-fájl…
+	An Illustrator file (or PDF), placed as it is: vector	Illustrator-fájl (vagy PDF), változatlanul: vektoros
+	Workshop Details…	Műhely adatai…
+	Logo and details at the top and foot of the sheet	Logó és adatok a lap tetején és alján
+	Create the Proof Sheet (PDF)…	Jóváhagyó lap készítése (PDF)…
+	One page per visual. Saved, then opened.	Motívumonként egy oldal. Mentés, majd megnyitás.
+	Move the Neckline Marker	Nyakjelölő áthelyezése
+	Place the Neckline Marker	Nyakjelölő elhelyezése
+	One click in the middle of the neckline: where the proof sheet's distances start	Egy kattintás a nyakkivágás közepére: innen indulnak a lap méretei
+	✓ Neckline marked: the sheet gives distances from it	✓ Nyakkivágás megjelölve: a lap innen mér
+	Workshop Details	Műhely adatai
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Minden jóváhagyó lap tetején és alján. Egyszer kell beírni, a beállításokban marad.
+	Logo	Logó
+	PNG, SVG, AI or PDF	PNG, SVG, AI vagy PDF
+	Choose…	Kiválasztás…
+	Phone	Telefon
+	Email	E-mail
+	SIRET / VAT	Adószám / cégjegyzékszám
+	Note	Megjegyzés
+	Printed on every sheet: your conditions, tolerances…	Minden lapra rákerül: az Ön feltételei, tűrései…
+	Front	Elöl
+	Left Sleeve	Bal ujj
+	Right Sleeve	Jobb ujj
+	Other	Egyéb
+	Click the middle of the neckline	Kattintson a nyakkivágás közepére

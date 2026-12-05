@@ -47,6 +47,9 @@ use crate::gang_sheet_ui::{BLUE, MAGENTA, blue_button, card_frame, light_scope, 
 use crate::theme::Tokens;
 use crate::widgets;
 
+#[path = "mockup_bat.rs"]
+mod bat;
+
 const HEADER_H: f32 = 52.0;
 const STATUS_H: f32 = 30.0;
 const LEFT_W: f32 = 320.0;
@@ -68,6 +71,7 @@ const SECTION_VISUAL: usize = 0;
 const SECTION_TRANSFORM: usize = 1;
 const SECTION_RENDER: usize = 2;
 const SECTION_EXPORT: usize = 3;
+const SECTION_BAT: usize = 4;
 /// The transform palette's width on the photo.
 const PALETTE_W: f32 = 150.0;
 /// The closest zoom: screen points per photo pixel.
@@ -212,6 +216,8 @@ struct Item {
     placed: Option<Placed>,
     /// Which product zone masks it.
     zone: ZoneChoice,
+    /// Its proof sheet page's settings.
+    bat: bat::ItemBat,
 }
 
 /// The product zone that masks a visual.
@@ -593,7 +599,9 @@ pub struct MockupDialog {
     format: Format,
     /// Set aside after "Open in DTF Craft": not drawn, kept as it is until DTF › Mockup….
     hidden: bool,
-    closed: [bool; 4],
+    closed: [bool; 5],
+    /// The proof sheet: its fields, the neckline marker, the workshop's details being edited.
+    bat: bat::BatState,
     status: String,
     drag: Option<Drag>,
     /// The preview needs rendering again.
@@ -633,7 +641,8 @@ impl MockupDialog {
             opacity: cmd::DEFAULT_OPACITY as f32,
             format: Format::Png,
             hidden: false,
-            closed: [false, false, false, true],
+            closed: [false, false, false, true, true],
+            bat: bat::BatState::default(),
             status: String::new(),
             drag: None,
             dirty: true,
@@ -695,6 +704,8 @@ impl MockupDialog {
         self.photo = Some(PhotoState { path: path.to_string(), name: photo.name.clone(), width: w, height: h, preview, k, light, full: photo });
         self.line = None;
         self.sized_at = None;
+        self.bat.neck = None;
+        self.bat.placing_neck = false;
         // The zones were drawn on the old photo.
         self.zones.clear();
         self.zone_sel = None;
@@ -739,6 +750,7 @@ impl MockupDialog {
             cache: None,
             placed: None,
             zone: ZoneChoice::Auto,
+            bat: bat::ItemBat::default(),
         });
         self.sized_at = Some(ppcm);
         self.selected = Some(self.items.len() - 1);
@@ -1007,11 +1019,26 @@ impl MockupDialog {
             return;
         }
         self.dirty = false;
-        let ppcm = self.ppcm();
-        let Some(ph) = &self.photo else {
+        if self.photo.is_none() {
             self.shown = None;
             return;
-        };
+        }
+        let errors = self.place_all();
+        let Some((w, h, out)) = self.composite_now() else { return };
+        let img = egui::ColorImage::from_rgba_unmultiplied([w, h], &out);
+        match &mut self.shown {
+            Some(tex) => tex.set(img, egui::TextureOptions::LINEAR),
+            None => self.shown = Some(ctx.load_texture("mockup-preview", img, egui::TextureOptions::LINEAR)),
+        }
+        if !errors.is_empty() {
+            self.status = errors.join(" · ");
+        }
+    }
+
+    /// Every visual placed on the preview again; the errors met.
+    fn place_all(&mut self) -> Vec<String> {
+        let ppcm = self.ppcm();
+        let Some(ph) = &self.photo else { return Vec::new() };
         let pp = ppcm.unwrap_or(0.0) * ph.k;
         let mut errors = Vec::new();
         for it in &mut self.items {
@@ -1038,6 +1065,14 @@ impl MockupDialog {
                 }
             }
         }
+        errors
+    }
+
+    /// The preview's photo with the visuals placed on it (as last refreshed): width, height,
+    /// straight RGBA.
+    fn composite_now(&self) -> Option<(usize, usize, Vec<u8>)> {
+        let ph = self.photo.as_ref()?;
+        let pp = self.ppcm().unwrap_or(0.0) * ph.k;
         let zone_of: Vec<Option<usize>> = (0..self.items.len()).map(|i| self.zone_of(i)).collect();
         let prints: Vec<Print> = self
             .items
@@ -1046,15 +1081,15 @@ impl MockupDialog {
             .filter_map(|(it, z)| it.placed.as_ref().map(|p| Print::from(p).in_zone(z.and_then(|k| self.zones.get(k)).map(|z| z.preview.as_slice()))))
             .collect();
         let (w, h) = (ph.preview.width as usize, ph.preview.height as usize);
-        let out = cmd::composite(&ph.preview.rgba, w, h, &ph.light, &prints, self.render(), pp);
-        let img = egui::ColorImage::from_rgba_unmultiplied([w, h], &out);
-        match &mut self.shown {
-            Some(tex) => tex.set(img, egui::TextureOptions::LINEAR),
-            None => self.shown = Some(ctx.load_texture("mockup-preview", img, egui::TextureOptions::LINEAR)),
+        Some((w, h, cmd::composite(&ph.preview.rgba, w, h, &ph.light, &prints, self.render(), pp)))
+    }
+
+    /// The mockup as the preview shows it, the visuals placed again if anything changed.
+    fn compose_preview(&mut self) -> Option<(usize, usize, Vec<u8>)> {
+        if self.dirty {
+            self.place_all();
         }
-        if !errors.is_empty() {
-            self.status = errors.join(" · ");
-        }
+        self.composite_now()
     }
 
     /// The export's params (without `output`).
@@ -1118,6 +1153,7 @@ impl MockupDialog {
             "render": {"shadows": self.shadows, "folds": self.folds, "opacity": self.opacity},
             "format": self.format.ext(),
             "hidden": self.hidden,
+            "bat": bat::describe(self),
             "status": self.status,
         })
     }
@@ -1611,6 +1647,11 @@ fn control(app: &mut PhotocraftApp, ui: &Value) -> Result<Value, String> {
     if ui.get("openInApp").and_then(Value::as_bool) == Some(true) {
         return open_in_app(app);
     }
+    if let Some(b) = ui.get("bat")
+        && let Some(v) = bat::control(app, b)?
+    {
+        return Ok(v);
+    }
     if ui.get("cancel").and_then(Value::as_bool) == Some(true) {
         app.mockup = None;
         return Ok(Value::Null);
@@ -1631,6 +1672,11 @@ struct Actions {
     open_in_app: bool,
     cancel: bool,
     report_bug: bool,
+    /// The proof sheet's buttons.
+    workshop: bool,
+    bat_logo_document: bool,
+    bat_logo_file: bool,
+    bat_create: bool,
 }
 
 pub fn show(app: &mut PhotocraftApp, ctx: &egui::Context) {
@@ -1661,6 +1707,8 @@ pub fn show(app: &mut PhotocraftApp, ctx: &egui::Context) {
         d.nav = nav;
     }
     light_scope(ctx, || draw(app, ctx, has_doc, &mut act));
+    light_scope(ctx, || bat::workshop_panel(app, ctx));
+    bat::act(app, &act);
     if act.report_bug {
         crate::beta::report(app, Some(cmd::MOCKUP));
     }
@@ -1724,7 +1772,7 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, has_doc: (bool, bool, bool
         header_bar(ui, d, r.header, &t, act);
         left_column(ui, d, r.left, &t, has_doc, act);
         canvas(ui, d, r.canvas, &t);
-        right_column(ui, d, r.right, &t, act);
+        right_column(ui, d, r.right, &t, has_doc.0, act);
         status_bar(ui, d, r.status, &t);
         d.refresh(ctx);
         p.line_segment([r.header.left_bottom(), r.header.right_bottom()], Stroke::new(1.0, t.separator));
@@ -1880,6 +1928,8 @@ fn left_column(ui: &mut egui::Ui, d: &mut MockupDialog, rect: ERect, t: &Tokens,
                     );
                 }
             }
+            ui.add_space(2.0);
+            bat::neck_controls(ui, d, t);
         });
         // 3. The product zones (optional).
         card_frame(t).show(ui, |ui| {
@@ -2084,7 +2134,7 @@ fn section(ui: &mut egui::Ui, d: &mut MockupDialog, k: usize, title: &str, t: &T
     ui.add_space(8.0);
 }
 
-fn right_column(ui: &mut egui::Ui, d: &mut MockupDialog, rect: ERect, t: &Tokens, act: &mut Actions) {
+fn right_column(ui: &mut egui::Ui, d: &mut MockupDialog, rect: ERect, t: &Tokens, has_doc: bool, act: &mut Actions) {
     ui.painter().rect_filled(rect, 0.0, t.dock);
     let mut panel = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(12.0, 12.0))));
     egui::ScrollArea::vertical().id_salt("mockup-right").auto_shrink([false, false]).show(&mut panel, |ui| {
@@ -2092,6 +2142,7 @@ fn right_column(ui: &mut egui::Ui, d: &mut MockupDialog, rect: ERect, t: &Tokens
         section(ui, d, SECTION_TRANSFORM, tl!("Transform"), t, |ui, d| transform_section(ui, d, t));
         section(ui, d, SECTION_RENDER, tl!("Rendering"), t, |ui, d| render_section(ui, d, t));
         section(ui, d, SECTION_EXPORT, tl!("Export"), t, |ui, d| export_section(ui, d, t, act));
+        section(ui, d, SECTION_BAT, tl!("Proof Sheet"), t, |ui, d| bat::section(ui, d, t, has_doc, act));
     });
 }
 
@@ -2627,6 +2678,7 @@ fn canvas(ui: &mut egui::Ui, d: &mut MockupDialog, rect: ERect, t: &Tokens) {
         let left = if sa.x <= sb.x { sa } else { sb };
         pill(&p, left + vec2(0.0, -18.0), &label, BLUE, Color32::WHITE);
     }
+    bat::paint_neck(d, &p, photo, z, inner);
     if d.drawing {
         pill(
             &p,
@@ -2658,6 +2710,12 @@ fn canvas(ui: &mut egui::Ui, d: &mut MockupDialog, rect: ERect, t: &Tokens) {
     }
     if d.lassoing {
         lasso(d, &p, &resp, photo, z);
+        zoom_bar(ui, d, inner, t);
+        palette(ui, d, rect, t);
+        return;
+    }
+    if d.bat.placing_neck {
+        bat::place_neck(d, resp, to_photo, (pw, ph));
         zoom_bar(ui, d, inner, t);
         palette(ui, d, rect, t);
         return;
@@ -2909,6 +2967,10 @@ fn keys(d: &mut MockupDialog, ctx: &egui::Context) {
     if esc && d.drawing {
         d.drawing = false;
     }
+    if esc && d.bat.placing_neck {
+        d.bat.placing_neck = false;
+        return;
+    }
     if esc || enter {
         d.tool = None;
     }
@@ -3022,6 +3084,86 @@ mod tests {
         let v = invoke(&mut app, &ctx, json!({"addFiles": [eps.to_string_lossy()]}));
         assert!(v["status"].as_str().unwrap().contains("PDF"), "{}", v["status"]);
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    /// The proof sheet: one page per visual, the PDF visual's page placed as it is (vector),
+    /// the workshop's details and logo, a number given when left empty.
+    #[test]
+    fn a_proof_sheet_page_per_visual() {
+        let dir = temp_dir("bat");
+        let (photo, logo) = files(&dir, 600, 400, "#d8d8d8");
+        let pdf = two_page_pdf(&dir);
+        let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), Default::default());
+        let ctx = egui::Context::default();
+        invoke(&mut app, &ctx, json!({"photo": photo, "scale": {"from": [100, 200], "to": [500, 200], "cm": 40}}));
+        let out = dir.join("bat.pdf").to_string_lossy().into_owned();
+        assert!(menu(&mut app, &ctx, cmd::MOCKUP, &json!({"ui": {"bat": {"export": out}}})).unwrap().is_err(), "no visual yet");
+        invoke(&mut app, &ctx, json!({"addFiles": [logo, pdf]}));
+        invoke(&mut app, &ctx, json!({"select": 1, "page": 2}));
+        // The neckline at (300, 40); the PNG's top 8 cm under it, its centre 6 cm to the left.
+        invoke(&mut app, &ctx, json!({"visual": {"index": 0, "x": 240, "y": 120 + 17, "widthCm": 9}}));
+        let v = invoke(
+            &mut app,
+            &ctx,
+            json!({"bat": {
+                "neck": [300, 40],
+                "form": {"client": "Club", "reference": "C-118", "product": "Tee-shirt noir", "quantity": "120"},
+                "workshop": {"name": "Atelier Test", "address": "1 rue X", "note": "Les couleurs à l'écran sont indicatives.", "logo": pdf},
+                "visual": {"index": 0, "placement": "Heart (adult)", "colors": ["#C8102E", "#zzz"]},
+            }}),
+        );
+        assert_eq!(v["bat"]["neck"], json!([300.0, 40.0]));
+        assert_eq!(v["bat"]["visuals"][0]["placement"], "Heart (adult)");
+        let r = invoke(&mut app, &ctx, json!({"bat": {"export": out}}));
+        assert_eq!(r["pages"], 2);
+        let number = r["number"].as_str().unwrap().to_string();
+        assert!(number.starts_with("BAT-") && number.ends_with("-001"), "{number}");
+        let bytes = std::fs::read(&out).unwrap();
+        assert_eq!(photocraft_io::pdf_page_count(&bytes).unwrap(), 2);
+        // Page 2: the PDF visual's page 2 (a blue square), vector, in the visual's box.
+        let p2 = photocraft_io::pdf_page_transparent(&bytes, 2, 72.0).unwrap();
+        let at = |img: &photocraft_io::PdfPageImage, x: u32, y: u32| {
+            let i = ((y * img.width + x) * 4) as usize;
+            [img.rgba[i], img.rgba[i + 1], img.rgba[i + 2]]
+        };
+        assert_eq!(at(&p2, 451, 239), [0, 0, 255], "the vector visual in its box");
+        // Page 1: the workshop's logo (the PDF's red band) in the header.
+        let p1 = photocraft_io::pdf_page_transparent(&bytes, 1, 72.0).unwrap();
+        let red = (30..84).any(|y| (40..190).any(|x| at(&p1, x, y) == [255, 0, 0]));
+        assert!(red, "the workshop's vector logo");
+        // The page's details: its size and position from the neckline.
+        let sheet = bat::build(&mut app).unwrap();
+        let page = &sheet.pages[0];
+        assert!((page.width_cm - 9.0).abs() < 0.05, "{}", page.width_cm);
+        assert_eq!(page.placement, "Heart (adult)");
+        assert_eq!(page.colors.len(), 1, "the bad hex left out");
+        let pos = page.position.as_deref().unwrap();
+        assert!(pos.contains("below the neckline") && pos.contains("left of the axis"), "{pos}");
+        assert_eq!(sheet.pages[1].resolution, "vector");
+        assert!(matches!(sheet.pages[0].logo, crate::bat_pdf::Art::Image(..)));
+        assert_eq!(sheet.number, number, "the number given is kept");
+        // A new sheet with the number cleared: the next one.
+        invoke(&mut app, &ctx, json!({"bat": {"form": {"number": ""}}}));
+        let r = invoke(&mut app, &ctx, json!({"bat": {"export": out}}));
+        assert!(r["number"].as_str().unwrap().ends_with("-002"), "{}", r["number"]);
+        // An AI without PDF content is refused for the logo; the open document is taken.
+        let ai = dir.join("old.ai");
+        std::fs::write(&ai, b"%!PS-Adobe-3.0\n").unwrap();
+        let e = menu(&mut app, &ctx, cmd::MOCKUP, &json!({"ui": {"bat": {"visual": {"index": 0, "logo": ai.to_string_lossy()}}}})).unwrap().unwrap_err();
+        assert!(e.contains("PDF"), "{e}");
+        app.session.execute("file.new", json!({"width": 50, "height": 40, "resolution": 300, "background": "white"})).unwrap();
+        let v = invoke(&mut app, &ctx, json!({"bat": {"visual": {"index": 0, "logo": "document"}}}));
+        assert!(v["bat"]["visuals"][0]["logo"]["document"].is_string(), "{}", v["bat"]["visuals"][0]);
+        assert!(menu(&mut app, &ctx, cmd::MOCKUP, &json!({"ui": {"bat": {"visual": {"index": 9}}}})).unwrap().is_err());
+        assert!(menu(&mut app, &ctx, cmd::MOCKUP, &json!({"ui": {"bat": {"visual": {"index": 0, "placement": "Ankle"}}}})).unwrap().is_err());
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn the_position_from_the_neckline() {
+        let sq = [[200.0, 120.0], [290.0, 120.0], [290.0, 180.0], [200.0, 180.0]];
+        assert_eq!(bat::position_text(&sq, [300.0, 40.0], 10.0), "top 8.0 cm below the neckline, centre 5.5 cm left of the axis (front view)");
+        assert_eq!(bat::position_text(&sq, [245.0, 140.0], 10.0), "top 2.0 cm above the neckline, centred on the axis");
     }
 
     /// DTF › Mockup (beta)… opens the window with its beta notice; the visuals wait for the scale;
@@ -3314,8 +3456,18 @@ mod tests {
         let (flat, _) = files(&dir, 1000, 1000, "#e9e7e2");
         let photo = std::env::var("MOCKUP_PHOTO").unwrap_or(flat);
         let pdf = two_page_pdf(&dir);
-        for (name, mode) in [("mockup", 1), ("mockup_vide", 0), ("mockup_deformer", 2), ("mockup_zones", 3), ("mockup_zoom", 4), ("mockup_pdf_export", 5)] {
+        for (name, mode) in [
+            ("mockup", 1),
+            ("mockup_vide", 0),
+            ("mockup_deformer", 2),
+            ("mockup_zones", 3),
+            ("mockup_zoom", 4),
+            ("mockup_pdf_export", 5),
+            ("mockup_bat", 6),
+            ("mockup_bat_atelier", 7),
+        ] {
             let pdf = pdf.clone();
+            let bat_out = out.join("bat_exemple.pdf").to_string_lossy().into_owned();
             let photo = if mode >= 3 { std::env::var("MOCKUP_PHOTO4").unwrap_or_else(|_| photo.clone()) } else { photo.clone() };
             let photo = photo.clone();
             let mut h = egui_kittest::Harness::builder().with_size(vec2(1440.0, 900.0)).with_max_steps(64).wgpu().build_eframe(move |cc| {
@@ -3368,13 +3520,37 @@ mod tests {
                             d.lasso = vec![[420.0, 92.0], [450.0, 118.0], [486.0, 128.0], [522.0, 118.0]];
                         }
                     }
+                    if mode >= 6 {
+                        // The proof sheet: the neckline marked, the section open on the heart logo
+                        // (a vector PDF), the workshop's details; the sheet written.
+                        invoke(&mut app, &ctx, json!({"addFiles": [pdf]}));
+                        invoke(&mut app, &ctx, json!({"select": 2, "page": 2}));
+                        invoke(&mut app, &ctx, json!({"visual": {"index": 2, "widthCm": 7, "x": w * 0.64, "y": w * 0.27}}));
+                        invoke(&mut app, &ctx, json!({"visual": {"index": 1, "widthCm": 4, "x": w * 0.36, "y": w * 0.62}}));
+                        invoke(&mut app, &ctx, json!({"bat": {
+                            "neck": [w * 0.5, w * 0.13],
+                            "form": {"client": "Club de foot", "reference": "Commande 2026-118", "product": "Tee-shirt noir, coton", "quantity": "120"},
+                            "workshop": {"name": "Votre atelier", "address": "N°, rue, CP, ville", "phone": "00 00 00 00 00", "email": "contact@exemple.fr", "website": "www.exemple.fr", "siret": "SIRET 000 000 000 00000", "note": "[Mention libre de l'atelier : conditions, tolérances, délai de validation.]", "logo": pdf},
+                            "visual": {"index": 0, "placement": "Back (adult)"},
+                        }}));
+                        invoke(&mut app, &ctx, json!({"bat": {"visual": {"index": 2, "placement": "Heart (adult)"}}}));
+                        invoke(&mut app, &ctx, json!({"bat": {"export": bat_out}}));
+                        let ws = bat::workshop_prefs(&app);
+                        if let Some(d) = app.mockup.as_mut() {
+                            d.closed = [true, true, true, true, false];
+                            d.selected = Some(2);
+                            if mode == 7 {
+                                d.bat.workshop = Some(ws);
+                            }
+                        }
+                    }
                     if mode == 5 {
                         // A two-page PDF, its page 2 chosen; Export open on PDF.
                         invoke(&mut app, &ctx, json!({"addFiles": [pdf]}));
                         invoke(&mut app, &ctx, json!({"select": 2, "page": 2}));
                         invoke(&mut app, &ctx, json!({"visual": {"index": 2, "widthCm": 9, "x": w * 0.36, "y": w * 0.27}, "format": "pdf"}));
                         if let Some(d) = app.mockup.as_mut() {
-                            d.closed = [false, true, true, false];
+                            d.closed = [false, true, true, false, true];
                         }
                     }
                 }
@@ -3384,6 +3560,14 @@ mod tests {
             h.state_mut().session.prefs.edit(|p| p.interface.language = "fr".into());
             h.run_steps(8);
             h.render().unwrap().save(out.join(format!("{name}.png"))).unwrap();
+        }
+        // The proof sheet's pages as images.
+        if let Ok(bytes) = std::fs::read(out.join("bat_exemple.pdf")) {
+            for page in 1..=photocraft_io::pdf_page_count(&bytes).unwrap_or(0) {
+                let img = photocraft_io::pdf_page_transparent(&bytes, page, 110.0).unwrap();
+                let photo = cmd::photo_from_rgba("bat", img.width, img.height, img.rgba).unwrap();
+                cmd::write_photo_png(&photo, &out.join(format!("bat_page{page}.png")).to_string_lossy()).unwrap();
+            }
         }
         let _ = std::fs::remove_dir_all(dir);
     }

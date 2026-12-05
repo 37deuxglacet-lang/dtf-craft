@@ -68,6 +68,7 @@ pub mod pdf;
 #[cfg(all(feature = "pdf-editable", not(target_arch = "wasm32")))]
 mod pdf_editable;
 mod pdf_import;
+pub mod pdf_stamp;
 mod pdn;
 pub use pcraft_cache::PcraftExportCache;
 pub use pdf_import::{PageImage as PdfPageImage, page_count as pdf_page_count, render_page_transparent as pdf_page_transparent};

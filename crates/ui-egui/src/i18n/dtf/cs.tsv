@@ -690,3 +690,71 @@
 	Your resources in a .json file, for another computer	Vaše zdroje v souboru .json pro jiný počítač
 	List exported: {path}	Seznam exportován: {path}
 	Save	Uložit
+# DTF Craft (43)
+	Page {n} / {of}	Strana {n} / {of}
+	PROOF SHEET	NÁHLED K SCHVÁLENÍ
+	No. {number}	Č. {number}
+	Issued {date} · Visual {n} / {of}	Vystaveno {date} · Motiv {n} / {of}
+	Quantity: {n}	Množství: {n}
+	Ref. {reference}	Ref. {reference}
+	File: {name}	Soubor: {name}
+	Product	Produkt
+	Technique	Technika
+	DTF Transfer	DTF transfer
+	Visual (vector)	Motiv (vektorový)
+	Position	Umístění
+	Nearest: {swatch}	Nejbližší: {swatch}
+	Workshop	Dílna
+	Client: approved for printing	Zákazník: schváleno k tisku
+	Name, date, signature	Jméno, datum, podpis
+	top {d} cm below the neckline	horní okraj {d} cm pod výstřihem
+	top {d} cm above the neckline	horní okraj {d} cm nad výstřihem
+	centred on the axis	na středu osy
+	centre {d} cm left of the axis (front view)	střed {d} cm vlevo od osy (pohled zepředu)
+	centre {d} cm right of the axis (front view)	střed {d} cm vpravo od osy (pohled zepředu)
+	vector	vektorový
+	{ppi} ppi at this size	{ppi} ppi v této velikosti
+	Proof Sheet	Náhled ke schválení
+	Proof sheet saved: {path}	Náhled uložen: {path}
+	Select a visual first	Nejprve vyberte motiv
+	Sheet No.	Č. náhledu
+	automatic	automaticky
+	Black T-shirt, cotton	Černé tričko, bavlna
+	Quantity	Množství
+	Select a visual: its placement, colours and logo go on its own page.	Vyberte motiv: jeho umístění, barvy a logo jdou na jeho vlastní stranu.
+	Page of {name}	Strana motivu {name}
+	Colours of the visual (editable)	Barvy motivu (upravitelné)
+	Colour	Barva
+	Remove the Colour	Odebrat barvu
+	Add a Colour	Přidat barvu
+	Find Again	Zjistit znovu
+	The colours found on the visual	Barvy nalezené v motivu
+	Logo on the sheet	Logo na náhledu
+	The visual itself: vector when it comes from a PDF or AI file	Samotný motiv: vektorový, pokud pochází ze souboru PDF nebo AI
+	Open File	Otevřený soubor
+	The document open in DTF Craft, flattened	Dokument otevřený v DTF Craft, sloučený
+	AI File…	Soubor AI…
+	An Illustrator file (or PDF), placed as it is: vector	Soubor Illustratoru (nebo PDF), převzatý beze změny: vektorový
+	Workshop Details…	Údaje dílny…
+	Logo and details at the top and foot of the sheet	Logo a údaje nahoře a dole na náhledu
+	Create the Proof Sheet (PDF)…	Vytvořit náhled (PDF)…
+	One page per visual. Saved, then opened.	Jedna strana na motiv. Uloží se, pak otevře.
+	Move the Neckline Marker	Přesunout značku výstřihu
+	Place the Neckline Marker	Umístit značku výstřihu
+	One click in the middle of the neckline: where the proof sheet's distances start	Jedno kliknutí doprostřed výstřihu: výchozí bod rozměrů na náhledu
+	✓ Neckline marked: the sheet gives distances from it	✓ Výstřih označen: náhled měří od něj
+	Workshop Details	Údaje dílny
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Nahoře a dole na každém náhledu. Zadáno jednou, uloženo v předvolbách.
+	Logo	Logo
+	PNG, SVG, AI or PDF	PNG, SVG, AI nebo PDF
+	Choose…	Vybrat…
+	Phone	Telefon
+	Email	E-mail
+	SIRET / VAT	IČO / DIČ
+	Note	Poznámka
+	Printed on every sheet: your conditions, tolerances…	Tiskne se na každý náhled: vaše podmínky, tolerance…
+	Front	Přední strana
+	Left Sleeve	Levý rukáv
+	Right Sleeve	Pravý rukáv
+	Other	Jiné
+	Click the middle of the neckline	Klikněte doprostřed výstřihu

@@ -707,3 +707,71 @@
 	Your resources in a .json file, for another computer	Ваши ресурсы в файле .json для другого компьютера
 	List exported: {path}	Список экспортирован: {path}
 	Save	Сохранить
+# DTF Craft (43)
+	Page {n} / {of}	Страница {n} / {of}
+	PROOF SHEET	МАКЕТ НА УТВЕРЖДЕНИЕ
+	No. {number}	№ {number}
+	Issued {date} · Visual {n} / {of}	Выдан {date} · Макет {n} / {of}
+	Quantity: {n}	Количество: {n}
+	Ref. {reference}	Реф. {reference}
+	File: {name}	Файл: {name}
+	Product	Изделие
+	Technique	Технология
+	DTF Transfer	DTF-перенос
+	Visual (vector)	Макет (векторный)
+	Position	Положение
+	Nearest: {swatch}	Ближайший: {swatch}
+	Workshop	Мастерская
+	Client: approved for printing	Клиент: в печать утверждаю
+	Name, date, signature	ФИО, дата, подпись
+	top {d} cm below the neckline	верх на {d} см ниже горловины
+	top {d} cm above the neckline	верх на {d} см выше горловины
+	centred on the axis	по центру оси
+	centre {d} cm left of the axis (front view)	центр на {d} см левее оси (вид спереди)
+	centre {d} cm right of the axis (front view)	центр на {d} см правее оси (вид спереди)
+	vector	векторный
+	{ppi} ppi at this size	{ppi} ppi при этом размере
+	Proof Sheet	Макет на утверждение
+	Proof sheet saved: {path}	Макет сохранён: {path}
+	Select a visual first	Сначала выберите макет
+	Sheet No.	№ макета
+	automatic	автоматически
+	Black T-shirt, cotton	Чёрная футболка, хлопок
+	Quantity	Количество
+	Select a visual: its placement, colours and logo go on its own page.	Выберите макет: его место, цвета и логотип идут на отдельную страницу.
+	Page of {name}	Страница {name}
+	Colours of the visual (editable)	Цвета макета (можно менять)
+	Colour	Цвет
+	Remove the Colour	Удалить цвет
+	Add a Colour	Добавить цвет
+	Find Again	Найти заново
+	The colours found on the visual	Цвета, найденные в макете
+	Logo on the sheet	Логотип в макете
+	The visual itself: vector when it comes from a PDF or AI file	Сам макет: векторный, если взят из файла PDF или AI
+	Open File	Открытый файл
+	The document open in DTF Craft, flattened	Документ, открытый в DTF Craft, сведённый
+	AI File…	Файл AI…
+	An Illustrator file (or PDF), placed as it is: vector	Файл Illustrator (или PDF), как есть: векторный
+	Workshop Details…	Данные мастерской…
+	Logo and details at the top and foot of the sheet	Логотип и данные вверху и внизу макета
+	Create the Proof Sheet (PDF)…	Создать макет (PDF)…
+	One page per visual. Saved, then opened.	Одна страница на макет. Сохраняется, затем открывается.
+	Move the Neckline Marker	Переместить метку горловины
+	Place the Neckline Marker	Поставить метку горловины
+	One click in the middle of the neckline: where the proof sheet's distances start	Один щелчок в середине горловины: от неё считаются размеры
+	✓ Neckline marked: the sheet gives distances from it	✓ Горловина отмечена: размеры считаются от неё
+	Workshop Details	Данные мастерской
+	At the top and foot of every proof sheet. Typed once, kept in the preferences.	Вверху и внизу каждого макета. Вводятся один раз и сохраняются в настройках.
+	Logo	Логотип
+	PNG, SVG, AI or PDF	PNG, SVG, AI или PDF
+	Choose…	Выбрать…
+	Phone	Телефон
+	Email	Email
+	SIRET / VAT	ИНН / ОГРН
+	Note	Примечание
+	Printed on every sheet: your conditions, tolerances…	Печатается на каждом макете: ваши условия, допуски…
+	Front	Перед
+	Left Sleeve	Левый рукав
+	Right Sleeve	Правый рукав
+	Other	Другое
+	Click the middle of the neckline	Щёлкните в середине горловины
