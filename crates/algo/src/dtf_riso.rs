@@ -15,8 +15,8 @@
 //! 5. Overprint: the inks, in their printing order, multiplied in linear light, each by its
 //!    opacity over the inks under it. An ink printed alone keeps its colour.
 //!
-//! The result is for DTF: alpha is 0 or 1 (where no ink lands the film stays clear, the garment
-//! takes the place of the paper), colours are straight sRGB.
+//! The result is for DTF: alpha is 0 or 1. The visual is the paper: where no ink lands on it, its
+//! white stays (printed white); outside it the film stays clear. Colours are straight sRGB.
 
 use photocraft_color::convert::{linear_to_srgb, srgb_to_linear};
 use photocraft_geom::Rect;
@@ -444,11 +444,14 @@ impl RisoPlan {
                 }
             }
         }
-        for px in &mut res {
+        for (p, px) in res.iter_mut().enumerate() {
             if px[3] >= 0.5 {
                 *px = [linear_to_srgb(px[0]), linear_to_srgb(px[1]), linear_to_srgb(px[2]), 1.0];
             } else {
-                *px = [0.0; 4];
+                // The visual is the paper: where no ink lands on it, its white stays (printed
+                // white in DTF); outside it the film stays clear.
+                let (x, y) = xy(out, p);
+                *px = if sample(x, y)[3] >= 0.5 { [1.0; 4] } else { [0.0; 4] };
             }
         }
         res
@@ -524,7 +527,9 @@ mod tests {
             let g = 0.5;
             let target = plan.densities([g, g, g, 1.0])[0];
             let px = plan.render(Rect::new(0, 0, 128, 128), &|_, _| [g, g, g, 1.0]);
-            let cover = px.iter().filter(|p| p[3] == 1.0).count() as f32 / px.len() as f32;
+            // Black ink over the paper's white.
+            let cover = px.iter().filter(|p| p[0] < 0.5).count() as f32 / px.len() as f32;
+            assert!(px.iter().all(|p| p[3] == 1.0));
             assert!((cover - target).abs() < 0.08, "{screen:?}: {cover} vs {target}");
         }
     }
@@ -534,7 +539,8 @@ mod tests {
         let spec = RisoSpec { min_dot: 0.3, ..plain(RisoSpec { inks: vec![ink(0x000000)], ..RisoSpec::default() }) };
         let plan = RisoPlan::new(&spec, (8.0, 8.0));
         let px = plan.render(Rect::new(0, 0, 16, 16), &|_, _| [0.95, 0.95, 0.95, 1.0]);
-        assert!(px.iter().all(|p| p[3] == 0.0));
+        // No ink: the paper's white.
+        assert!(px.iter().all(|p| *p == [1.0; 4]));
     }
 
     #[test]
@@ -598,9 +604,10 @@ mod tests {
         assert_eq!(plan.spec().inks.len(), MAX_INKS);
         let _ = plan.render(Rect::new(0, 0, 9, 7), &|_, _| [0.5, 0.2, 0.9, 1.0]);
         let _ = plan.render(Rect::new(5, 5, 5, 5), &|_, _| [0.5; 4]);
-        // No ink: nothing printed.
+        // No ink: the paper alone, clear outside the visual.
         let none = RisoPlan::new(&RisoSpec::default(), (0.0, 0.0));
-        assert!(none.render(Rect::new(0, 0, 4, 4), &|_, _| [0.0, 0.0, 0.0, 1.0]).iter().all(|p| *p == [0.0; 4]));
+        assert!(none.render(Rect::new(0, 0, 4, 4), &|_, _| [0.0, 0.0, 0.0, 1.0]).iter().all(|p| *p == [1.0; 4]));
+        assert!(none.render(Rect::new(0, 0, 4, 4), &|_, _| [0.0; 4]).iter().all(|p| *p == [0.0; 4]));
     }
 
     #[test]

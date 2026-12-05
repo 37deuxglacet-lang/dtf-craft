@@ -3,7 +3,8 @@
 //! becomes a risograph print for DTF ([`photocraft_algo::dtf_riso`]): its colours separated into
 //! 4 to 8 inks, each screened (grain or dots), slightly out of register and overprinted, with ink
 //! grain, voids and roller marks. The preview shows the print over the garment's colour; the
-//! result has an opaque-or-clear alpha (where no ink lands the garment shows).
+//! result has an opaque-or-clear alpha: the visual is the paper (its white kept where no ink
+//! lands), the film clear outside it.
 //!
 //! The inks are the visual's main colours (Auto) or the nearest colours of a riso swatch book the
 //! user loads (.ase, .aco, .csv; its own, not the Color Analyzer's). Each ink can be left out, its
