@@ -242,6 +242,10 @@ fn invoke_shell_commands(app: &mut PhotocraftApp, ctx: &egui::Context, id: &str,
     if let Some(r) = crate::vectorizer_ui::menu(app, id, params) {
         return Some(r);
     }
+    // DTF › Riso Effect (DTF Craft).
+    if let Some(r) = crate::riso_ui::menu(app, id, params) {
+        return Some(r);
+    }
     // Camera Raw Filter dialog (and its control params).
     if let Some(r) = crate::camera_raw_ui::menu(app, ctx, id, params) {
         return Some(r);

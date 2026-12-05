@@ -185,6 +185,7 @@ impl PhotocraftApp {
             camera_raw: None,
             color_analyzer: None,
             vectorizer: None,
+            riso: None,
             vector_prep: None,
             raw_shelf: Vec::new(),
             raw_redevelop: Vec::new(),

@@ -38,6 +38,7 @@ pub mod dff;
 pub mod dtf;
 pub mod dtf_color;
 pub mod dtf_flat;
+pub mod dtf_riso;
 pub mod gang_sheet;
 pub mod direct;
 mod distort;
@@ -628,6 +629,11 @@ pub enum FilterParams {
     DtfFlatColor {
         spec: dtf_flat::FlatColorSpec,
     },
+    /// Riso Effect: the visual separated into a few inks, screened, slightly out of register and
+    /// overprinted, with an opaque-or-clear alpha for DTF (see [`dtf_riso::RisoPlan`]).
+    DtfRiso {
+        spec: dtf_riso::RisoSpec,
+    },
 
     // ---- Video ----
     /// Removes the even (or odd) lines and rebuilds them by interpolation (or duplication).
@@ -770,6 +776,7 @@ impl FilterParams {
             FilterParams::DtfAlphaThreshold { .. } => "Remove Semi-Transparent Pixels",
             FilterParams::DtfCutout { .. } => "Remove White Background",
             FilterParams::DtfFlatColor { .. } => "Flat Color",
+            FilterParams::DtfRiso { .. } => "Riso Effect",
             FilterParams::MotionBlur { .. } => "Motion Blur",
             FilterParams::RadialBlur { .. } => "Radial Blur",
             FilterParams::SurfaceBlur { .. } => "Surface Blur",
@@ -871,6 +878,8 @@ fn halo_ext(p: &FilterParams) -> Halo {
         FilterParams::DtfCutout { .. } => Halo::Bounds,
         // The palette and the shapes are read over the whole reference area.
         FilterParams::DtfFlatColor { .. } => Halo::Bounds,
+        // Each ink is shifted and turned about the area's centre.
+        FilterParams::DtfRiso { .. } => Halo::Bounds,
         FilterParams::TraceContour { .. } => r(1.0),
         FilterParams::Wind { method, .. } => r(stylize2::wind_reach(*method)),
         FilterParams::Displace { .. } | FilterParams::Shear { .. } | FilterParams::ZigZag { .. } | FilterParams::SpinBlur { .. } => Halo::Bounds,
@@ -1116,10 +1125,18 @@ pub fn kernel(params: &FilterParams, src: &Image, out: Rect, ctx: &Ctx) -> Vec<f
         FilterParams::DtfAlphaThreshold { threshold, width } => dtf::alpha_threshold(src, out, ctx, *threshold, *width),
         FilterParams::DtfCutout { spec } => dtf::cutout(src, out, ctx, spec),
         FilterParams::DtfFlatColor { spec } => dtf_flat::flat_color(src, out, ctx, spec),
+        FilterParams::DtfRiso { spec } => dtf_riso::riso(src, out, ctx, spec),
         FilterParams::DeInterlace { eliminate_even, interpolate } => video::deinterlace(src, out, ctx, *eliminate_even, *interpolate),
         FilterParams::NtscColors => video::ntsc(src, out, ctx),
         FilterParams::FilterGallery { effects } => artistic_fx::run(effects, src, out, ctx),
     }
+}
+
+/// Riso Effect's plan for the reference area (`None` for other filters).
+fn riso_plan(params: &FilterParams, ctx: &Ctx) -> Option<dtf_riso::RisoPlan> {
+    let FilterParams::DtfRiso { spec } = params else { return None };
+    let b = ctx.bounds;
+    Some(dtf_riso::RisoPlan::new(spec, ((b.x0 + b.x1) as f32 / 2.0, (b.y0 + b.y1) as f32 / 2.0)))
 }
 
 /// Minimum / Maximum in the document's polarity. CMYK samples are ink, so there Maximum spreads
@@ -1485,6 +1502,8 @@ fn apply_tiled_with_impl(
         (FilterParams::DtfFlatColor { spec }, Some(img)) => Some(dtf_flat::FlatColorPlan::prepare(img, &ctx, spec, ctl)?),
         _ => None,
     };
+    // Riso Effect separates the colours once (its colour table), then prints each tile.
+    let riso = riso_plan(params, &ctx);
     let base = if flat.is_some() { 0.9 } else { 0.0 };
     if ctl.cancelled() {
         return None;
@@ -1576,6 +1595,7 @@ fn apply_tiled_with_impl(
             _ if gallery.is_some() => gallery.as_ref().map(|g| g.run(src, *t, &ctx)),
             _ if cutout.is_some() => cutout.as_ref().map(|plan| plan.apply(src, *t, &ctx)),
             _ if flat.is_some() => flat.as_ref().map(|plan| plan.apply(src, *t, &ctx)),
+            _ if riso.is_some() => riso.as_ref().map(|plan| plan.apply(src, *t, &ctx)),
             (Some(shape), _) => shape.checked_run(src, *t, &ctx, ctl),
             (None, Some(plan)) => match plan.filter(src, *t, &ctx, ctl) {
                 Some(data) => Some(data),

@@ -495,7 +495,7 @@ fn preflight_keys(app: &mut PhotocraftApp, ctx: &egui::Context) -> bool {
     // tools) runs beneath it, and it handles its own keys (Y, U, O, S). Unlike the other dialogs
     // below it covers the canvas, so canvas zoom keys are blocked too.
     // DTF Craft: Color Analyzer and Vectorization too.
-    if app.camera_raw.is_some() || app.color_analyzer.is_some() || app.vectorizer.is_some() {
+    if app.camera_raw.is_some() || app.color_analyzer.is_some() || app.vectorizer.is_some() || app.riso.is_some() {
         return false;
     }
     // DTF Craft: Gang Sheet covers the window the same way and handles its own keys.

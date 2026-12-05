@@ -389,6 +389,7 @@ impl PhotocraftApp {
         // DTF Craft: its full-window modules, and the requests from its help sheets.
         crate::color_analyzer_ui::show(self, &ctx);
         crate::vectorizer_ui::show(self, &ctx);
+        crate::riso_ui::show(self, &ctx);
         crate::offers::poll(self, &ctx);
         crate::dtf_panel::poll_vectorize(self, &ctx);
         wide_angle_ui::show(self, &ctx);

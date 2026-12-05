@@ -60,6 +60,7 @@ pub fn tool_name(command: &str) -> Option<&'static str> {
         "dtf.colorRange" => "Plage de couleurs",
         "filter.dtf.flatColor" => "Aplat couleur",
         "filter.dtf.halftone" => "Halftone DTF",
+        "filter.dtf.riso" => "Effet riso",
         "dtf.colorAnalyzer" => "Analyseur couleur",
         "dtf.gangSheet" => "Gang sheet",
         "dtf.vectorize" => "Vectorisation",

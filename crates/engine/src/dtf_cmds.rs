@@ -23,6 +23,8 @@ pub const REMOVE_SEMI_TRANSPARENT: &str = "filter.dtf.removeSemiTransparent";
 pub const REMOVE_WHITE: &str = "filter.dtf.removeWhiteBackground";
 /// Flat Colour: the dark fringe an AI upscale leaves along flat shapes' edges, cleaned.
 pub const FLAT_COLOR: &str = "filter.dtf.flatColor";
+/// Riso Effect: the visual as a risograph print (a few inks, screened, out of register).
+pub const RISO: &str = "filter.dtf.riso";
 /// Name of the copy Remove White Background cuts out (the source layer stays, hidden).
 pub const CUTOUT_LAYER: &str = "Sans fond";
 
@@ -101,8 +103,44 @@ pub fn params_for(id: &str, p: &Value) -> Option<FilterParams> {
             };
             Some(FilterParams::DtfFlatColor { spec })
         }
+        RISO => {
+            use photocraft_algo::dtf_riso::{MAX_INKS, RisoInk, RisoScreen, RisoSpec};
+            let mm = num(p, "__mmPx", FALLBACK_DPI / 25.4).clamp(0.01, 1000.0);
+            let lpi = num(p, "frequency", 25.0).clamp(5.0, 150.0);
+            let spec = RisoSpec {
+                inks: riso_inks(p).into_iter().take(MAX_INKS).map(|(rgb, opacity)| RisoInk { rgb, opacity }).collect(),
+                screen: if text(p, "screen", "grain") == "points" { RisoScreen::Points } else { RisoScreen::Grain },
+                cell: num(p, "__cellPx", FALLBACK_DPI / lpi).clamp(2.0, 4096.0) as f32,
+                min_dot: (num(p, "minDot", 5.0).clamp(0.0, 50.0) / 100.0) as f32,
+                offset: (num(p, "offset", 0.3).clamp(0.0, 3.0) * mm) as f32,
+                rotation: num(p, "rotation", 0.2).clamp(0.0, 2.0) as f32,
+                grain: (num(p, "grain", 30.0).clamp(0.0, 100.0) / 100.0) as f32,
+                voids: (num(p, "voids", 15.0).clamp(0.0, 100.0) / 100.0) as f32,
+                roller: p.get("roller").and_then(Value::as_bool).unwrap_or(false),
+                mm: mm as f32,
+                seed: num(p, "seed", 1.0).clamp(0.0, f64::from(u32::MAX)) as u32,
+            };
+            Some(FilterParams::DtfRiso { spec })
+        }
         _ => None,
     }
+}
+
+/// The inks of the Riso Effect (`inks`: `[{"color": "#rrggbb", "opacity": 0..100}, …]`), in
+/// printing order: straight sRGB and opacity 0–1. Malformed entries are left out.
+fn riso_inks(p: &Value) -> Vec<([f32; 3], f32)> {
+    p.get("inks")
+        .and_then(Value::as_array)
+        .map(|a| {
+            a.iter()
+                .filter_map(|i| {
+                    let rgb = i.get("color").and_then(Value::as_str).and_then(hex_rgb)?;
+                    let op = i.get("opacity").and_then(Value::as_f64).filter(|v| v.is_finite()).unwrap_or(92.0).clamp(0.0, 100.0);
+                    Some((rgb, (op / 100.0) as f32))
+                })
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 /// The holes clicked by hand (`holePoints`: `[[x, y], …]` in document pixels).
@@ -327,6 +365,116 @@ fn flat_color(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad(FLAT_COLOR, "`protectedColors` must be a list of #rrggbb colours"));
     }
     crate::filters::run_filter(s, FLAT_COLOR, p)
+}
+
+fn riso(s: &mut Session, p: &Value) -> Result<Value> {
+    use photocraft_algo::dtf_riso::{MAX_INKS, MIN_INKS};
+    check_range(RISO, p, "frequency", 5.0, 150.0)?;
+    check_range(RISO, p, "minDot", 0.0, 50.0)?;
+    check_range(RISO, p, "offset", 0.0, 3.0)?;
+    check_range(RISO, p, "rotation", 0.0, 2.0)?;
+    check_range(RISO, p, "grain", 0.0, 100.0)?;
+    check_range(RISO, p, "voids", 0.0, 100.0)?;
+    check_range(RISO, p, "seed", 0.0, f64::from(u32::MAX))?;
+    check_choice(RISO, p, "screen", &["grain", "points"])?;
+    let Some(list) = p.get("inks").and_then(Value::as_array) else {
+        return Err(bad(RISO, "`inks` must list the inks: [{\"color\": \"#rrggbb\", \"opacity\": 0..100}, …]"));
+    };
+    if !(MIN_INKS..=MAX_INKS).contains(&list.len()) {
+        return Err(bad(RISO, format!("`inks` must hold {MIN_INKS} to {MAX_INKS} inks (got {})", list.len())));
+    }
+    for ink in list {
+        if ink.get("color").and_then(Value::as_str).and_then(hex_rgb).is_none() {
+            return Err(bad(RISO, "each ink's `color` must be #rrggbb"));
+        }
+        check_range(RISO, ink, "opacity", 0.0, 100.0)?;
+    }
+    if !matches!(p.get("roller"), None | Some(Value::Null | Value::Bool(_))) {
+        return Err(bad(RISO, "`roller` must be true or false"));
+    }
+    let output = p.get("output").and_then(Value::as_str).filter(|v| !v.trim().is_empty()).map(str::to_string);
+    if output.as_deref().is_some_and(|o| crate::file_cmds::extension(o).as_deref() != Some("png")) {
+        return Err(bad(RISO, "the print is written as a PNG: give a .png `output`"));
+    }
+    if !matches!(p.get("newDocument"), None | Some(Value::Null | Value::Bool(_))) {
+        return Err(bad(RISO, "`newDocument` must be true or false"));
+    }
+    let new_document = p.get("newDocument").and_then(Value::as_bool).unwrap_or(false);
+    let st = s.active().ok_or(EngineError::NoDocument)?;
+    let dpi = f64::from(st.doc.resolution_dpi).max(1.0);
+    let lpi = num(p, "frequency", 25.0).clamp(5.0, 150.0);
+    let mut p2 = if p.is_object() { p.clone() } else { json!({}) };
+    if let Value::Object(m) = &mut p2 {
+        m.insert("__cellPx".into(), json!(dpi / lpi));
+        m.insert("__mmPx".into(), json!(dpi / 25.4));
+    }
+    if output.is_none() && !new_document {
+        return crate::filters::run_filter(s, RISO, &p2);
+    }
+    // A print of the visible image (all layers merged), the document left as it is: written as a
+    // PNG and/or opened as a new document.
+    let Some(FilterParams::DtfRiso { spec }) = params_for(RISO, &p2) else {
+        return Err(bad(RISO, "bad settings"));
+    };
+    let (name, hint) = riso_name(&st.doc.name, st.path.as_deref());
+    let mut doc = crate::dtf_color_cmds::rgb_document(&st.doc)?;
+    let (w, h) = (doc.size.width, doc.size.height);
+    let px = photocraft_compose::flatten(&doc).into_px();
+    let plan = photocraft_algo::dtf_riso::RisoPlan::new(&spec, (w as f32 / 2.0, h as f32 / 2.0));
+    let (wi, hi) = (w as i32, h as i32);
+    let sample = |x: i32, y: i32| -> [f32; 4] {
+        if x < 0 || y < 0 || x >= wi || y >= hi {
+            return [0.0; 4];
+        }
+        px.get(y as usize * w as usize + x as usize).copied().unwrap_or([0.0; 4])
+    };
+    let fmt = doc.pixel_format();
+    let mut surf = photocraft_raster::Surface::new(fmt);
+    // Printed band by band, so a large visual never holds the whole print twice.
+    let mut y = 0;
+    while y < hi {
+        let band = photocraft_geom::Rect::new(0, y, wi, (y + 256).min(hi));
+        let vals: Vec<f32> = plan.render(band, &sample).iter().flat_map(|q| photocraft_raster::from_rgba(&fmt, *q)).collect();
+        surf.write_region(band, &vals);
+        y = band.y1;
+    }
+    surf.prune();
+    doc.id = photocraft_doc::DocId::fresh();
+    doc.name = name.clone();
+    doc.layers = vec![photocraft_doc::Layer::new(&name, photocraft_doc::LayerContent::Raster(surf))];
+    doc.layer_comps.clear();
+    doc.last_applied_comp = None;
+    doc.last_document_state = None;
+    let mut out = json!({"name": name, "width": w, "height": h});
+    if let Some(path) = &output {
+        let warnings = crate::file_cmds::save_doc(&doc, path, crate::file_cmds::SaveOpts::default())?;
+        out["path"] = json!(path);
+        out["warnings"] = json!(warnings);
+    }
+    if new_document {
+        let index = s.add_document(doc, None);
+        if let Some(copy) = s.active_mut() {
+            copy.save_hint = Some(hint.clone());
+        }
+        out["document"] = json!(index);
+        out["saveAs"] = json!(hint);
+    }
+    Ok(out)
+}
+
+/// What the Riso Effect's print is called, and its Save As suggestion (a PNG beside the original
+/// when it has a path): "logo riso".
+pub fn riso_name(doc_name: &str, path: Option<&str>) -> (String, String) {
+    let stem = match std::path::Path::new(doc_name).extension().and_then(|e| e.to_str()) {
+        Some(ext) if photocraft_codecs::from_extension(&ext.to_ascii_lowercase()).is_some() || ext.eq_ignore_ascii_case("psd") => {
+            std::path::Path::new(doc_name).file_stem().and_then(|s| s.to_str()).unwrap_or(doc_name)
+        }
+        _ => doc_name,
+    };
+    let name = format!("{stem} riso");
+    let file = format!("{name}.png");
+    let hint = path.map_or_else(|| file.clone(), |p| std::path::Path::new(p).with_file_name(&file).to_string_lossy().into_owned());
+    (name, hint)
 }
 
 fn remove_semi(s: &mut Session, p: &Value) -> Result<Value> {
@@ -1029,6 +1177,16 @@ pub fn specs() -> Vec<CommandSpec> {
             journal: true,
         },
         CommandSpec {
+            id: RISO,
+            label: "Riso Effect…",
+            menu: &["DTF"],
+            shortcut: None,
+            params: r##"{"inks":json ([{"color":"#rrggbb","opacity":0..100=92}, …]: 1 to 8 inks in printing order; opacity is how much an ink darkens those under it),"screen":"grain|points"="grain" (clustered stochastic grain, or round dots at each ink's angle),"frequency":5..150=25 (lines/inch at the document resolution),"minDot":0..50=5 (% density under which an ink is not printed),"offset":0..3=0.3 (mm: largest shift of an ink),"rotation":0..2=0.2 (degrees: largest turn of an ink),"grain":0..100=30 (% ink grain),"voids":0..100=15 (% ink voids),"roller":bool=false (roller marks),"seed":0..4294967295=1 (the draw of the registration and textures),"newDocument":bool=false (print the visible image into a new document instead),"output":str (a .png path: print the visible image there instead)} The visual as a risograph print on the active layer (or, with `newDocument` or `output`, the visible image printed into a new document and/or a PNG, the document left as it is): its colours separated into the inks (at most two overprinted per colour), each ink screened, slightly out of register and overprinted in order. Alpha becomes 0 (no ink: the garment shows) or 1"##,
+            enabled: crate::filters::has_filterable_layer,
+            run: riso,
+            journal: true,
+        },
+        CommandSpec {
             id: REMOVE_SEMI_TRANSPARENT,
             label: "Remove Semi-Transparent Pixels…",
             menu: &["DTF"],
@@ -1081,6 +1239,62 @@ mod tests {
         assert!(s.execute(FLAT_COLOR, json!({"bandWidth": 9})).is_err());
         assert!(s.execute(FLAT_COLOR, json!({"protectedColors": ["black"]})).is_err());
         assert!(s.execute(FLAT_COLOR, json!({"protectedColors": ["#000000"], "edges": "antialias"})).is_ok());
+    }
+
+    /// Riso Effect on the active layer: a pink square prints in its ink (opaque), the clear stays
+    /// clear, alpha is 0 or 1, one history step; bad settings are refused.
+    #[test]
+    fn riso_prints_the_inks() {
+        let mut s = Session::new();
+        s.execute("file.new", json!({"width": 40, "height": 40, "resolution": 300, "background": "transparent"})).unwrap();
+        s.edit("Paint", |doc, active| {
+            let surf = doc.layer_mut(active.unwrap()).unwrap().surface_mut().unwrap();
+            for y in 10..30 {
+                for x in 10..30 {
+                    surf.write_pixel(x, y, &[0.91, 0.27, 0.49, 1.0]);
+                }
+            }
+            Ok(())
+        })
+        .unwrap();
+        let layer = s.active().unwrap().active_layer.unwrap();
+        let read = |s: &Session| s.active().unwrap().doc.layer(layer).unwrap().surface().unwrap().read_region(photocraft_geom::Rect::new(0, 0, 40, 40));
+        let before = s.active().unwrap().history.entries().len();
+        let inks = json!([{"color": "#e8457c", "opacity": 92}, {"color": "#2f6fb5"}]);
+        s.execute(RISO, json!({"inks": inks, "offset": 0, "rotation": 0, "voids": 0, "grain": 0})).unwrap();
+        let px = read(&s);
+        assert_eq!(s.active().unwrap().history.entries().len(), before + 1);
+        let at = |x: usize, y: usize| &px[(y * 40 + x) * 4..(y * 40 + x) * 4 + 4];
+        assert!(at(20, 20)[3] == 1.0 && (at(20, 20)[0] - 0.91).abs() < 0.03, "{:?}", at(20, 20));
+        assert_eq!(at(2, 2)[3], 0.0);
+        assert!(px.chunks(4).all(|p| p[3] == 0.0 || p[3] == 1.0));
+        for bad in [
+            json!({}),
+            json!({"inks": []}),
+            json!({"inks": [{"color": "pink"}]}),
+            json!({"inks": [{"color": "#ffffff", "opacity": 300}]}),
+            json!({"inks": inks, "screen": "lines"}),
+            json!({"inks": inks, "frequency": 1000}),
+            json!({"inks": inks, "roller": "yes"}),
+            json!({"inks": (0..9).map(|_| json!({"color": "#000000"})).collect::<Vec<_>>()}),
+        ] {
+            assert!(s.execute(RISO, bad.clone()).is_err(), "{bad}");
+        }
+        assert!(s.execute(RISO, json!({"inks": inks, "screen": "points", "roller": true, "seed": 7})).is_ok());
+        assert!(s.execute(RISO, json!({"inks": inks, "output": "/tmp/x.jpg"})).is_err());
+        assert!(s.execute(RISO, json!({"inks": inks, "newDocument": "yes"})).is_err());
+        // Into a new document and a PNG: the source document is left as it is.
+        let source = read(&s);
+        let docs = s.documents().len();
+        let dir = std::env::temp_dir().join(format!("dtf-riso-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let png = dir.join("print.png").to_string_lossy().into_owned();
+        let r = s.execute(RISO, json!({"inks": inks, "newDocument": true, "output": png})).unwrap();
+        assert_eq!(s.documents().len(), docs + 1);
+        assert!(std::path::Path::new(&png).exists(), "{r}");
+        assert!(r["name"].as_str().unwrap().ends_with("riso"));
+        assert_eq!(s.documents()[0].doc.layer(layer).unwrap().surface().unwrap().read_region(photocraft_geom::Rect::new(0, 0, 40, 40)), source);
+        let _ = std::fs::remove_dir_all(dir);
     }
 
     /// DTF Color Range: the range picked on the image is erased on a copy "Sans fond" (partially by
