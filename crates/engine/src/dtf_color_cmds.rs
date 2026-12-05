@@ -43,7 +43,7 @@ pub fn hex_rgb(hex: &str) -> Option<[f32; 3]> {
 }
 
 /// The document as RGB (converted when it is in another mode).
-fn rgb_document(doc: &Document) -> Result<Document> {
+pub(crate) fn rgb_document(doc: &Document) -> Result<Document> {
     if doc.mode == photocraft_color::ColorMode::Rgb {
         return Ok(doc.clone());
     }

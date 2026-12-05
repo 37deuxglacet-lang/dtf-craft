@@ -44,7 +44,7 @@ The DTF code lives in the added files; the PhotoCraft files below only hook it i
 | `assets/app-icon/photocraft.icns` | DTF Craft icon |
 | `assets/app-icon/photocraft.ico` | DTF Craft icon |
 | `crates/algo/Cargo.toml` | tracers of the Vectorisation module |
-| `crates/algo/src/lib.rs` | declares the DTF modules and DTF filters (Flat Color prepared once over the area, its progress first) |
+| `crates/algo/src/lib.rs` | declares the DTF modules and DTF filters (Flat Color prepared once over the area, its progress first; Riso Effect's colour table prepared once) |
 | `crates/algo/src/quantize.rs` | `spot` made `pub(crate)` (DTF Halftone) |
 | `crates/engine/src/build_info.rs` | DTF Craft's version (the subscription follows it), then the base's |
 | `crates/engine/src/cmd.rs` | registers the DTF commands |
@@ -112,7 +112,7 @@ The DTF code lives in the added files; the PhotoCraft files below only hook it i
 | `crates/ui-egui/src/widgets/tests.rs` | test of the typed-only field |
 | `crates/ui-egui/src/widgets/units.rs` | typed-only number fields (Gang Sheet) |
 
-## Added (45)
+## Added (47)
 
 - `.github/workflows/dtf-craft-windows.yml`
 - `DTF-CRAFT.md`
@@ -159,6 +159,8 @@ The DTF code lives in the added files; the PhotoCraft files below only hook it i
 - `crates/io/src/svg/dtf.rs`
 - `crates/ui-egui/src/dtf_home.rs`
 - `crates/ui-egui/src/i18n/dtf/*.tsv` (the DTF strings of each language, added to the craft-i18n catalogs at build)
+- `crates/algo/src/dtf_riso.rs`
+- `crates/ui-egui/src/riso_ui.rs`
 
 ## Removed (11)
 

@@ -662,6 +662,7 @@ pub static CATALOG: &[(&[&str], &str, Option<&str>, &str)] = &[
     (&["DTF"], "---", None, "---"),
     (&["DTF"], "Color Range…", None, "dtf.colorRange"),
     (&["DTF"], "DTF Halftone…", None, "filter.dtf.halftone"),
+    (&["DTF"], "Riso Effect…", None, "filter.dtf.riso"),
     (&["DTF"], "---", None, "---"),
     (&["DTF"], "Color Analyzer…", None, "dtf.colorAnalyzer"),
     (&["DTF"], "---", None, "---"),

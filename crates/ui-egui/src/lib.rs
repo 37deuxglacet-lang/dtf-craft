@@ -81,6 +81,7 @@ pub mod home_image;
 /// DTF Craft: Stéphane Glacet's offers (training, quotes) in the DTF and Help menus.
 pub mod offers;
 pub mod vectorizer_ui;
+pub mod riso_ui;
 // ---- end DTF Craft ----
 pub use titlebar::{Caption, CaptionFamily, CaptionIcon, CaptionIcons, CaptionStyle, MIN_WINDOW_SIZE, RenderIconFn};
 pub(crate) mod tool_memory;
@@ -653,6 +654,8 @@ pub struct PhotocraftApp {
     pub(crate) color_analyzer: Option<color_analyzer_ui::ColorAnalyzer>,
     /// DTF › Vectorization (DTF Craft), while it is open.
     pub(crate) vectorizer: Option<vectorizer_ui::Vectorizer>,
+    /// DTF › Riso Effect (DTF Craft), while it is open.
+    pub(crate) riso: Option<riso_ui::Riso>,
     /// DTF Craft: a visual being prepared for the Vectorization module (Print Conformity).
     pub(crate) vector_prep: Option<dtf_panel::VectorPrep>,
     /// Raws just opened interactively, waiting in the open-time Camera Raw dialog (shown on the

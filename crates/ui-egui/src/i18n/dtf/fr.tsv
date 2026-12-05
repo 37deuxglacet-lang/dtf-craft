@@ -733,3 +733,64 @@
 	Your resources in a .json file, for another computer	Vos ressources dans un fichier .json, pour un autre ordinateur
 	List exported: {path}	Liste exportée : {path}
 	Save	Enregistrer
+# DTF Craft 1.3 — Effet riso
+	Riso Effect…	Effet riso…
+	Riso Effect	Effet riso
+	A riso swatch book (.ase, .aco, .csv), remembered for the next time.	Un nuancier riso (.ase, .aco, .csv), gardé pour la prochaine fois.
+	After	Après
+	Angles offset automatically per ink. The minimum dot avoids isolated dots that hold badly in DTF.	Angles décalés automatiquement par encre. Le point minimal évite les points isolés qui accrochent mal en DTF.
+	Another shift and turn of the inks, and other textures.	Un autre décalage et une autre rotation des encres, et d'autres textures.
+	Apply to Active Layer	Appliquer au calque actif
+	Auto	Auto
+	Before	Avant
+	Dots	Points
+	Fit on Screen	Ajuster
+	Garment Color	Couleur du textile
+	Grain	Grain
+	Ink Choice	Choix des encres
+	Ink Grain	Grain d'encre
+	Ink Voids	Manques d'encre
+	Ink	Encre
+	Inks	Encres
+	Largest Shift	Décalage max
+	Largest Turn	Rotation max
+	Linescreen	Linéature
+	Load a riso swatch book first.	Chargez d'abord un nuancier riso.
+	Load…	Charger…
+	Minimum Dot	Point minimal
+	New Draw	Nouveau tirage
+	No ink to print: turn on at least one ink.	Aucune encre à imprimer : activez au moins une encre.
+	No visible pixels to print.	Aucun pixel visible à imprimer.
+	Number of Inks	Nombre d'encres
+	Opacity	Opacité
+	Open as New Document	Ouvrir comme nouveau document
+	Order	Ordre
+	PNG saved: {path}	PNG enregistré : {path}
+	Preview over the garment's color · the PNG has a transparent background	Aperçu sur la couleur du textile · le PNG est sur fond transparent
+	Preview	Aperçu
+	Printed earlier	Imprimée plus tôt
+	Printed later	Imprimée plus tard
+	Printed or left out.	Imprimée ou laissée de côté.
+	Prints the active layer. Undo with Edit › Undo.	Imprime le calque actif. Annulable avec Édition › Annuler.
+	Registration	Repérage
+	Roller Marks	Traces de rouleau
+	Screen	Tramage
+	Swatch book: none loaded	Nuancier : aucun chargé
+	Swatch book: {name}	Nuancier : {name}
+	Texture	Texture
+	The nearest colors of the riso swatch book.	Les couleurs les plus proches du nuancier riso.
+	The visible image printed into a PNG at the document's size and resolution; the document is not changed.	L'image visible imprimée dans un PNG à la taille et à la résolution du document ; le document n'est pas modifié.
+	The visible image printed into a new tab; the document is not changed.	L'image visible imprimée dans un nouvel onglet ; le document n'est pas modifié.
+	The visual has {n} main colors: {n} inks.	Le visuel a {n} couleurs principales : {n} encres.
+	The visual's main colors.	Les couleurs principales du visuel.
+	Zoom In	Zoom avant
+	Zoom Out	Zoom arrière
+	dots	points
+	grain	grain
+	pass {n}	{n}e passage
+	the document changes only with Apply to Active Layer	le document n'est modifié qu'avec « Appliquer au calque actif »
+	{n} inks · {screen} screen · PNG at {dpi} ppi, transparent background	{n} encres · tramage {screen} · PNG {dpi} ppp, fond transparent
+	Black	Noir
+	White	Blanc
+	Heather Grey	Gris chiné
+	Navy	Marine
