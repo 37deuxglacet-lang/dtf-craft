@@ -1,3 +1,5 @@
+// Modified by Stéphane Glacet for DTF Craft (2026). Original file from PhotoCraft
+// (ArtCraft Team and the PhotoCraft contributors), MIT OR Apache-2.0. See MODIFICATIONS.md.
 use super::tool_input::ToolEvent;
 use super::view_xform::ViewXform;
 use super::{Color32, PhotocraftApp, Pos2, Rect, Stroke, Tool, json, pos2, vec2};
@@ -327,14 +329,21 @@ mod brush_shift_alt_sampler_tests;
 /// Sample the image or targeted raster mask at (x, y) using the configured Sample Size.
 /// Write a valid sample to the foreground swatch, or to the background swatch with Alt.
 pub(super) fn sample_eyedropper(app: &mut PhotocraftApp, x: f64, y: f64, mods: egui::Modifiers) {
-    let rgb = if let Some((surface, canvas)) = eyedropper_mask_source(app) {
-        sample_layer_mask(surface, canvas, x, y, app.ui.tool_options.eyedropper_size)
+    let sample = if let Some((surface, canvas)) = eyedropper_mask_source(app) {
+        sample_layer_mask(surface, canvas, x, y, app.ui.tool_options.eyedropper_size).map(|rgb| (rgb, None))
     } else {
-        eyedropper_color(app, x, y).map(|rgb| if super::paint_target(app) == json!("pixels") { rgb } else { [photocraft_color::convert::rgb_to_gray(rgb); 3] })
+        eyedropper_sample(app, x, y)
+            .map(|(rgb, cmyk)| if super::paint_target(app) == json!("pixels") { (rgb, cmyk) } else { ([photocraft_color::convert::rgb_to_gray(rgb); 3], None) })
     };
-    if let Some(rgb) = rgb {
+    if let Some((rgb, cmyk)) = sample {
         let key = if mods.alt { "background" } else { "foreground" };
-        let _ = app.run("tools.setColors", json!({ key: [rgb[0],rgb[1],rgb[2],1.0] }));
+        let mut p = json!({ key: [rgb[0], rgb[1], rgb[2], 1.0] });
+        // In a CMYK document the swatch keeps the inks read from the channels, so the Color Picker
+        // shows them and fills use them, rather than a conversion of their sRGB stand-in.
+        if let Some(inks) = cmyk {
+            p[format!("{key}Cmyk")] = json!(inks);
+        }
+        let _ = app.run("tools.setColors", p);
     }
 }
 
@@ -372,18 +381,20 @@ fn sample_layer_mask(surface: &photocraft_raster::Surface, canvas: photocraft_ge
 }
 
 /// The colour at document point (x, y) with the Eyedropper's Sample Size (the composite pixel,
-/// or the average of the square around it) from the layers `sample_layer` names (`document.sampleColor`).
-/// `None` off the image or over transparency.
-fn sample_color(app: &mut PhotocraftApp, x: f64, y: f64, sample_layer: &str) -> Option<[f32; 3]> {
+/// or the average of the square around it) from the layers `sample_layer` names (`document.sampleColor`),
+/// and in a CMYK document the inks read from its channels (0..1). `None` off the image or over
+/// transparency.
+fn sample_color(app: &mut PhotocraftApp, x: f64, y: f64, sample_layer: &str) -> Option<([f32; 3], Option<[f32; 4]>)> {
     if !(x.is_finite() && y.is_finite()) {
         return None;
     }
     let size = app.ui.tool_options.eyedropper_size;
     // The box depends on the view zoom at 100 % and below, as in Photoshop (#11751).
     let zoom = f64::from(app.current_zoom());
-    let v = app.run("document.sampleColor", json!({"x": x, "y": y, "size": size, "sampleLayer": sample_layer, "zoom": zoom})).ok()?;
-    match serde_json::from_value::<Vec<f32>>(v).ok()?[..] {
-        [r, g, b, a] if a > 0.0 => Some([r, g, b]),
+    let v = app.run("document.sampleColor", json!({"x": x, "y": y, "size": size, "sampleLayer": sample_layer, "zoom": zoom, "withCmyk": true})).ok()?;
+    let cmyk = serde_json::from_value::<[f32; 4]>(v["cmyk"].clone()).ok();
+    match serde_json::from_value::<Vec<f32>>(v["rgba"].clone()).ok()?[..] {
+        [r, g, b, a] if a > 0.0 => Some(([r, g, b], cmyk)),
         _ => None,
     }
 }
@@ -391,6 +402,11 @@ fn sample_color(app: &mut PhotocraftApp, x: f64, y: f64, sample_layer: &str) -> 
 /// What the Eyedropper tool (and a painting tool's ⌥-click) picks at document point (x, y): its
 /// options bar's Sample Size and Sample (#1649).
 pub(crate) fn eyedropper_color(app: &mut PhotocraftApp, x: f64, y: f64) -> Option<[f32; 3]> {
+    eyedropper_sample(app, x, y).map(|(rgb, _)| rgb)
+}
+
+/// [`eyedropper_color`] with the inks a CMYK document holds there.
+pub(crate) fn eyedropper_sample(app: &mut PhotocraftApp, x: f64, y: f64) -> Option<([f32; 3], Option<[f32; 4]>)> {
     let layers = app.ui.tool_options.eyedropper_sample.clone();
     sample_color(app, x, y, &layers)
 }
@@ -399,6 +415,11 @@ pub(crate) fn eyedropper_color(app: &mut PhotocraftApp, x: f64, y: f64) -> Optio
 /// Eyedropper's Sample Size as Photoshop's dialog eyedroppers (Curves, Color Picker) do.
 /// `None` off the image or over transparency.
 pub(crate) fn composite_color(app: &mut PhotocraftApp, x: f64, y: f64) -> Option<[f32; 3]> {
+    composite_sample(app, x, y).map(|(rgb, _)| rgb)
+}
+
+/// [`composite_color`] with the inks a CMYK document holds there.
+pub(crate) fn composite_sample(app: &mut PhotocraftApp, x: f64, y: f64) -> Option<([f32; 3], Option<[f32; 4]>)> {
     sample_color(app, x, y, "all")
 }
 

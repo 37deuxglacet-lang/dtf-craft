@@ -1,3 +1,5 @@
+// Modified by Stéphane Glacet for DTF Craft (2026). Original file from PhotoCraft
+// (ArtCraft Team and the PhotoCraft contributors), MIT OR Apache-2.0. See MODIFICATIONS.md.
 use super::{PhotocraftApp, RichText, Tokens, Value, empty, json, theme, widgets};
 
 /// The active document's pixel under the pointer, if the pointer is over the image.
@@ -6,10 +8,11 @@ pub(crate) fn hover_pixel(app: &PhotocraftApp) -> Option<(i32, i32)> {
     app.hover_doc.map(|p| (p[0].floor() as i32, p[1].floor() as i32)).filter(|(x, y)| *x >= 0 && *y >= 0 && *x < size.width as i32 && *y < size.height as i32)
 }
 
-/// The colour the Info panel reads at document pixel `(x, y)`, straight RGBA 0..1: averaged over
-/// the Eyedropper's Sample Size over the box it reads at the view zoom, as in Photoshop (#1649,
-/// #11751), and cached per pixel, revision, size and zoom.
-pub(crate) fn pointer_sample(app: &mut PhotocraftApp, (x, y): (i32, i32)) -> Option<[f32; 4]> {
+/// The colour the Info panel reads at document pixel `(x, y)`, straight RGBA 0..1, and in a CMYK
+/// document the inks read from its channels (0..1): averaged over the Eyedropper's Sample Size
+/// over the box it reads at the view zoom, as in Photoshop (#1649, #11751), and cached per pixel,
+/// revision, size and zoom.
+pub(crate) fn pointer_sample(app: &mut PhotocraftApp, (x, y): (i32, i32)) -> Option<crate::InfoSample> {
     let rev = app.session.active()?.revision;
     let sample_size = app.ui.tool_options.eyedropper_size;
     let zoom = app.current_zoom();
@@ -19,11 +22,13 @@ pub(crate) fn pointer_sample(app: &mut PhotocraftApp, (x, y): (i32, i32)) -> Opt
     {
         return Some(v);
     }
-    let params = json!({"x": f64::from(x) + 0.5, "y": f64::from(y) + 0.5, "size": sample_size, "zoom": f64::from(zoom)});
-    let v: Vec<f32> = serde_json::from_value(app.session.execute("document.sampleColor", params).ok()?).ok()?;
+    let params = json!({"x": f64::from(x) + 0.5, "y": f64::from(y) + 0.5, "size": sample_size, "zoom": f64::from(zoom), "withCmyk": true});
+    let r = app.session.execute("document.sampleColor", params).ok()?;
+    let v: Vec<f32> = serde_json::from_value(r["rgba"].clone()).ok()?;
     let v = [*v.first()?, *v.get(1)?, *v.get(2)?, *v.get(3)?];
-    app.info_sample = Some((key, v));
-    Some(v)
+    let inks = serde_json::from_value::<[f32; 4]>(r["cmyk"].clone()).ok();
+    app.info_sample = Some((key, (v, inks)));
+    Some((v, inks))
 }
 
 /// The Info panel's W and H for a size of `wh` px (the selection's or the pending crop frame's):
@@ -40,6 +45,7 @@ pub(super) fn info_panel(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
         return;
     };
     let (size, origin) = (st.doc.size, st.doc.ruler_origin);
+    let is_cmyk = st.doc.mode == photocraft_color::ColorMode::Cmyk;
     let cmyk_space = photocraft_compose::cmyk_space(&st.doc);
     // Positions and sizes in the ruler unit (Preferences › Units & Rulers).
     let units = app.session.prefs().units_and_rulers.clone();
@@ -60,7 +66,10 @@ pub(super) fn info_panel(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
         Some(d) => (None, Some(d.pos)),
         None => (None, None),
     };
-    let rgba = pos.and_then(|p| pointer_sample(app, p));
+    let sample = pos.and_then(|p| pointer_sample(app, p));
+    let rgba = sample.map(|(c, _)| c);
+    // Document Values (DTF Craft): a CMYK document's CMYK comes from its own channels.
+    let inks = sample.and_then(|(_, k)| k).filter(|_| app.ui.info_document_values);
     let mono = theme::mono(11.5);
     let row = |ui: &mut egui::Ui, k: &str, v: String| {
         ui.horizontal(|ui| {
@@ -76,12 +85,24 @@ pub(super) fn info_panel(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
         row(&mut cols[0], "B:", rgba.map_or_else(dash, |c| q(c[2]).to_string()));
         // Colour-managed CMYK in percent like Photoshop's readout, through the same conversion as
         // the Color Picker (#8101) and the Color Sampler readout (`sampler_cmds::device_cmyk`).
-        let cmyk =
-            rgba.map(|c| photocraft_color::convert::with_cmyk_space(cmyk_space.as_ref(), || photocraft_engine::sampler_cmds::device_cmyk(c[0], c[1], c[2])));
+        // With Document Values on, a CMYK document reads its inks instead (DTF Craft).
+        let cmyk = match inks {
+            Some(k) => Some(photocraft_engine::sampler_cmds::ink_percent(k)),
+            None => {
+                rgba.map(|c| photocraft_color::convert::with_cmyk_space(cmyk_space.as_ref(), || photocraft_engine::sampler_cmds::device_cmyk(c[0], c[1], c[2])))
+            }
+        };
         for (i, k) in ["C:", "M:", "Y:", "K:"].iter().enumerate() {
             row(&mut cols[1], k, cmyk.map_or_else(dash, |c| format!("{}%", c[i])));
         }
     });
+    // DTF Craft: Document Values (Photoshop's Actual Color) for a CMYK document. On, the CMYK
+    // readouts are the document's C, M, Y and K values; off, the screen RGB converted through the
+    // CMYK profile.
+    if is_cmyk {
+        ui.checkbox(&mut app.ui.info_document_values, RichText::new(tl!("Document Values")).size(11.5))
+            .on_hover_text(tl!("CMYK read from the document's C, M, Y and K channels. Off: converted from the screen RGB through the CMYK profile."));
+    }
     widgets::hairline(ui);
     ui.columns(2, |cols| {
         let dash = || "—".to_string();
@@ -130,9 +151,9 @@ pub(super) fn info_panel(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     }
 }
 
-/// The Info panel's Color Sampler readouts and the (document, revision, Sample Size) they were
-/// composited for.
-pub(crate) type SamplerReadouts = ((photocraft_doc::DocId, u64, u32), std::sync::Arc<Vec<Value>>);
+/// The Info panel's Color Sampler readouts and the (document, revision, Sample Size, Document
+/// Values) they were composited for.
+pub(crate) type SamplerReadouts = ((photocraft_doc::DocId, u64, u32, bool), std::sync::Arc<Vec<Value>>);
 
 /// The Color Sampler readouts of the active document, composited once per revision (#4528):
 /// adding, moving or deleting a sampler and every pixel edit bump the revision, so between them
@@ -141,14 +162,18 @@ pub(crate) type SamplerReadouts = ((photocraft_doc::DocId, u64, u32), std::sync:
 /// key, so changing it re-reads every sampler at once.
 pub(crate) fn sampler_readouts(app: &mut PhotocraftApp) -> std::sync::Arc<Vec<Value>> {
     let size = app.ui.tool_options.eyedropper_size;
-    let Some(key) = app.session.active().map(|s| (s.doc.id, s.revision, size)) else { return std::sync::Arc::default() };
+    let document_values = app.ui.info_document_values;
+    let Some(key) = app.session.active().map(|s| (s.doc.id, s.revision, size, document_values)) else { return std::sync::Arc::default() };
     if let Some((k, v)) = &app.info_samplers
         && *k == key
     {
         return v.clone();
     }
-    let list = app.session.execute("view.colorSamplers.list", json!({"size": size})).ok();
+    let list = app.session.execute("view.colorSamplers.list", json!({"size": size, "documentValues": document_values})).ok();
     let v = std::sync::Arc::new(list.as_ref().and_then(|v| v["samplers"].as_array()).cloned().unwrap_or_default());
     app.info_samplers = Some((key, v.clone()));
     v
 }
+
+#[cfg(test)]
+mod document_values_tests;

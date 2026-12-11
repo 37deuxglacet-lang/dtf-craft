@@ -1,3 +1,5 @@
+// Modified by Stéphane Glacet for DTF Craft (2026). Original file from PhotoCraft
+// (ArtCraft Team and the PhotoCraft contributors), MIT OR Apache-2.0. See MODIFICATIONS.md.
 //! Photoshop's Color Picker (Foreground / Background Color) dialog: a 2D colour field and a slider
 //! for the selected component (H, S, B, R, G, B, L, a or b radio), new/current swatches with the
 //! out-of-gamut and web-colour warnings, and HSB, RGB, Lab, CMYK and hex fields. The colour lives in the dialog fields (`color` as `#rrggbb`, plus the HSB
@@ -327,12 +329,14 @@ pub fn top(app: &PhotocraftApp) -> Option<u64> {
 }
 
 /// Eyedropper: the top Color Picker's new colour becomes the image's composite colour at document
-/// point (x, y). Off the image or over transparency nothing changes.
+/// point (x, y), with a CMYK document's inks there as its CMYK values. Off the image or over
+/// transparency nothing changes.
 pub fn sample_at(app: &mut PhotocraftApp, x: f64, y: f64) {
     let Some(id) = top(app) else { return };
-    let Some(rgb) = crate::canvas::composite_color(app, x, y) else { return };
+    let Some((rgb, cmyk)) = crate::canvas::composite_sample(app, x, y) else { return };
     if let Some(d) = app.ui.dialog_mut(id) {
-        set_rgb(&mut d.fields, rgb, Keep::Nothing);
+        // A CMYK document's inks, read from its channels, stay the picker's CMYK values.
+        set_rgb(&mut d.fields, rgb, cmyk.map_or(Keep::Nothing, Keep::Cmyk));
     }
 }
 

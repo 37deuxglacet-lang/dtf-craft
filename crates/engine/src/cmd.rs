@@ -141,6 +141,8 @@ pub mod render_cmds;
 pub mod retouch_cmds;
 pub mod sample_cmds;
 #[cfg(test)]
+mod sample_cmyk_ink_tests;
+#[cfg(test)]
 mod sample_zoom_box_tests;
 pub mod sampler_cmds;
 pub mod select_extra_cmds;

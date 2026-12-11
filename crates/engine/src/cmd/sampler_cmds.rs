@@ -1,3 +1,5 @@
+// Modified by Stéphane Glacet for DTF Craft (2026). Original file from PhotoCraft
+// (ArtCraft Team and the PhotoCraft contributors), MIT OR Apache-2.0. See MODIFICATIONS.md.
 //! Color Sampler points (#1046): numbered colour readings pinned to canvas pixels and listed in
 //! the Info panel, so a fixed position can be compared instead of chasing the live pointer.
 //!
@@ -5,7 +7,8 @@
 //! document, are discarded when it closes, and are not saved to `.pcraft` or PSD. Placing, moving
 //! and removing them changes no pixels and adds no History step, so they are not journaled. Each
 //! point reads one composite pixel (no averaging); its values match the Info panel's pointer
-//! readout (RGB 0–255 and colour-managed CMYK percentages, as in the Color Picker).
+//! readout (RGB 0–255 and CMYK percentages: a CMYK document's own inks, or with Document Values
+//! off, and in other modes, the colour-managed conversion the Color Picker uses).
 
 use photocraft_doc::Document;
 use serde_json::{Value, json};
@@ -40,30 +43,53 @@ pub fn device_cmyk(r: f32, g: f32, b: f32) -> [i32; 4] {
 }
 
 /// The Info-panel values for a sample point at document pixel `pos`: composite RGB 0–255 and
-/// colour-managed CMYK percentages (the document's CMYK profile when it has one), averaged over
-/// the `size` × `size` box of document pixels centred on it (#11732: the Sample Size the Color
-/// Sampler shares with the Eyedropper; 1 is Point Sample). The box is in document pixels, so the
-/// zoom never changes it. Bitmap and Multichannel documents were not measured, so they keep the
-/// Point Sample reading at every size.
-pub fn readout(doc: &Document, pos: [f64; 2], size: u32) -> ([i32; 3], [i32; 4]) {
+/// CMYK percentages, averaged over the `size` × `size` box of document pixels centred on it
+/// (#11732: the Sample Size the Color Sampler shares with the Eyedropper; 1 is Point Sample). The
+/// box is in document pixels, so the zoom never changes it. Bitmap and Multichannel documents were
+/// not measured, so they keep the Point Sample reading at every size.
+///
+/// With `document_values` (the Info panel's Document Values, on by default) a CMYK document's
+/// CMYK is read from its own C, M, Y and K channels; otherwise, and in other modes, it is the
+/// colour-managed conversion of the RGB (the document's CMYK profile when it has one), as the
+/// Color Picker converts.
+pub fn readout_with(doc: &Document, pos: [f64; 2], size: u32, document_values: bool) -> ([i32; 3], [i32; 4]) {
     let size = if matches!(doc.mode, photocraft_color::ColorMode::Bitmap | photocraft_color::ColorMode::Multichannel) { 1 } else { size };
-    let rgba = crate::sample_cmds::sample_color(doc, None, pos[0], pos[1], size, crate::sample_cmds::SampleLayers::All);
+    let sample = crate::sample_cmds::sample_at(doc, None, pos[0], pos[1], size, None, crate::sample_cmds::SampleLayers::All);
+    let rgba = sample.rgba;
     let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as i32;
-    let cmyk = photocraft_color::convert::with_cmyk_space(photocraft_compose::cmyk_space(doc).as_ref(), || device_cmyk(rgba[0], rgba[1], rgba[2]));
+    let cmyk = match sample.cmyk.filter(|_| document_values) {
+        Some(inks) => ink_percent(inks),
+        None => photocraft_color::convert::with_cmyk_space(photocraft_compose::cmyk_space(doc).as_ref(), || device_cmyk(rgba[0], rgba[1], rgba[2])),
+    };
     ([q(rgba[0]), q(rgba[1]), q(rgba[2])], cmyk)
+}
+
+/// [`readout_with`] reading a CMYK document's own channels.
+pub fn readout(doc: &Document, pos: [f64; 2], size: u32) -> ([i32; 3], [i32; 4]) {
+    readout_with(doc, pos, size, true)
+}
+
+/// Inks (0..1, as [`crate::sample_cmds::Sample::cmyk`] gives them) as whole percentages: 255 of
+/// 255 is 100 %. NaN reads as 0.
+pub fn ink_percent(inks: [f32; 4]) -> [i32; 4] {
+    inks.map(|v| if v.is_nan() { 0 } else { (v.clamp(0.0, 1.0) * 100.0).round() as i32 })
 }
 
 /// One point as the list command reports it, read with Sample Size `size`.
 pub fn point_json(doc: &Document, index: usize, pos: [f64; 2], size: u32) -> Value {
-    let (rgb, cmyk) = readout(doc, pos, size);
+    point_json_with(doc, index, pos, size, true)
+}
+
+fn point_json_with(doc: &Document, index: usize, pos: [f64; 2], size: u32, document_values: bool) -> Value {
+    let (rgb, cmyk) = readout_with(doc, pos, size, document_values);
     json!({"index": index, "number": index + 1, "position": [pos[0], pos[1]], "rgb": rgb, "cmyk": cmyk})
 }
 
-fn list_json(doc: &Document, points: &[[f64; 2]], size: u32) -> Value {
+fn list_json(doc: &Document, points: &[[f64; 2]], size: u32, document_values: bool) -> Value {
     json!({
         "max": MAX_SAMPLERS,
         "size": size,
-        "samplers": points.iter().enumerate().map(|(i, p)| point_json(doc, i, *p, size)).collect::<Vec<_>>(),
+        "samplers": points.iter().enumerate().map(|(i, p)| point_json_with(doc, i, *p, size, document_values)).collect::<Vec<_>>(),
     })
 }
 
@@ -156,9 +182,14 @@ fn clear(s: &mut Session, _p: &Value) -> Result<Value> {
 }
 
 fn list(s: &mut Session, p: &Value) -> Result<Value> {
-    let size = crate::sample_cmds::size_param("view.colorSamplers.list", p)?;
+    const CMD: &str = "view.colorSamplers.list";
+    let size = crate::sample_cmds::size_param(CMD, p)?;
+    let document_values = match p.get("documentValues") {
+        None | Some(Value::Null) => true,
+        Some(v) => v.as_bool().ok_or_else(|| bad(CMD, format!("`documentValues` = {v} must be true or false")))?,
+    };
     let st = s.active().ok_or(EngineError::NoDocument)?;
-    Ok(list_json(&st.doc, &st.color_samplers, size))
+    Ok(list_json(&st.doc, &st.color_samplers, size, document_values))
 }
 
 pub fn specs() -> Vec<CommandSpec> {
@@ -208,7 +239,7 @@ pub fn specs() -> Vec<CommandSpec> {
             label: "Color Samplers",
             menu: &[],
             shortcut: None,
-            params: r##"{"size":1|3|5|11|31|51|101|"point"=1 (Sample Size: each readout is the size × size average of document pixels around the point)} → {max, size, samplers:[{index, number, position, rgb, cmyk}]}"##,
+            params: r##"{"size":1|3|5|11|31|51|101|"point"=1 (Sample Size: each readout is the size × size average of document pixels around the point),"documentValues":bool=true (a CMYK document's cmyk read from its own channels; false: converted from the rgb through the CMYK profile)} → {max, size, samplers:[{index, number, position, rgb, cmyk}]}"##,
             enabled: has_doc,
             run: list,
             journal: false,
