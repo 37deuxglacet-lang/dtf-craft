@@ -801,3 +801,5 @@
 	Right Sleeve	Manche droite
 	Other	Autre
 	Click the middle of the neckline	Cliquez au milieu de l'encolure
+	Document Values	Valeurs du document
+	CMYK read from the document's C, M, Y and K channels. Off: converted from the screen RGB through the CMYK profile.	CMJN lu dans les couches C, M, J et N du document. Désactivé : converti depuis le RVB écran via le profil CMJN.

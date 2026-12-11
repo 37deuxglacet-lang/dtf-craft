@@ -623,6 +623,11 @@ pub struct UiState {
     pub camera_raw_scope: CameraRawScopeState,
     #[serde(default)]
     pub camera_raw_preview: CameraRawPreviewState,
+    /// DTF Craft: the Info panel's Document Values (Photoshop's Actual Color readout). In a CMYK
+    /// document the pointer's and the Color Samplers' CMYK are read from its C, M, Y and K
+    /// channels; off, they are converted from the screen RGB through the CMYK profile.
+    #[serde(default = "yes")]
+    pub info_document_values: bool,
 }
 
 impl Default for UiState {
@@ -743,6 +748,7 @@ impl Default for UiState {
             chrome: Default::default(),
             camera_raw_scope: Default::default(),
             camera_raw_preview: Default::default(),
+            info_document_values: true,
         }
     }
 }

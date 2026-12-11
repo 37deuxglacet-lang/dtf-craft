@@ -1,3 +1,5 @@
+// Modified by Stéphane Glacet for DTF Craft (2026). Original file from PhotoCraft
+// (ArtCraft Team and the PhotoCraft contributors), MIT OR Apache-2.0. See MODIFICATIONS.md.
 //! Eyedropper sampling (#1649): Photoshop's Sample Size (Point Sample, or the average of a
 //! 3×3 … 101×101 square centred on the clicked pixel) and Sample (which layers the colour comes
 //! from). The Eyedropper tool, the painting tools' ⌥-click eyedropper and the Info panel read
@@ -198,19 +200,83 @@ pub fn sample_color(doc: &Document, active: Option<LayerId>, x: f64, y: f64, siz
 /// [`sample_color`] over the box the Eyedropper reads at view `zoom` ([`sample_rect_at`]); `None`
 /// is the centred square, as the Color Sampler always uses (#11751).
 pub fn sample_color_at(doc: &Document, active: Option<LayerId>, x: f64, y: f64, size: u32, zoom: Option<f64>, which: SampleLayers) -> [f32; 4] {
-    let Some(rect) = sample_rect_at(x, y, size, zoom, doc.bounds()) else { return [0.0; 4] };
-    let Some(src) = sampled_document(doc, active, which) else { return [0.0; 4] };
-    let buf = photocraft_compose::render(&src, rect);
-    if size == 1 {
-        return buf.px.first().copied().unwrap_or_default();
-    }
-    average(&buf.px, averaging_model(doc), doc.depth)
+    sample_at(doc, active, x, y, size, zoom, which).rgba
 }
 
-/// The colour model the averages are taken in: the document's, except CMYK. CMYK documents are
-/// composited in RGB (see `photocraft_compose`), and the profile's RGB → CMYK → RGB round trip
-/// is not exact (deep shadows move by several levels), so averaging in CMYK would make a 3×3
-/// sample of a flat area differ from its Point Sample. Their composite RGB is averaged instead.
+/// What a sample reads: the straight-alpha RGBA the screen shows and, in a CMYK document, the
+/// document's own ink values.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Sample {
+    /// Straight-alpha RGBA, 0..1: the display colour (for a CMYK document, its inks shown through
+    /// the document's CMYK profile).
+    pub rgba: [f32; 4],
+    /// C, M, Y, K (0..1 ink, 0 = no ink) read from the CMYK document's channels, rounded to its
+    /// depth; `None` in other modes, over transparency, or where the composite is not mixed on
+    /// ink values ([`photocraft_compose::cmyk::renders_inks`]).
+    pub cmyk: Option<[f32; 4]>,
+}
+
+/// [`sample_color_at`] with the document's inks. In a CMYK document the sample is read from the
+/// CMYK composite itself (the C, M, Y and K channels, averaged ink by ink for a Sample Size above
+/// Point Sample), so a 100/0/0/0 cyan reads 100/0/0/0 whatever the working profile, instead of an
+/// RGB reading clipped to sRGB and converted back through the profile. The RGB is those inks
+/// shown on screen.
+pub fn sample_at(doc: &Document, active: Option<LayerId>, x: f64, y: f64, size: u32, zoom: Option<f64>, which: SampleLayers) -> Sample {
+    let Some(rect) = sample_rect_at(x, y, size, zoom, doc.bounds()) else { return Sample::default() };
+    let Some(src) = sampled_document(doc, active, which) else { return Sample::default() };
+    if let Some(inks) = sample_inks(doc, &src, rect, size) {
+        return inks;
+    }
+    let buf = photocraft_compose::render(&src, rect);
+    let rgba = if size == 1 { buf.px.first().copied().unwrap_or_default() } else { average(&buf.px, averaging_model(doc), doc.depth) };
+    Sample { rgba, cmyk: None }
+}
+
+/// The ink reading of `rect` in CMYK document `doc` (`src` is what the sample composites), or
+/// `None` when `doc` is not CMYK or `src` is not composited on inks.
+fn sample_inks(doc: &Document, src: &Document, rect: Rect, size: u32) -> Option<Sample> {
+    if doc.mode != ColorMode::Cmyk {
+        return None;
+    }
+    let buf = photocraft_compose::cmyk::render_cmyk(src, rect)?;
+    let [c, m, y, k, a] = if size == 1 { buf.px.first().copied().unwrap_or_default() } else { average_inks(&buf.px, doc.depth) };
+    if !(a.is_finite() && a > 0.0) {
+        return Some(Sample::default());
+    }
+    let inks = [c, m, y, k].map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.0 });
+    let space = photocraft_compose::cmyk_space(doc);
+    let [r, g, b] = photocraft_color::convert::with_cmyk_space(space.as_ref(), || photocraft_color::convert::cmyk_to_rgb(inks));
+    Some(Sample { rgba: [r, g, b, a.clamp(0.0, 1.0)], cmyk: Some(inks) })
+}
+
+/// The alpha-weighted average of straight-alpha CMYK + alpha pixels, ink by ink, rounded to
+/// `depth`: a flat area averages to its own inks exactly. Transparent (or empty) input averages
+/// to no ink and no coverage.
+pub fn average_inks(px: &[[f32; 5]], depth: SampleType) -> [f32; 5] {
+    let mut sum = [0.0f64; 4];
+    let mut alpha = 0.0f64;
+    for p in px {
+        let a = if p[4].is_finite() { p[4].clamp(0.0, 1.0) } else { 0.0 };
+        if a <= 0.0 || p[..4].iter().any(|v| !v.is_finite()) {
+            continue;
+        }
+        for (s, v) in sum.iter_mut().zip(&p[..4]) {
+            *s += f64::from(*v) * f64::from(a);
+        }
+        alpha += f64::from(a);
+    }
+    if px.is_empty() || alpha <= 0.0 {
+        return [0.0; 5];
+    }
+    let [c, m, y, k] = sum.map(|s| quantize((s / alpha) as f32, depth));
+    [c, m, y, k, quantize((alpha / px.len() as f64) as f32, depth)]
+}
+
+/// The colour model the RGB averages are taken in: the document's, except CMYK. A CMYK document
+/// whose composite is mixed on inks is averaged ink by ink ([`average_inks`]); any other CMYK
+/// composite comes from the RGB compositor, and the profile's RGB → CMYK → RGB round trip is not
+/// exact (deep shadows move by several levels), so averaging it in CMYK would make a 3×3 sample of
+/// a flat area differ from its Point Sample. Its composite RGB is averaged instead.
 fn averaging_model(doc: &Document) -> ColorMode {
     match doc.pixel_format().mode {
         ColorMode::Cmyk => ColorMode::Rgb,
@@ -271,7 +337,7 @@ pub fn specs() -> Vec<CommandSpec> {
         label: "Sample Color",
         menu: &[],
         shortcut: None,
-        params: r##"{"x":f64,"y":f64,"size":"point"|1|3|5|11|31|51|101=1,"sampleLayer":"current"|"currentAndBelow"|"all"|"allNoAdjustments"|"currentAndBelowNoAdjustments"="all","zoom":f64? (the view zoom, 1 = 100 %: at 100 % and below an N by N Average covers (N+1)×(N+1) screen pixels, as in Photoshop; missing: the centred square)} → [r,g,b,a] (the Eyedropper's Sample Size and Sample: the composite pixel, or the average of the size×size square centred on it (without `zoom`; with it, the zoom-dependent box above), clipped to the canvas; transparent off the canvas)"##,
+        params: r##"{"x":f64,"y":f64,"size":"point"|1|3|5|11|31|51|101=1,"sampleLayer":"current"|"currentAndBelow"|"all"|"allNoAdjustments"|"currentAndBelowNoAdjustments"="all","zoom":f64? (the view zoom, 1 = 100 %: at 100 % and below an N by N Average covers (N+1)×(N+1) screen pixels, as in Photoshop; missing: the centred square)} → [r,g,b,a] (the Eyedropper's Sample Size and Sample: the composite pixel, or the average of the size×size square centred on it (without `zoom`; with it, the zoom-dependent box above), clipped to the canvas; transparent off the canvas). With "withCmyk":true → {"rgba":[r,g,b,a],"cmyk":[c,m,y,k]|null}: in a CMYK document the inks read from its C, M, Y and K channels (0..1), not converted from the RGB; null in other modes or over transparency"##,
         enabled: |s| s.active().map(|_| ()).ok_or_else(|| "no document open".into()),
         run: |s: &mut Session, p: &Value| {
             const CMD: &str = "document.sampleColor";
@@ -279,8 +345,16 @@ pub fn specs() -> Vec<CommandSpec> {
             let size = size_param(CMD, p)?;
             let zoom = zoom_param(CMD, p)?;
             let which = layers_param(CMD, p)?;
+            let with_cmyk = match p.get("withCmyk") {
+                None | Some(Value::Null) => false,
+                Some(v) => v.as_bool().ok_or_else(|| bad(CMD, format!("`withCmyk` = {v} must be true or false")))?,
+            };
             let d = s.active().ok_or(EngineError::NoDocument)?;
-            Ok(json!(sample_color_at(&d.doc, d.active_layer, x, y, size, zoom, which)))
+            let sample = sample_at(&d.doc, d.active_layer, x, y, size, zoom, which);
+            if with_cmyk {
+                return Ok(json!({"rgba": sample.rgba, "cmyk": sample.cmyk}));
+            }
+            Ok(json!(sample.rgba))
         },
         journal: false,
     }]

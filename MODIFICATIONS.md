@@ -8,7 +8,7 @@ lists every file changed from that base (`PHOTOCRAFT-BASE.toml` records it for u
 All changes: Copyright (c) 2026 Stéphane Glacet, under the same terms as the original
 (MIT OR Apache-2.0, at your option).
 
-## Modified (97)
+## Modified (103)
 
 The DTF code lives in the added files; the PhotoCraft files below only hook it in.
 
@@ -47,7 +47,9 @@ The DTF code lives in the added files; the PhotoCraft files below only hook it i
 | `crates/algo/src/lib.rs` | declares the DTF modules and DTF filters (Flat Color prepared once over the area, its progress first) |
 | `crates/algo/src/quantize.rs` | `spot` made `pub(crate)` (DTF Halftone) |
 | `crates/engine/src/build_info.rs` | DTF Craft's version (the subscription follows it), then the base's |
-| `crates/engine/src/cmd.rs` | registers the DTF commands |
+| `crates/engine/src/cmd.rs` | registers the DTF commands; CMYK ink sampling tests |
+| `crates/engine/src/cmd/sample_cmds.rs` | a CMYK document is sampled on its C, M, Y and K channels (`sample_at`, `withCmyk`) |
+| `crates/engine/src/cmd/sampler_cmds.rs` | Color Samplers read a CMYK document's inks (`documentValues`) |
 | `crates/engine/src/doc_state.rs` | `save_hint` (AI Upscale copy) |
 | `crates/engine/src/filters.rs` | DTF filter params |
 | `crates/engine/src/jobs.rs` | AI Upscale as a background job |
@@ -60,11 +62,14 @@ The DTF code lives in the added files; the PhotoCraft files below only hook it i
 | `crates/ui-egui/src/app/commands.rs` | cut-out's Toggle Last State |
 | `crates/ui-egui/src/app/files.rs` | Save As starts from the save hint |
 | `crates/ui-egui/src/app/frame.rs` | DTF windows each frame, drops onto the Gang Sheet and the Mockup, the beta window and bug report |
+| `crates/ui-egui/src/canvas.rs` | exports `composite_sample` |
+| `crates/ui-egui/src/canvas/cursors.rs` | the Eyedropper keeps a CMYK document's inks for the swatches |
 | `crates/ui-egui/src/canvas/filter_preview.rs` | previews driven by the DTF panel; Flat Color's Show Before and Highlight Changes |
 | `crates/ui-egui/src/canvas/start_screen.rs` | hands the start screen to `dtf_home.rs` |
 | `crates/ui-egui/src/canvas/tabs.rs` | `paint_dots` made `pub(crate)` |
 | `crates/ui-egui/src/canvas/tool_input.rs` | cut-out clicks (holes, background eyedropper) |
 | `crates/ui-egui/src/dialogs.rs` | About: DTF Craft, then its base; DTF dialogs in the DTF wording; DTF › Color Range… opened by its command, OK refused without a sample |
+| `crates/ui-egui/src/dialogs/color_picker_ui.rs` | the picker's eyedropper keeps a CMYK document's inks |
 | `crates/ui-egui/src/dialogs/color_range_ui.rs` | DTF › Color Range…: the same dialog, OK erases the range on a copy (`dtf.colorRange`), no sample erases nothing, its help sheet |
 | `crates/ui-egui/src/dialogs/credits/ui_tests.rs` | About test with the DTF Craft name |
 | `crates/ui-egui/src/dialogs/file_ui/print.rs` | rebranded label |
@@ -79,7 +84,7 @@ The DTF code lives in the added files; the PhotoCraft files below only hook it i
 | `crates/ui-egui/src/i18n.rs` | DTF windows read the `dtf` rows first (`dtf_i18n.rs`) |
 | `crates/ui-egui/src/icon_data.rs` | DTF icons |
 | `crates/ui-egui/src/input/shortcuts.rs` | DTF full-window modules keep the keyboard |
-| `crates/ui-egui/src/lib.rs` | declares the DTF modules and their state |
+| `crates/ui-egui/src/lib.rs` | declares the DTF modules and their state; Info panel sample cache with inks |
 | `crates/ui-egui/src/links.rs` | DTF Craft links, Stéphane Glacet's sites |
 | `crates/ui-egui/src/menu_catalog.rs` | DTF menu, DTF workspace |
 | `crates/ui-egui/src/menus.rs` | DTF menu, modal DTF windows |
@@ -97,6 +102,7 @@ The DTF code lives in the added files; the PhotoCraft files below only hook it i
 | `crates/ui-egui/src/panels.rs` | window title tests |
 | `crates/ui-egui/src/panels/brand.rs` | product name, version, links, `rebrand` |
 | `crates/ui-egui/src/panels/dock.rs` | DTF dock group (empty: the tools open in windows) |
+| `crates/ui-egui/src/panels/info.rs` | Document Values: CMYK readouts from a CMYK document's channels |
 | `crates/ui-egui/src/panels/panel_docking.rs` | DTF dock group |
 | `crates/ui-egui/src/panels/title_bar.rs` | DTF Craft title |
 | `crates/ui-egui/src/prefs/kys_import.rs` | rebranded message |
@@ -104,7 +110,7 @@ The DTF code lives in the added files; the PhotoCraft files below only hook it i
 | `crates/ui-egui/src/prefs/prefs_ui/fields.rs` | rebranded label |
 | `crates/ui-egui/src/prefs/prefs_ui/shortcuts.rs` | rebranded message |
 | `crates/ui-egui/src/services.rs` | HTTPS GET service |
-| `crates/ui-egui/src/state.rs` | DTF panel state |
+| `crates/ui-egui/src/state.rs` | DTF panel state; Info panel Document Values |
 | `crates/ui-egui/src/state/color_panel.rs` | DTF dock tab |
 | `crates/ui-egui/src/theme.rs` | light theme of the Gang Sheet window |
 | `crates/ui-egui/src/widgets.rs` | exports the typed-only field |
@@ -112,7 +118,7 @@ The DTF code lives in the added files; the PhotoCraft files below only hook it i
 | `crates/ui-egui/src/widgets/tests.rs` | test of the typed-only field |
 | `crates/ui-egui/src/widgets/units.rs` | typed-only number fields (Gang Sheet) |
 
-## Added (45)
+## Added (47)
 
 - `.github/workflows/dtf-craft-windows.yml`
 - `DTF-CRAFT.md`
@@ -159,6 +165,8 @@ The DTF code lives in the added files; the PhotoCraft files below only hook it i
 - `crates/io/src/svg/dtf.rs`
 - `crates/ui-egui/src/dtf_home.rs`
 - `crates/ui-egui/src/i18n/dtf/*.tsv` (the DTF strings of each language, added to the craft-i18n catalogs at build)
+- `crates/engine/src/cmd/sample_cmyk_ink_tests.rs`
+- `crates/ui-egui/src/panels/info/document_values_tests.rs`
 
 ## Removed (11)
 
